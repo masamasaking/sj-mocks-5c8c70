@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>伍り寿し｜体験ジャーニー v6 空港</title>
+<meta name="theme-color" content="#15181C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="lsw" id="lsw">
+    <button data-l="ja" onclick="setL('ja')">JA</button>
+    <button data-l="en" onclick="setL('en')">EN</button>
+    <button data-l="ko" onclick="setL('ko')">KO</button>
+  </nav>
+  <div id="app"></div>
+</div>
+<script>
+// 搭乗券にバーコードを足すため、札まわりの2ビューだけ差し替える（core読込後に呼ばれる）
+function flightTag(){
+  const b = state.booking;
+  return `
+  <div class="tagcard">
+    <div class="paid">${t('paid')}</div>
+    ${monSVG('#1A1D21','mon-t')}
+    <div class="ttl">${t('tagT')}</div>
+    <div class="code">${esc(b.code)}</div>
+    <div class="trow"><b>${esc(b.date)}</b><span>${t('tagD')}</span></div>
+    <div class="trow"><b>${esc(b.seat)}</b><span>${t('tagK')}</span></div>
+    <div class="trow"><b>${b.party}</b><span>${t('tagN')}</span></div>
+    <div class="trow"><b>${yen(b.amount)}</b><span>${t('tagP')}</span></div>
+    <div class="barcode"></div>
+  </div>`;
+}
+window.GZ_THEME = {
+  img: {
+    introSea: '../img/sea-dark.jpg',
+    introBoat: '../img/boat-fog.jpg',
+    chBoat: '../img/boat-fog.jpg',
+    chMorning: '../img/market-ice.jpg',
+    chPrep: '../img/kitchen-steam.jpg'
+  },
+  views: {
+    tag: function(){
+      return `
+      <div class="page">
+        <h1 class="caps-h">${t('tcaps')}</h1>
+        <div class="sub-h">${t('tagT')} ・ ${esc(state.booking.code)}</div>
+        ${flightTag()}
+        <p class="note">${t('tagnote')}</p>
+        <button class="btn ghost bordered" onclick="void 0"> ${t('wallet')}</button>
+        <div class="foot-fix"><button class="btn accent" onclick="go('home')">${t('toJourney')}</button></div>
+      </div>`;
+    },
+    entry: function(){
+      return `
+      <div class="page entry-page">
+        <div class="sub-h" style="margin-bottom:6px">${t('ew')}</div>
+        <h1 class="entry-h">${t('eh')}</h1>
+        <p class="note" style="margin-bottom:4px">${t('eb')}</p>
+        ${flightTag()}
+      </div>`;
+    }
+  },
+  dict: {
+    ja: {
+      b1k: 'GORIZUSHI AIR — SAFETY BRIEFING 01',
+      b3k: 'NOW BOARDING — EDO FAST FOOD',
+      rcaps: 'DEPARTURES', rsub: '出発案内 ｜ 便をえらぶ — GS-704 柳橋',
+      s1z: '昼便・定刻', s2z: '夜便・残り三席', s3z: '夜便・定刻',
+      lock: 'ON TIME',
+      pcaps: 'CHECK-IN', psub: 'チェックイン ｜ お支払いで搭乗確定',
+      cm1: 'CHECK-IN COMPLETE', cm2: '搭乗券を発行します。<br>あなたの便は、海から柳橋へ。',
+      cmbtn: '搭 乗 券 を 受 け 取 る',
+      tcaps: 'YOUR PASS', tagT: 'STANDING PASS', tagD: 'DATE', tagK: 'SEATING', tagN: 'PAX', tagP: 'FARE', paid: 'PAID',
+      tagnote: '当日はこの搭乗券を見せるだけ。改札は暖簾です。',
+      cdK: 'BOARDING IN ｜ 搭乗まで',
+      c0h: '搭乗券、発行しました',
+      c1w: 'GS-704 ・ DEPARTED', c1h: '出航しました',
+      c2w: 'GS-704 ・ LANDED', c2h: '着きました——今朝の海',
+      c3w: 'GS-704 ・ PREPARING', c3h: '機内食ならぬ、店内食の支度',
+      c4w: 'GS-704 ・ NOW BOARDING', c4h: 'ご搭乗のご案内',
+      c4b: '<b>GS-704便、柳橋発・玄界灘行き。</b>暖簾のところで搭乗券をどうぞ。',
+      c4btn: '搭 乗 す る',
+      ew: 'BOARDING', eh: 'ご搭乗ありがとうございます',
+      eb: '暖簾＝搭乗口です。搭乗券をどうぞ。',
+      lgT: 'FLIGHT LOG', lsub: 'ご搭乗ありがとうございました',
+      ppT: 'MILEAGE ｜ 通い帳',
+      ppb: '一店で一判。次の就航地はあなたの街かもしれません。',
+      again: 'もう一便、最初から'
+    },
+    en: {
+      b1k: 'GORIZUSHI AIR — SAFETY BRIEFING 01',
+      b3k: 'NOW BOARDING — EDO FAST FOOD',
+      rcaps: 'DEPARTURES', rsub: 'PICK YOUR FLIGHT — GS-704 YANAGIBASHI',
+      s1z: 'Noon svc, on time', s2z: 'Evening svc, 3 left', s3z: 'Evening svc, on time',
+      lock: 'ON TIME',
+      pcaps: 'CHECK-IN', psub: 'CHECK-IN ｜ PAYMENT CONFIRMS BOARDING',
+      cm1: 'CHECK-IN COMPLETE', cm2: 'Issuing your pass.<br>Your flight: from the sea to Yanagibashi.',
+      cmbtn: 'RECEIVE YOUR PASS',
+      tcaps: 'YOUR PASS', tagT: 'STANDING PASS', tagD: 'DATE', tagK: 'SEATING', tagN: 'PAX', tagP: 'FARE', paid: 'PAID',
+      tagnote: 'Just show this pass on the day. The curtain is the gate.',
+      cdK: 'BOARDING IN',
+      c0h: 'Your pass is issued',
+      c1w: 'GS-704 ・ DEPARTED', c1h: 'Departed',
+      c2w: 'GS-704 ・ LANDED', c2h: 'Landed — this morning’s sea',
+      c3w: 'GS-704 ・ PREPARING', c3h: 'Not in-flight meals. In-store ones.',
+      c4w: 'GS-704 ・ NOW BOARDING', c4h: 'Now boarding',
+      c4b: '<b>Flight GS-704, Genkai Sea to Yanagibashi.</b> Your pass at the curtain, please.',
+      c4btn: 'BOARD NOW',
+      ew: 'BOARDING', eh: 'Welcome aboard',
+      eb: 'The curtain is the gate. Your pass, please.',
+      lgT: 'FLIGHT LOG', lsub: 'Thank you for flying standing',
+      ppT: 'MILEAGE ｜ THE PASSPORT',
+      ppb: 'One stamp per house. The next destination might be your city.',
+      again: 'One more flight'
+    },
+    ko: {
+      b1k: 'GORIZUSHI AIR — SAFETY BRIEFING 01',
+      b3k: 'NOW BOARDING — EDO FAST FOOD',
+      rcaps: 'DEPARTURES', rsub: '출발 안내 ｜ 편을 고르세요 — GS-704 야나기바시',
+      s1z: '점심편 · 정시', s2z: '저녁편 · 3석 남음', s3z: '저녁편 · 정시',
+      lock: 'ON TIME',
+      pcaps: 'CHECK-IN', psub: '체크인 ｜ 결제로 탑승 확정',
+      cm1: 'CHECK-IN COMPLETE', cm2: '탑승권을 발행합니다.<br>당신의 편은 바다에서 야나기바시로.',
+      cmbtn: '탑승권 받기',
+      tcaps: 'YOUR PASS', tagT: 'STANDING PASS', tagD: 'DATE', tagK: 'SEATING', tagN: 'PAX', tagP: 'FARE', paid: 'PAID',
+      tagnote: '당일에는 이 탑승권만 보여주세요. 노렌이 게이트입니다.',
+      cdK: 'BOARDING IN ｜ 탑승까지',
+      c0h: '탑승권이 발행되었습니다',
+      c1w: 'GS-704 ・ DEPARTED', c1h: '출항했습니다',
+      c2w: 'GS-704 ・ LANDED', c2h: '착륙 — 오늘 아침의 바다',
+      c3w: 'GS-704 ・ PREPARING', c3h: '기내식 아닌, 점내식 준비',
+      c4w: 'GS-704 ・ NOW BOARDING', c4h: '탑승 안내',
+      c4b: '<b>GS-704편, 겐카이나다발 야나기바시행.</b> 노렌 앞에서 탑승권을 보여주세요.',
+      c4btn: '탑승하기',
+      ew: 'BOARDING', eh: '탑승을 환영합니다',
+      eb: '노렌이 게이트입니다. 탑승권을 보여주세요.',
+      lgT: 'FLIGHT LOG', lsub: '탑승해 주셔서 감사합니다',
+      ppT: 'MILEAGE ｜ 통행 장부',
+      ppb: '한 집에 도장 하나. 다음 취항지는 당신의 도시일지도.',
+      again: '한 편 더, 처음부터'
+    }
+  }
+};
+</script>
+<script src="../core.js"></script>
+</body>
+</html>

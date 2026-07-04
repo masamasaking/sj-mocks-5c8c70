@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案8 紋｜伍り寿し 方向性パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F2EC;--ink:#17140F;--shu:#C0392B;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);background-image:var(--grain);color:var(--ink);min-height:100vh;
+  font-family:"Shippori Mincho",serif;-webkit-text-size-adjust:100%;
+  display:grid;place-items:center;padding:40px 18px}
+.stage{text-align:center;max-width:620px}
+.en{font-family:"Helvetica Neue",Helvetica,sans-serif;font-size:10px;letter-spacing:.44em;color:#8b8577}
+h1{font-size:clamp(24px,4.6vw,32px);font-weight:700;letter-spacing:.3em;margin:14px 0 6px}
+.lede{font-size:12.5px;color:#6d675c;letter-spacing:.14em;line-height:2;margin-bottom:40px}
+
+.mons{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);flex-wrap:wrap}
+.monbtn{width:clamp(120px,26vw,160px);cursor:pointer;transition:transform .25s ease}
+.monbtn:hover{transform:translateY(-6px)}
+.monbtn svg{width:100%;height:auto;display:block}
+.monbtn .t{font-size:16px;letter-spacing:.2em;margin-top:12px;font-weight:600}
+.monbtn .z{font-size:11px;letter-spacing:.24em;color:#8b8577;margin-top:2px}
+.monbtn .ring{transition:stroke .25s}
+.monbtn .body{transition:fill .25s}
+.monbtn.sel .ring{stroke:var(--shu)}
+.monbtn.sel .body{fill:var(--shu)}
+.monbtn.sel .t{color:var(--shu)}
+
+.hanko-area{margin-top:52px;position:relative;display:inline-block}
+.osu{background:var(--ink);color:var(--paper);border:0;cursor:pointer;
+  font-family:"Shippori Mincho",serif;font-size:16px;letter-spacing:.44em;
+  padding:19px 58px 19px 64px;transition:background .2s}
+.osu:hover{background:var(--shu)}
+.inei{position:absolute;right:-86px;top:50%;width:96px;height:96px;margin-top:-48px;
+  opacity:0;transform:rotate(-10deg) scale(1.6);pointer-events:none}
+.inei.on{animation:oshite .55s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes oshite{to{opacity:.92;transform:rotate(-10deg) scale(1)}}
+.receipt{margin-top:26px;font-size:12.5px;color:#6d675c;letter-spacing:.16em;line-height:2.1;min-height:3.5em}
+.receipt b{color:var(--ink)}
+.receipt .shu{color:var(--shu);font-weight:700}
+.concept{position:fixed;right:14px;bottom:14px;background:var(--ink);color:var(--paper);
+  font-size:10.5px;letter-spacing:.14em;padding:7px 13px;z-index:5}
+@media(max-width:560px){.inei{right:50%;top:-104px;margin-right:-48px}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="en">GORIZUSHI — CHOOSE YOUR MON</div>
+  <h1>紋を、えらぶ。</h1>
+  <p class="lede">時間帯ごとに紋がある。えらんで、判を押せば、席はあなたのもの。<br>押した判の紋が、当日の入店印になります。</p>
+
+  <div class="mons">
+    <div class="monbtn" onclick="pick(this,'昼ノ紋 一二時 七千円')">
+      <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="44" fill="none" stroke="#17140F" stroke-width="6"/><polygon class="body" points="50,20 61,32 39,32" fill="#17140F"/><rect class="body" x="43" y="40" width="14" height="4.5" fill="#17140F"/><rect class="body" x="43" y="49" width="14" height="4.5" fill="#17140F"/><circle class="body" cx="50" cy="66" r="8" fill="#17140F"/></svg>
+      <div class="t">昼ノ紋</div><div class="z">一二時 ・ 残六 ・ ¥7,000</div>
+    </div>
+    <div class="monbtn sel" onclick="pick(this,'宵ノ紋 一九時 八千八百円')">
+      <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="44" fill="none" stroke="#17140F" stroke-width="6"/><polygon class="body" points="50,18 62,31 38,31" fill="#17140F"/><polygon class="body" points="22,50 35,38 35,62" fill="#17140F"/><polygon class="body" points="78,50 65,38 65,62" fill="#17140F"/><polygon class="body" points="50,82 38,69 62,69" fill="#17140F"/><rect class="body" x="42" y="39" width="16" height="5" fill="#17140F"/><rect class="body" x="42" y="48" width="16" height="5" fill="#17140F"/><rect class="body" x="42" y="57" width="16" height="5" fill="#17140F"/></svg>
+      <div class="t">宵ノ紋</div><div class="z">一九時 ・ 残四 ・ ¥8,800</div>
+    </div>
+    <div class="monbtn" onclick="pick(this,'仕舞ノ紋 二〇時 八千円')">
+      <svg viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="44" fill="none" stroke="#17140F" stroke-width="6"/><rect class="body" x="30" y="30" width="40" height="6" fill="#17140F"/><rect class="body" x="30" y="47" width="40" height="6" fill="#17140F"/><rect class="body" x="30" y="64" width="40" height="6" fill="#17140F"/><polygon class="body" points="50,14 58,24 42,24" fill="#17140F"/></svg>
+      <div class="t">仕舞ノ紋</div><div class="z">二〇時 ・ 残一二 ・ ¥8,000</div>
+    </div>
+  </div>
+
+  <div class="hanko-area">
+    <button class="osu" onclick="stamp()">判 を 押 す</button>
+    <svg class="inei" id="inei" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#C0392B" stroke-width="5"/>
+      <polygon points="50,18 62,31 38,31" fill="#C0392B"/>
+      <polygon points="22,50 35,38 35,62" fill="#C0392B"/>
+      <polygon points="78,50 65,38 65,62" fill="#C0392B"/>
+      <polygon points="50,82 38,69 62,69" fill="#C0392B"/>
+      <rect x="42" y="39" width="16" height="5" fill="#C0392B"/>
+      <rect x="42" y="48" width="16" height="5" fill="#C0392B"/>
+      <rect x="42" y="57" width="16" height="5" fill="#C0392B"/>
+    </svg>
+  </div>
+  <p class="receipt" id="receipt">選んだ紋：<b>宵ノ紋 一九時 八千八百円</b></p>
+</div>
+<div class="concept">案8 紋｜家紋をUIに。判を押す＝予約確定（C型の出し分けを紋で表現）</div>
+<script>
+let current = '宵ノ紋 一九時 八千八百円';
+function pick(el, label){
+  document.querySelectorAll('.monbtn').forEach(m => m.classList.remove('sel'));
+  el.classList.add('sel');
+  current = label;
+  document.getElementById('receipt').innerHTML = '選んだ紋：<b>' + label + '</b>';
+  document.getElementById('inei').classList.remove('on');
+}
+function stamp(){
+  const inei = document.getElementById('inei');
+  inei.classList.remove('on');
+  void inei.getBoundingClientRect();
+  inei.classList.add('on');
+  document.getElementById('receipt').innerHTML =
+    '<span class="shu">承りました。</span><b>' + current + '</b> ・ 判が入店印です';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伍り寿し｜当日ビュー（店内用）</title>
+<meta name="theme-color" content="#0F1E36">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="proto-band">店内用ビュー（プロトタイプ）｜ゴリさん・スタッフ専用</div>
+<div class="gori-wrap">
+  <div class="gori-head">
+    <div class="seal-lg">伍</div>
+    <div>
+      <h1>当日ビュー <span id="today-label"></span></h1>
+      <div class="sub">GORI VIEW ・ 握りに集中できる状態をつくる</div>
+    </div>
+  </div>
+
+  <div class="chips" id="stats"></div>
+
+  <h2 class="sec" style="font-family:var(--font-display);font-size:18px;margin:20px 0 12px">今日の予約</h2>
+  <div id="rsv-list"></div>
+
+  <h2 class="sec" style="font-family:var(--font-display);font-size:18px;margin:28px 0 12px">朝の入荷入力 → お客さまに公開</h2>
+  <div class="card">
+    <div class="catch-form">
+      <div class="field"><label>ネタ</label><input type="text" id="c-name" placeholder="例：クエ"></div>
+      <div class="field"><label>産地・獲り方</label><input type="text" id="c-origin" placeholder="例：糸島・一本釣り"></div>
+      <div class="field"><label>タグ</label>
+        <select id="c-tag">
+          <option value="">なし</option>
+          <option>本日の主役</option>
+          <option>希少</option>
+          <option>伍の一手</option>
+        </select>
+      </div>
+      <button class="mini-btn seal" onclick="addCatch()">追加</button>
+    </div>
+    <div id="catch-list" style="margin-top:14px"></div>
+    <div class="pub-band">
+      <div>公開ステータス：<span class="st" id="pub-st"></span></div>
+      <button class="mini-btn" id="pub-btn" onclick="togglePublish()"></button>
+    </div>
+    <p class="note" style="margin-top:12px">公開すると、予約アプリのトップに<b>本日のネタ</b>として表示されます。入力は1件10秒が目標。手が止まる入力ならこの設計は失敗です（遠慮なくダメ出しを）。</p>
+  </div>
+
+  <div style="margin-top:36px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+    <a class="mini-btn" href="index.html">→ お客さま画面を見る</a>
+    <button class="mini-btn danger" onclick="resetAll()">デモデータをリセット</button>
+  </div>
+</div>
+<script src="store.js"></script>
+<script src="gori.js"></script>
+</body>
+</html>

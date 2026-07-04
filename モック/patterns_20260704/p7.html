@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>P7 併用｜機能パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="patterns.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 一覧</a>
+<div class="shell"><div id="app"></div></div>
+<script src="pc.js"></script>
+<script>
+const state = { v: 'gate', slot: 1, party: 2, ahead: 2, called: false };
+function pickSlot(i){ state.slot = i; render(); }
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), 4); render(); }
+const VIEWS = {
+  gate(){
+    return `<div class="page">
+      ${headHtml('P7','併用＝P1×P3（新対抗）','枠を分ける：予約12席＋当日行列4席')}
+      <div class="status"><div class="sk">TONIGHT ・ 枠の内訳（ライブ）</div>
+      <div class="sv">予約 9/12 ・ 並び 4席</div>
+      <div class="ss">予約が埋まらない分は当日、行列へ自動開放。<b>売上の確実性と、ふらっと客の両取り</b></div></div>
+      <div class="choice2">
+        <div class="fork" onclick="goV('reserve')"><div class="fk">ROUTE A</div><div class="fv">予約する</div><div class="fs">価格ロック・前払い。計画派・旅マエ向け（P1の骨格）</div></div>
+        <div class="fork" onclick="goV('queue')"><div class="fk">ROUTE B</div><div class="fv">今日並ぶ</div><div class="fs">整理券・店頭精算。ふらっと派・空港型（P3の骨格）</div></div>
+      </div>
+      <div class="stepnote"><i class="mk dec">●</i>最初の意思決定は「どちらの入口か」。1つのアプリに2つの骨格が同居する。</div>
+    </div>`;
+  },
+  reserve(){
+    const total = SLOTS[state.slot].p * state.party;
+    return `<div class="page">
+      ${headHtml('P7 ・ ROUTE A','予約（前払い）','P1と同じ骨格のサブセット')}
+      ${slotsHtml(true, state.slot, 'pickSlot')}
+      ${partyHtml(state.party, SLOTS[state.slot].left)}
+      <div class="breakdown"><div class="brow total"><span><i class="mk pay">¥</i>前払い</span><b>${yen(total)}</b></div></div>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('doneA')">支 払 っ て 確 定</button>
+      <button class="btn ghost" onclick="goV('gate')">← 入口へ</button></div>
+    </div>`;
+  },
+  doneA(){
+    return `<div class="page">
+      ${headHtml('P7 ・ ROUTE A','確定','予約枠 10/12 になりました')}
+      ${minitag('GORI-P7RA', [['刻', SLOTS[state.slot].t],['人', state.party + '名'],['価', yen(SLOTS[state.slot].p * state.party) + '（先払済）']])}
+      <p class="note"><i class="mk ops">板</i>店側：前日夜に「予約10組分」の発注が読める。当日の4席分だけ相場勝負。</p>
+      <div class="foot-fix"><button class="btn" onclick="goV('gate')">入 口 へ も ど る</button></div>
+    </div>`;
+  },
+  queue(){
+    return `<div class="page">
+      ${headHtml('P7 ・ ROUTE B','今日並ぶ','当日枠4席＋予約の空き自動開放分')}
+      <div class="status"><div class="sk">本日の相場（掲示）</div><div class="sv">¥8,800</div>
+      <div class="ss">並び ${state.ahead}組待ち ・ 約${state.ahead * 6 + 5}分</div></div>
+      <div class="queue-num">#7</div>
+      ${state.called
+        ? `<div class="ntfcard"><div class="nk"><i class="mk ntf">鈴</i>お呼び出し</div><div class="nv">#7 さま、どうぞ。</div><div class="ns">店頭で精算（${yen(8800 * state.party)}・${state.party}名）</div></div>
+           <div class="foot-fix"><button class="btn accent" onclick="goV('gate')">入 店 → 入 口 へ も ど る</button></div>`
+        : demoBar('行列が進む→呼び出し', 'state.called=true;render()')}
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

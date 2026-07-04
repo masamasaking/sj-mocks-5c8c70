@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>伍り寿し｜ジャーニー 入国 — 空港</title>
+<meta name="theme-color" content="#15181C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../v6_flight/style.css">
+<style>
+/* 入国ジャーニー専用 */
+.passbook{background:#233042;border-radius:10px;padding:26px 22px;margin:18px 0;position:relative;
+  box-shadow:0 20px 46px rgba(0,0,0,.5);color:#E9E4D5;border:1px solid #35455c}
+.passbook .pbk{font-family:var(--mono);font-size:8.5px;letter-spacing:.32em;color:#8fa0b8;text-align:center}
+.passbook .pbt{font-family:var(--mono);font-size:16px;letter-spacing:.44em;text-align:center;margin:8px 0 18px;color:#E9C46A}
+.passbook .pbmon{width:52px;height:52px;margin:0 auto 18px;display:block;color:#E9C46A}
+.visa{background:#F4F1E6;color:#1A1D21;border-radius:4px;padding:16px 14px;position:relative;
+  background-image:repeating-linear-gradient(45deg, rgba(35,48,66,.045) 0 2px, transparent 2px 8px)}
+.visa .vk{font-family:var(--mono);font-size:8px;letter-spacing:.26em;color:#8A8D93}
+.visa .vt{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.12em;margin:3px 0 10px}
+.visa .vrow{display:inline-flex;flex-direction:column-reverse;font-size:12px;padding:0 16px 8px 0}
+.visa .vrow span{font-family:var(--mono);font-size:7.5px;letter-spacing:.18em;color:#8A8D93}
+.visa .vrow b{font-family:var(--mono);font-size:13.5px;font-weight:600}
+.visa .granted{position:absolute;right:10px;top:12px;color:#2E7D4F;border:2px solid #2E7D4F;border-radius:4px;
+  padding:4px 9px;font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;font-weight:700;transform:rotate(-8deg)}
+.stamp-entry{width:150px;height:150px;margin:26px auto 8px;border:3px solid var(--signal);border-radius:50%;
+  display:grid;place-items:center;text-align:center;color:var(--signal);transform:rotate(-9deg);
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;line-height:1.9;
+  animation:stampin .5s cubic-bezier(.2,1.5,.4,1) .3s both}
+.stamp-entry b{font-size:13px;letter-spacing:.14em}
+@keyframes stampin{from{opacity:0;transform:rotate(-9deg) scale(1.9)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
+.stamp-exit{border-color:#2E7D4F;color:#2E7D4F;transform:rotate(7deg);animation:none}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="lsw" id="lsw">
+    <button data-l="ja" onclick="setL('ja')">JA</button>
+    <button data-l="en" onclick="setL('en')">EN</button>
+    <button data-l="ko" onclick="setL('ko')">KO</button>
+  </nav>
+  <div id="app"></div>
+</div>
+<script>
+function visaCard(){
+  const b = state.booking;
+  return `<div class="visa">
+    <div class="granted">GRANTED</div>
+    <div class="vk">GORIZUSHI REPUBLIC ・ ENTRY VISA</div>
+    <div class="vt">${esc(b.code)}</div>
+    <div class="vrow"><b>${esc(b.date)}</b><span>${t('tagD')}</span></div>
+    <div class="vrow"><b>${esc(b.seat)}</b><span>${t('tagK')}</span></div>
+    <div class="vrow"><b>${b.party}</b><span>PAX</span></div>
+    <div class="vrow"><b>${yen(b.amount)}</b><span>${t('vFee')}</span></div>
+  </div>`;
+}
+window.GZ_THEME = {
+  img: {
+    introSea: '../img/sea-dark.jpg',
+    introBoat: '../img/boat-fog.jpg',
+    chBoat: '../img/boat-fog.jpg',
+    chMorning: '../img/market-ice.jpg',
+    chPrep: '../img/kitchen-steam.jpg'
+  },
+  views: {
+    tag: function(){
+      return `
+      <div class="page">
+        <h1 class="caps-h">${t('tcaps')}</h1>
+        <div class="sub-h">${t('tagT')} ・ ${esc(state.booking.code)}</div>
+        <div class="passbook">
+          <div class="pbk">PASSPORT ・ 通行手形</div>
+          ${monSVG('currentColor','pbmon')}
+          <div class="pbt">GORIZUSHI</div>
+          ${visaCard()}
+        </div>
+        <p class="note">${t('tagnote')}</p>
+        <div class="foot-fix"><button class="btn accent" onclick="go('home')">${t('toJourney')}</button></div>
+      </div>`;
+    },
+    entry: function(){
+      return `
+      <div class="page entry-page">
+        <div class="sub-h" style="margin-bottom:6px">${t('ew')}</div>
+        <h1 class="entry-h">${t('eh')}</h1>
+        <p class="note">${t('eb')}</p>
+        <div class="stamp-entry"><div><b>ENTRY ・ 入国</b><br>YANAGIBASHI<br>${esc(state.booking ? state.booking.date : '')} ・ GS</div></div>
+        <p class="note" style="text-align:center;margin-top:10px">${t('stamped')}</p>
+        ${visaCard()}
+      </div>`;
+    },
+    log: function(){
+      const pieces = t('pieces').map(pp => `<div class="piece"><b>${pp[0]}</b><span>${pp[1]}</span></div>`).join('');
+      return `
+      <div class="page">
+        <div class="log-head">${monSVG('currentColor','mon-s')}
+          <h1 class="log-t">${t('lgT')}</h1>
+          <div class="sub-h" style="margin-bottom:0">${t('lsub')}</div></div>
+        <div class="spread">
+          <div class="stamp-entry" style="margin:6px auto;width:120px;height:120px"><div><b>ENTRY</b><br>YANAGIBASHI<br>${esc(state.booking ? state.booking.date : '')}</div></div>
+          <div class="stamp-entry stamp-exit" style="margin:6px auto;width:120px;height:120px"><div><b>EXIT</b><br>15 PIECES<br>20 MIN</div></div>
+        </div>
+        <p class="note" style="text-align:center;margin-top:8px">${t('lgb')}</p>
+        <div class="piece-grid">${pieces}</div>
+        <div class="saying">${t('lsay')}</div>
+        <div class="passport"><h3>${t('ppT')}</h3><p class="note">${t('ppb')}</p>
+          <div class="pp-grid">
+            <div class="pp stamped">${monSVG('var(--stamp-c)','')}<div class="nm">${t('pp1')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp2')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp3')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp4')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp5')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp6')}</div></div>
+          </div></div>
+        <div class="foot-fix"><button class="btn" onclick="resetAll()">${t('again')}</button></div>
+      </div>`;
+    }
+  },
+  dict: {
+    ja: {
+      b1k: 'GORIZUSHI REPUBLIC — POP. 16 STANDING',
+      b1h: '柳橋に、<em>小さな国</em>があります。',
+      b1b: '国土は十一坪半。人口は立ち客十六名。公用語は寿司。国境は藍の暖簾一枚です。',
+      b2k: 'NATIONAL RESOURCE',
+      b2h: '国の資源は、<em>目の前の海。</em>',
+      b2b: '輸入はしません（豊洲からも）。すべての資源は玄界灘から直接調達。国営の船が毎晩、領海へ出ます。',
+      b3k: 'VISA APPLICATION',
+      b3h: 'ビザは、<em>その場で発給。</em>',
+      b3b: '渡航日を選んで申請すれば、即時発給。入国までのあいだ、国境の海の様子をお知らせします。',
+      b3c: 'ビ ザ を 申 請 す る',
+      rcaps: 'ENTRY DATE', rsub: '渡航日をえらぶ ｜ 伍り寿し共和国',
+      s1z: '昼の入国枠', s2z: '夜の入国枠／残り三名', s3z: '夜の入国枠・三巡目',
+      gcaps: 'APPLICATION', gsub: 'ビザ申請書 ｜ 二分で終わります',
+      gname: '氏名（旅券のとおりでなくて結構です）',
+      gdiet: '申告品目（食べられないもの）',
+      pcaps: 'VISA FEE', psub: '査証料 ｜ お支払いで即時発給',
+      pay: '申 請 し て 発 給',
+      cm1: 'VISA GRANTED', cm2: 'ビザが発給されました。<br>旅券にお貼りします。', cmbtn: '旅 券 を 受 け 取 る',
+      tcaps: 'YOUR VISA', tagT: '入国査証', vFee: '査証料',
+      tagnote: '入国審査（暖簾）でこの旅券を。荷物検査はありません——手ぶらの国なので。',
+      toJourney: '入 国 準 備 を 見 る',
+      cdK: 'ENTRY IN ｜ 入国まで', cdS: '国境の様子を随時お知らせします',
+      c0h: 'ビザ、発給されました',
+      c0b: '入国までの流れです。<b>国営船の出航→本日の国土（水揚げ）→入国カードの確認</b>、そして入国審査へ。',
+      c1w: '前夜 ・ TERRITORIAL WATERS', c1h: '国営船、領海へ',
+      c1b: '国営船が小呂島から出航しました。<b>あなたのための国家資源を調達中です。</b>',
+      c2w: '当朝 ・ NATIONAL RESOURCES', c2h: '本日の国土',
+      c2b: '本日の資源が国境に到着しました。',
+      c3w: '午後 ・ ENTRY CARD', c3h: '入国カードのご確認',
+      c3b: '入国前に、当国の法律を四つだけ。',
+      c3r1: '第一条：立って食べること（十六席・二十分）。',
+      c3r2: '第二条：手でも箸でもよい。',
+      c3r3: '第三条：撮影は自由。フラッシュは禁止。',
+      c3r4: '第四条：質問は国王（店主）へ直接どうぞ。',
+      c3rT: 'ENTRY CARD ｜ 入国カード',
+      maplbl: '国境：柳橋連合市場そば ・ 藍の暖簾',
+      c4w: 'NOW ・ IMMIGRATION OPEN', c4h: '入国審査、開始',
+      c4b: '<b>審査官（店主）がお待ちです。</b>旅券を持って、国境（暖簾）へ。',
+      c4btn: '国 境 へ 向 か う',
+      ew: 'IMMIGRATION', eh: '入国審査',
+      eb: '旅券をご提示ください。……確認しました。',
+      stamped: 'スタンプが押されました。ようこそ、伍り寿し共和国へ。',
+      lgT: 'EXIT RECORD', lsub: '出国記録',
+      lgb: '滞在中に消費した国家資源。',
+      lsay: '「良い入国でした。次の渡航もビザは即時発給です。」— 審査官（店主）',
+      ppT: 'PASSPORT ｜ 渡航歴', ppb: '一国で一判。伍りの国境は、世界の港と空港に増えていきます。',
+      again: 'もう一度、ビザ申請から',
+      demo0: 'デモ：国営船出航（前夜）', demo1: 'デモ：本日の国土（朝）', demo2: 'デモ：入国カード（午後）', demo3: 'デモ：入国審査開始', demo4: 'デモ：国境に着いた', demo5: 'デモ：出国記録へ', demoR: 'デモ：最初から'
+    },
+    en: {
+      b1k: 'GORIZUSHI REPUBLIC — POP. 16 STANDING',
+      b1h: 'There is <em>a small country</em> in Yanagibashi.',
+      b1b: 'Land area: 38 square meters. Population: sixteen standing guests. Official language: sushi. The border is one indigo curtain.',
+      b2k: 'NATIONAL RESOURCE',
+      b2h: 'The national resource: <em>the sea out front.</em>',
+      b2b: 'No imports (not even from Tokyo). All resources procured directly from the Genkai Sea. The national boat sails into territorial waters nightly.',
+      b3k: 'VISA APPLICATION',
+      b3h: 'Visas issued <em>on the spot.</em>',
+      b3b: 'Pick your date of travel and apply — granted instantly. Until entry, we report from the border waters.',
+      b3c: 'APPLY FOR A VISA',
+      rcaps: 'ENTRY DATE', rsub: 'DATE OF TRAVEL ｜ GORIZUSHI REPUBLIC',
+      s1z: 'Noon entry window', s2z: 'Evening window / 3 left', s3z: 'Evening, 3rd window',
+      gcaps: 'APPLICATION', gsub: 'VISA FORM ・ TWO MINUTES',
+      gname: 'Name (passport spelling not required)',
+      gdiet: 'Declarations (anything you can’t eat)',
+      pcaps: 'VISA FEE', psub: 'PAYMENT GRANTS THE VISA INSTANTLY',
+      pay: 'APPLY & GRANT',
+      cm1: 'VISA GRANTED', cm2: 'Your visa is granted.<br>Affixing it to your passport.', cmbtn: 'RECEIVE PASSPORT',
+      tcaps: 'YOUR VISA', tagT: 'ENTRY VISA', vFee: 'VISA FEE',
+      tagnote: 'Show this at immigration (the curtain). No baggage check — this is a hands-free country.',
+      toJourney: 'PREPARE FOR ENTRY',
+      cdK: 'ENTRY IN', cdS: 'Reports from the border, as they happen',
+      c0h: 'Visa granted',
+      c0b: 'The road to entry: <b>the national boat sails → today’s national resources land → your entry card</b> → immigration.',
+      c1w: 'THE EVE ・ TERRITORIAL WATERS', c1h: 'The national boat sails',
+      c1b: 'The boat departed Koro Island. <b>Procuring national resources — for you.</b>',
+      c2w: 'MORNING ・ NATIONAL RESOURCES', c2h: 'Today’s national territory',
+      c2b: 'Today’s resources have arrived at the border:',
+      c3w: 'AFTERNOON ・ ENTRY CARD', c3h: 'Your entry card',
+      c3b: 'Before entry, our four laws:',
+      c3r1: 'Art. 1 — Eat standing (16 seats, 20 minutes).',
+      c3r2: 'Art. 2 — Hands or chopsticks, both legal.',
+      c3r3: 'Art. 3 — Photos free; flash forbidden.',
+      c3r4: 'Art. 4 — Questions go directly to the King (the chef).',
+      c3rT: 'ENTRY CARD',
+      maplbl: 'Border: by Yanagibashi Market ・ the indigo curtain',
+      c4w: 'NOW ・ IMMIGRATION OPEN', c4h: 'Immigration is open',
+      c4b: '<b>The officer (the chef) is waiting.</b> Passport in hand, to the border (the curtain).',
+      c4btn: 'TO THE BORDER',
+      ew: 'IMMIGRATION', eh: 'Immigration',
+      eb: 'Your passport, please. …Confirmed.',
+      stamped: 'Stamped. Welcome to the Gorizushi Republic.',
+      lgT: 'EXIT RECORD', lsub: 'Record of departure',
+      lgb: 'National resources consumed during your stay.',
+      lsay: '“A fine entry. Your next visa will also be granted on the spot.” — the officer (the chef)',
+      ppT: 'PASSPORT', ppb: 'One stamp per country. Gorizushi borders are multiplying — toward the world’s ports and airports.',
+      again: 'Apply again',
+      demo0: 'DEMO: boat sails (eve)', demo1: 'DEMO: resources land (morning)', demo2: 'DEMO: entry card (afternoon)', demo3: 'DEMO: immigration opens', demo4: 'DEMO: at the border', demo5: 'DEMO: exit record', demoR: 'DEMO: reset'
+    },
+    ko: {
+      b1k: 'GORIZUSHI REPUBLIC — POP. 16 STANDING',
+      b1h: '야나기바시에 <em>작은 나라</em>가 있습니다.',
+      b1b: '국토는 38제곱미터. 인구는 서 있는 손님 16명. 공용어는 스시. 국경은 남색 노렌 한 장입니다.',
+      b2k: 'NATIONAL RESOURCE',
+      b2h: '국가 자원은 <em>눈앞의 바다.</em>',
+      b2b: '수입은 하지 않습니다 (도쿄에서도). 모든 자원은 겐카이나다에서 직접 조달. 국영선이 매일 밤 영해로 나갑니다.',
+      b3k: 'VISA APPLICATION',
+      b3h: '비자는 <em>즉시 발급.</em>',
+      b3b: '여행 날짜를 골라 신청하면 즉시 발급됩니다. 입국까지 국경 바다의 소식을 전해드립니다.',
+      b3c: '비자 신청하기',
+      rcaps: 'ENTRY DATE', rsub: '여행 날짜 ｜ 고리즈시 공화국',
+      s1z: '낮 입국 창구', s2z: '저녁 창구 / 3명', s3z: '저녁 창구 · 3회',
+      gcaps: 'APPLICATION', gsub: '비자 신청서 ・ 2분이면 끝',
+      gname: '이름 (여권 표기가 아니어도 됩니다)',
+      gdiet: '신고 품목 (못 드시는 것)',
+      pcaps: 'VISA FEE', psub: '결제하면 즉시 발급됩니다',
+      pay: '신청하고 발급받기',
+      cm1: 'VISA GRANTED', cm2: '비자가 발급되었습니다.<br>여권에 부착합니다.', cmbtn: '여권 받기',
+      tcaps: 'YOUR VISA', tagT: '입국 사증', vFee: '사증료',
+      tagnote: '입국 심사(노렌)에서 이 여권을. 수하물 검사는 없습니다 — 빈손의 나라니까요.',
+      toJourney: '입국 준비 보기',
+      cdK: 'ENTRY IN ｜ 입국까지', cdS: '국경의 소식을 수시로 전해드립니다',
+      c0h: '비자가 발급되었습니다',
+      c0b: '입국까지의 여정: <b>국영선 출항 → 오늘의 국가 자원 도착 → 입국 카드</b>, 그리고 입국 심사.',
+      c1w: '전날 밤 ・ TERRITORIAL WATERS', c1h: '국영선, 영해로',
+      c1b: '국영선이 코로섬에서 출항했습니다. <b>당신을 위한 국가 자원을 조달 중입니다.</b>',
+      c2w: '아침 ・ NATIONAL RESOURCES', c2h: '오늘의 국토',
+      c2b: '오늘의 자원이 국경에 도착했습니다:',
+      c3w: '오후 ・ ENTRY CARD', c3h: '입국 카드 확인',
+      c3b: '입국 전, 이 나라의 법률 네 가지만.',
+      c3r1: '제1조 — 서서 먹을 것 (16석 · 20분).',
+      c3r2: '제2조 — 손도 젓가락도 합법.',
+      c3r3: '제3조 — 촬영 자유. 플래시 금지.',
+      c3r4: '제4조 — 질문은 국왕(셰프)에게 직접.',
+      c3rT: 'ENTRY CARD ｜ 입국 카드',
+      maplbl: '국경: 야나기바시 시장 옆 ・ 남색 노렌',
+      c4w: 'NOW ・ IMMIGRATION OPEN', c4h: '입국 심사 시작',
+      c4b: '<b>심사관(셰프)이 기다립니다.</b> 여권을 들고 국경(노렌)으로.',
+      c4btn: '국경으로',
+      ew: 'IMMIGRATION', eh: '입국 심사',
+      eb: '여권을 제시해 주세요. …확인되었습니다.',
+      stamped: '도장이 찍혔습니다. 고리즈시 공화국에 오신 것을 환영합니다.',
+      lgT: 'EXIT RECORD', lsub: '출국 기록',
+      lgb: '체류 중 소비한 국가 자원.',
+      lsay: '“좋은 입국이었습니다. 다음 비자도 즉시 발급됩니다.” — 심사관(셰프)',
+      ppT: 'PASSPORT ｜ 여행 기록', ppb: '한 나라에 도장 하나. 고리즈시의 국경은 세계의 항구와 공항으로 늘어납니다.',
+      again: '다시 비자 신청부터',
+      demo0: '데모: 국영선 출항 (전날)', demo1: '데모: 오늘의 국토 (아침)', demo2: '데모: 입국 카드 (오후)', demo3: '데모: 입국 심사 시작', demo4: '데모: 국경 도착', demo5: '데모: 출국 기록', demoR: '데모: 처음부터'
+    }
+  }
+};
+</script>
+<script src="../core.js"></script>
+</body>
+</html>

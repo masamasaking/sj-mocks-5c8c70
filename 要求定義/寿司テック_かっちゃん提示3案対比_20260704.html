@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THREE｜伍り寿し かっちゃん提示3案＋二期工事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F0EEE8;--ink:#1A1714;--enji:#8E1F2F;--gold:#A98D55;--line:#C9C4B8;--mute:#8b8577;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);background-image:var(--grain);color:var(--ink);
+  font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;line-height:1.9;-webkit-text-size-adjust:100%}
+.page{max-width:1080px;margin:0 auto;padding:48px 22px 90px}
+h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;
+  font-size:clamp(44px,10vw,92px);letter-spacing:-0.02em;line-height:.95;margin:18px 0 6px}
+.sub{font-size:13px;letter-spacing:.32em;margin-bottom:14px}
+.lede{font-size:12.5px;color:#4c463c;max-width:42em;margin-bottom:8px}
+.lede b{color:var(--enji)}
+.principle{border:1.5px solid var(--enji);background:rgba(142,31,47,.05);padding:14px 18px;margin:20px 0 36px;font-size:13px;letter-spacing:.06em;line-height:2}
+.principle b{color:var(--enji)}
+.mon{width:40px;height:40px}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:12px}
+th{font-family:"Helvetica Neue",Helvetica,sans-serif;font-size:10px;letter-spacing:.2em;text-align:left;
+  border-bottom:2px solid var(--ink);padding:10px 12px;color:#4c463c;vertical-align:bottom}
+th.case{font-family:"Shippori Mincho",serif;font-size:16px;letter-spacing:.14em;color:var(--ink)}
+th .tag{display:block;font-size:9px;letter-spacing:.24em;color:var(--enji);margin-bottom:4px}
+td{border-bottom:1px solid var(--line);padding:12px;vertical-align:top;line-height:1.9}
+td.k{font-size:10.5px;letter-spacing:.14em;color:var(--mute);white-space:nowrap;font-weight:600}
+td b{color:var(--enji)}
+tr.hl td{background:rgba(142,31,47,.04)}
+.sec{font-size:12px;letter-spacing:.3em;color:var(--mute);margin:44px 0 12px}
+.futures{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.futures{grid-template-columns:1fr}}
+.fut{border:1px solid var(--ink);background:#F7F5EE;padding:20px}
+.fut .fk{font-family:"Helvetica Neue",Helvetica,sans-serif;font-size:10px;letter-spacing:.3em;color:var(--gold)}
+.fut h3{font-size:18px;font-weight:700;letter-spacing:.14em;margin:6px 0 8px}
+.fut p{font-size:12px;color:#4c463c;line-height:2}
+.fut .req{font-size:10.5px;color:var(--mute);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;letter-spacing:.06em}
+.foot{margin-top:40px;font-size:11.5px;color:#6d675c;letter-spacing:.06em;line-height:2.2}
+.foot b{color:var(--enji)}
+@media print{body{background:#fff}.page{padding:8mm}}
+</style>
+</head>
+<body>
+<div class="page">
+  <svg class="mon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#1A1714" stroke-width="7"/><polygon points="50,16 63,30 37,30" fill="#1A1714"/><polygon points="20,50 34,37 34,63" fill="#1A1714"/><polygon points="80,50 66,37 66,63" fill="#1A1714"/><polygon points="50,84 37,70 63,70" fill="#1A1714"/><rect x="41" y="38" width="18" height="5.5" fill="#1A1714"/><rect x="41" y="48" width="18" height="5.5" fill="#1A1714"/><rect x="41" y="58" width="18" height="5.5" fill="#1A1714"/></svg>
+  <h1>THREE</h1>
+  <div class="sub">かっちゃんに当てる三案 ＋ 二期工事</div>
+  <p class="lede">
+    予約決済アプリの<b>骨格（席をどう売るか）</b>を決めるための三択。テイスト（見た目）は別の議論としてジャーニー比較にある。
+    モック3本（finals_20260704）・要求定義v0.2・機能フロー比較とセット。
+  </p>
+  <div class="principle">
+    前提の原則（DEC-015仮決め）：<b>変動価格は、客の能動的な選択の結果としてのみ存在させる。</b><br>
+    競り＝客が値を決めるからいい。白札＝委ねた見返りに安いからいい。「店が値を通告して承諾させる」型（旧P2）は見送り。
+  </div>
+
+  <div class="tscroll">
+  <table>
+    <thead><tr>
+      <th style="width:12%"></th>
+      <th class="case" style="width:30%"><span class="tag">本命</span>案A 港</th>
+      <th class="case" style="width:28%"><span class="tag">対抗・削る勇気</span>案B 一本刀</th>
+      <th class="case" style="width:28%"><span class="tag">対抗・尖る勇気</span>案C 市場</th>
+    </tr></thead>
+    <tbody>
+      <tr class="hl"><td class="k">骨格</td>
+        <td><b>席ポートフォリオ</b>。売り方を配分で持つ</td>
+        <td>前払い予約のみ。1つの売り方を磨き切る</td>
+        <td><b>予約が存在しない</b>。当日性に全振り</td></tr>
+      <tr><td class="k">席配分（16席）</td>
+        <td>予約10（価格ロック前払い）＋当日行列4＋競り2（夜のみ）</td>
+        <td>予約16（全席前払い）</td>
+        <td>行列14＋競り2（全席当日）</td></tr>
+      <tr><td class="k">客の意思決定</td>
+        <td>入口で選ぶ：予約する／今日並ぶ／競る</td>
+        <td>予約時の1回だけ</td>
+        <td>店前で並ぶ or 競る</td></tr>
+      <tr><td class="k">金の動き</td>
+        <td>前払い＋店頭（行列分）＋落札時</td>
+        <td>前払いのみ</td>
+        <td>店頭＋落札時のみ</td></tr>
+      <tr><td class="k">ゴリさんの日次負荷</td>
+        <td>朝の基準価格＋相場掲示。競りは自動締め</td>
+        <td><b>朝1回で終わり（最軽）</b></td>
+        <td>朝の相場掲示＋列の見守り</td></tr>
+      <tr><td class="k">実装の重さ</td>
+        <td>中（P1＋P3＋P5の部品組み）</td>
+        <td><b>最軽・最速。1ヶ月級</b></td>
+        <td>中（行列系＋競り）</td></tr>
+      <tr><td class="k">リピート層（旧P4）</td>
+        <td>記憶＋ご褒美（競り招待・行列スキップ・申告引き継ぎ）を二期で載せる</td>
+        <td>載せられる（記憶のみ）</td>
+        <td>載せにくい（識別の接点が薄い）</td></tr>
+      <tr><td class="k">捨てるもの</td>
+        <td>シンプルさ。枠管理の複雑さを引き受ける</td>
+        <td>当日フラッと客・遊び・話題性</td>
+        <td>売上の確実性・仕入れ逆連携・雨の日</td></tr>
+      <tr><td class="k">強み</td>
+        <td>確実性×フラッと×話題性の全取り。<b>二期工事の土台になる</b></td>
+        <td>no-show消滅・発注が読める・立ち上げ最速</td>
+        <td>空港ビジョンに一番素直。行列自体が広告</td></tr>
+      <tr><td class="k">リスク</td>
+        <td>初手から3系統のオペ。競りがブランドと合うか</td>
+        <td>体験の平坦さ。話題が作りにくい</td>
+        <td>収益が読めない。11月までの実証が難しい</td></tr>
+      <tr><td class="k">マリンテック展示</td>
+        <td>競り2席＋行列ライブが動く＝映える</td>
+        <td>地味（体験ジャーニーの演出で補う）</td>
+        <td><b>展示映え最強</b>（行列と競りをブースで再現）</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="sec">追補（7/4夜） ｜ 案D 競り舟 — テックの本命として追加（DEC-017）</div>
+  <div class="futures">
+    <div class="fut" style="grid-column:1/-1;border-color:var(--enji)">
+      <div class="fk" style="color:var(--enji)">案D ・ 第4案</div>
+      <h3>競り舟 — 時価の見える化</h3>
+      <p>先着12席は<b>本日の提示価格で買った瞬間ロック</b>（早いほど安い航空券型DP）。大物枠4席は入札制で、
+      <b>入札の上乗せ分がそのまま翌朝の買付原資になる</b>——客の期待が市場での買付力に変わる。時価指数・根拠・取得原価まで全公開。
+      価格が動くのは購入前だけ（DEC-015適合）。モックは abc_20260704/d.html。</p>
+      <div class="req">重い宿題：買付失敗時の返金設計（R-03直結）・市場で負けた日の体験・ゴリさんの市場実況の運用</div>
+    </div>
+    <div class="fut">
+      <div class="fk">二期 ・ 劇場</div>
+      <h3>劇場 — 席ではなく「回」を売る</h3>
+      <p>19時の回＝16人一斉スタートの20分公演。おまかせが「上演」になり、回転制がそのまま演出になる。
+      公演チケット・一斉入替・開演厳守。<b>マリンテックの出展演出としても使える</b>（1日◯回上演の立ち食い劇場）。</p>
+      <div class="req">要る機能：回単位の在庫・開演通知・遅刻規定。案Aの予約枠の売り方を差し替えるだけで成立</div>
+    </div>
+    <div class="fut">
+      <div class="fk">二期 ・ 取次</div>
+      <h3>取次 — 席をホテルに卸す</h3>
+      <p>中洲・博多のコンシェルジュが「今夜2席」を押さえられるパートナー枠。インバウンド動線の実態（ホテル経由）に乗る。
+      <b>前受金で売上が立ち、URAKATAの座組が活きるB2B2C</b>。多店舗化したら取次網ごと横展開できる。</p>
+      <div class="req">要る機能：パートナー向け枠・招待コード・手数料設計。案Aの予約枠の一部を卸すだけで成立</div>
+    </div>
+  </div>
+
+  <p class="foot">
+    決め方の提案：まず<b>B（削る）とC（尖る）のどちらに心が動くか</b>を聞く → その揺れ幅がそのまま案Aの配分調整になる。<br>
+    決まったら：選ばれた骨格 × テイスト（ジャーニー比較から選択）で統合版v1 → ゴリさんオペ確認 → G1収束。<br>
+    GORIZUSHI — THE THREE ・ 2026.07.04 ・ 要求定義v0.2／フロー比較／モック3本（finals_20260704）とセット
+  </p>
+</div>
+</body>
+</html>

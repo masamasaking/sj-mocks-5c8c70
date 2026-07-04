@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>伍り寿し｜ジャーニー 追跡 — 相場</title>
+<meta name="theme-color" content="#12100C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../v5_ticker/style.css">
+<style>
+/* 追跡ジャーニー専用 */
+.track{border:1.5px solid var(--ink);background:var(--panel);margin-bottom:22px}
+.track .thead{background:var(--ink);color:var(--paper);font-size:8.5px;letter-spacing:.24em;padding:7px 12px;display:flex;justify-content:space-between}
+.tev{display:flex;gap:12px;padding:13px 14px;border-bottom:1px dashed var(--line);position:relative}
+.tev:last-child{border-bottom:0}
+.tev .dot{width:10px;height:10px;border:1.5px solid var(--ink);background:var(--paper);flex:0 0 10px;margin-top:4px}
+.tev.done .dot{background:var(--enji);border-color:var(--enji)}
+.tev.now .dot{background:var(--ink);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.tev .tw{font-size:9px;letter-spacing:.1em;color:var(--mute);width:74px;flex:0 0 74px;line-height:1.7}
+.tev .tt{font-family:var(--jp);font-size:13.5px;font-weight:700;letter-spacing:.06em}
+.tev .td{font-size:10px;color:var(--mute);letter-spacing:.03em;line-height:1.9;margin-top:2px}
+.tev .td b{color:var(--enji)}
+.tev.pending{opacity:.4}
+.receipt{border:1.5px solid var(--ink);background:#fff;margin-top:16px}
+.receipt .rhead{background:var(--ink);color:var(--paper);font-size:8.5px;letter-spacing:.24em;padding:7px 12px;text-align:center}
+.receipt .rrow{display:flex;justify-content:space-between;font-size:11px;padding:9px 14px;border-bottom:1px dashed var(--line);color:#514c40}
+.receipt .rrow b{font-weight:600;color:var(--ink)}
+.receipt .rrow.sum{border-top:1.5px solid var(--ink);border-bottom:0}
+.receipt .rrow.sum b{font-family:var(--jp);font-size:16px;color:var(--enji)}
+.receipt .rnote{font-size:9px;color:var(--mute);padding:8px 14px 12px;letter-spacing:.04em;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="lsw" id="lsw">
+    <button data-l="ja" onclick="setL('ja')">JA</button>
+    <button data-l="en" onclick="setL('en')">EN</button>
+    <button data-l="ko" onclick="setL('ko')">KO</button>
+  </nav>
+  <div id="app"></div>
+</div>
+<script>
+function trackEvent(cls, when, title, detail){
+  return `<div class="tev ${cls}"><span class="dot"></span><span class="tw">${when}</span><div><div class="tt">${title}</div><div class="td">${detail}</div></div></div>`;
+}
+window.GZ_THEME = {
+  img: {
+    chBoat: '../img/boat-fog.jpg',
+    chMorning: '../img/fish-many.jpg',
+    chPrep: '../img/kitchen-steam.jpg'
+  },
+  views: {
+    home: function(){
+      const p = state.phase;
+      const b = state.booking;
+      const ev = [];
+      ev.push(trackEvent('done', 'T-2 ・ 19:04', t('e0t'), t('e0d') + ' ' + esc(b ? b.code : '')));
+      ev.push(p >= 1 ? trackEvent(p === 1 ? 'now' : 'done', 'T-1 ・ 22:00', t('e1t'), t('e1d')) : trackEvent('pending', 'T-1 ・ 22:00', t('e1t'), t('pend')));
+      ev.push(p >= 2 ? trackEvent(p === 2 ? 'now' : 'done', 'T-0 ・ 04:12', t('e2t'), t('e2d')) : trackEvent('pending', 'T-0 ・ 04:12', t('e2t'), t('pend')));
+      ev.push(p >= 2 ? trackEvent(p === 2 ? 'now' : 'done', 'T-0 ・ 07:15', t('e3t'), t('e3d')) : trackEvent('pending', 'T-0 ・ 07:15', t('e3t'), t('pend')));
+      ev.push(p >= 3 ? trackEvent(p === 3 ? 'now' : 'done', 'T-0 ・ 14:00', t('e4t'), t('e4d')) : trackEvent('pending', 'T-0 ・ 14:00', t('e4t'), t('pend')));
+      ev.push(p >= 4 ? trackEvent('now', 'T-0 ・ ' + (b ? esc(b.seat) : ''), t('e5t'), t('e5d')) : trackEvent('pending', 'T-0', t('e5t'), t('pend')));
+      const pct = [8, 25, 60, 60, 82, 96][Math.min(p + 1, 5)];
+      return `
+      <div class="page">
+        <div class="count"><span class="k">${t('cdK')}</span><div class="v">${pct}%</div><div class="s">${t('cd' + Math.min(p, 5))}</div></div>
+        <div class="track">
+          <div class="thead"><span>${t('trkT')}</span><span>${esc(b ? b.code : '')}</span></div>
+          ${ev.join('')}
+        </div>
+        ${p >= 1 ? ph('chBoat','ch-ph') : ''}
+        ${p >= 2 ? `<div class="chapter open" style="margin-top:18px"><div class="when">${t('c2w')}</div><h3>${t('c2h')}</h3><div class="body">
+          <div class="card">${['f1','f2','f3','f4'].map(f => `<div class="fishline"><b>${t(f)}</b><span class="o">${t(f + 'o')}</span>${t(f + 't') ? `<span class="tag">${t(f + 't')}</span>` : ''}</div>`).join('')}</div></div></div>` : ''}
+        ${p >= 4 ? `<div style="margin-top:16px"><button class="btn accent" onclick="go('entry')">${t('c4btn')}</button></div>` : ''}
+      </div>`;
+    },
+    log: function(){
+      const b = state.booking;
+      const rows = t('costRows').map(r => `<div class="rrow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+      return `
+      <div class="page">
+        <div class="log-head">${monSVG('currentColor','mon-s')}
+          <h1 class="log-t">${t('lgT')}</h1>
+          <div class="sub-h" style="margin-bottom:0">${t('lsub')}</div></div>
+        <div class="receipt">
+          <div class="rhead">${t('rcptT')} ・ ${esc(b ? b.code : '')}</div>
+          ${rows}
+          <div class="rrow sum"><span>${t('rcptSum')}</span><b>¥8,800</b></div>
+          <div class="rnote">${t('rcptNote')}</div>
+        </div>
+        <p class="note" style="margin-top:14px">${t('lgb')}</p>
+        <div class="piece-grid">${t('pieces').map(pp => `<div class="piece"><b>${pp[0]}</b><span>${pp[1]}</span></div>`).join('')}</div>
+        <div class="passport"><h3>${t('ppT')}</h3><p class="note">${t('ppb')}</p>
+          <div class="pp-grid">
+            <div class="pp stamped">${monSVG('var(--stamp-c)','')}<div class="nm">${t('pp1')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp2')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp3')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp4')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp5')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp6')}</div></div>
+          </div></div>
+        <div class="foot-fix"><button class="btn" onclick="resetAll()">${t('again')}</button></div>
+      </div>`;
+    }
+  },
+  dict: {
+    ja: {
+      b1k: 'GORIZUSHI LOGISTICS — TRACK YOUR FISH',
+      b1h: 'あなたの魚に、<em>追跡番号を。</em>',
+      b1b: '宅配便は追えるのに、今夜の寿司ネタは追えない——おかしいと思っていました。伍り寿しの魚は、海の上から追跡できます。',
+      b2k: 'NO MIDDLE MEN',
+      b2h: '経由地、<em>ゼロ。</em>',
+      b2b: '豊洲も、仲卸も、冷凍庫も経由しません。小呂島の船から柳橋のまな板まで、直行便。だから追跡はシンプルです。',
+      b3k: 'PLACE YOUR ORDER',
+      b3h: '発注は、<em>三十秒。</em>',
+      b3b: '席の発注＝魚の発注。確定した瞬間から、あなたの十五貫のトラッキングが始まります。',
+      b3c: '発 注 す る',
+      rcaps: 'ORDER ENTRY', rsub: '発注 ｜ 受け渡し枠をえらぶ',
+      s1z: '昼の受け渡し', s2z: '夜の受け渡し／残り三席', s3z: '夜の受け渡し・三巡目',
+      gcaps: 'CONSIGNEE', gsub: '受取人情報',
+      pcaps: 'SETTLE', psub: '約定 ｜ 決済で発注が確定します',
+      pay: '約 定 す る',
+      cm1: 'ORDER CONFIRMED', cm2: '発注を確定しました。<br>追跡番号を発行します。', cmbtn: '追 跡 番 号 を 受 け 取 る',
+      tcaps: 'TRACKING', tagT: '発注書・追跡番号',
+      tagnote: 'この番号で、海からまな板まで追えます。当日はこれを見せるだけ。',
+      toJourney: '追 跡 を 開 始',
+      cdK: 'DELIVERY PROGRESS ｜ 進捗', cdS: 'ステータスは自動で更新されます',
+      trkT: 'SHIPMENT TRACKING ｜ 貨物追跡',
+      pend: '——',
+      e0t: '発注確定', e0d: '約定 ¥8,800/名 ・ 追跡番号',
+      e1t: '出航', e1d: '小呂島発 ・ 玄界灘 <b>33.8°N 130.1°E</b> ・ 中潮 ・ 北北西3m',
+      e2t: '漁獲', e2d: 'クエ <b>4.2kg</b> 確保 ・ 一本釣り ・ 血抜き船上処理',
+      e3t: '水揚げ・陸送', e3d: '柳橋着 07:15 ・ 輸送時間 <b>1時間35分</b>（豊洲経由なら+36時間）',
+      e4t: '仕込み', e4d: '穴子炊き上げ ・ 玉子焼成 ・ 熟成なし＝当日勝負',
+      e5t: '受け渡し準備完了', e5d: 'まな板の上で待機中。<b>あとは、あなたが立つだけ。</b>',
+      c2w: 'MANIFEST ・ 07:15', c2h: '本日の積荷目録',
+      c4btn: '受 け 渡 し へ',
+      ew: 'PICKUP', eh: '受け渡し',
+      eb: '追跡番号をご提示ください。最終区間（まな板→あなた）は店主が直接配達します。',
+      lgT: '取 引 明 細', lsub: '受け渡し完了',
+      rcptT: 'COST BREAKDOWN ｜ 原価の内訳（1名分）',
+      costRows: [['魚（小呂島・柳橋直買い）','¥3,300'],['米・赤酢・海苔','¥700'],['煮切り・タレ・仕込み燃料','¥800'],['職人の手（修業12年）','¥2,600'],['店賃・器・光熱','¥900'],['利益（次の海への投資）','¥500']],
+      rcptSum: '合計',
+      rcptNote: '※ 内訳はモック用の仮数字。本実装では実データに接続し、日々の相場で変動します。隠すものが無いのが、うちの値付けです。',
+      lgb: '受け渡した十五貫のうち、主なもの。',
+      ppT: 'LEDGER ｜ 取引履歴', ppb: '一店で一判。取引所は世界の港と空港へ。',
+      again: 'もう一度、発注から',
+      demo0: 'デモ：出航（前夜）', demo1: 'デモ：漁獲〜水揚げ（朝）', demo2: 'デモ：仕込み（昼）', demo3: 'デモ：受け渡し準備完了', demo4: 'デモ：受け渡しへ', demo5: 'デモ：取引明細へ', demoR: 'デモ：最初から'
+    },
+    en: {
+      b1k: 'GORIZUSHI LOGISTICS — TRACK YOUR FISH',
+      b1h: 'Your fish deserves <em>a tracking number.</em>',
+      b1b: 'You can track a parcel, but not tonight’s sushi — that always seemed wrong. At Gorizushi, your fish is trackable from the open sea.',
+      b2k: 'NO MIDDLE MEN',
+      b2h: 'Stopovers: <em>zero.</em>',
+      b2b: 'No Tokyo, no wholesalers, no freezers. Direct from the Koro Island boat to the Yanagibashi cutting board. That is why tracking is simple.',
+      b3k: 'PLACE YOUR ORDER',
+      b3h: 'Order in <em>thirty seconds.</em>',
+      b3b: 'Ordering a seat is ordering the fish. The moment it settles, tracking begins on your fifteen pieces.',
+      b3c: 'PLACE ORDER',
+      rcaps: 'ORDER ENTRY', rsub: 'PICK YOUR DELIVERY WINDOW',
+      s1z: 'Noon delivery', s2z: 'Evening delivery / 3 left', s3z: 'Evening, 3rd window',
+      gcaps: 'CONSIGNEE', gsub: 'RECEIVER DETAILS',
+      pcaps: 'SETTLE', psub: 'PAYMENT SETTLES THE ORDER',
+      pay: 'SETTLE ORDER',
+      cm1: 'ORDER CONFIRMED', cm2: 'Your order is settled.<br>Issuing the tracking number.', cmbtn: 'GET TRACKING NUMBER',
+      tcaps: 'TRACKING', tagT: 'ORDER ・ TRACKING NO.',
+      tagnote: 'Track your fish from sea to cutting board. On the day, just show this.',
+      toJourney: 'START TRACKING',
+      cdK: 'DELIVERY PROGRESS', cdS: 'Status updates automatically',
+      trkT: 'SHIPMENT TRACKING',
+      pend: '——',
+      e0t: 'Order settled', e0d: 'Settled at ¥8,800/guest ・ tracking no.',
+      e1t: 'Departed', e1d: 'Koro Island ・ Genkai Sea <b>33.8°N 130.1°E</b> ・ mid tide ・ NNW 3m',
+      e2t: 'Caught', e2d: 'Kue grouper <b>4.2kg</b> secured ・ line-caught ・ bled on board',
+      e3t: 'Landed & transported', e3d: 'Arrived Yanagibashi 07:15 ・ transit <b>1h 35m</b> (via Tokyo: +36h)',
+      e4t: 'Prep', e4d: 'Anago simmered ・ tamago baked ・ no aging = same-day game',
+      e5t: 'Ready for handover', e5d: 'Waiting on the cutting board. <b>The last step is you, standing.</b>',
+      c2w: 'MANIFEST ・ 07:15', c2h: 'Today’s cargo manifest',
+      c4btn: 'TO PICKUP',
+      ew: 'PICKUP', eh: 'Handover',
+      eb: 'Show the tracking number. The final mile (board → you) is delivered by the chef, in person.',
+      lgT: 'THE RECEIPT', lsub: 'Delivery complete',
+      rcptT: 'COST BREAKDOWN (PER GUEST)',
+      costRows: [['Fish (Koro Is., bought direct)','¥3,300'],['Rice, red vinegar, nori','¥700'],['Sauces & prep fuel','¥800'],['The chef’s hands (12 yrs)','¥2,600'],['Rent, ware, utilities','¥900'],['Profit (invested in the next sea)','¥500']],
+      rcptSum: 'TOTAL',
+      rcptNote: '* Mock figures. In production this connects to live data and moves with the daily market. Our pricing hides nothing.',
+      lgb: 'Highlights of the fifteen pieces delivered.',
+      ppT: 'LEDGER', ppb: 'One seal per house. The exchange expands to the world’s ports and airports.',
+      again: 'Order again',
+      demo0: 'DEMO: departed (eve)', demo1: 'DEMO: caught & landed', demo2: 'DEMO: prep', demo3: 'DEMO: ready for handover', demo4: 'DEMO: to pickup', demo5: 'DEMO: the receipt', demoR: 'DEMO: reset'
+    },
+    ko: {
+      b1k: 'GORIZUSHI LOGISTICS — TRACK YOUR FISH',
+      b1h: '당신의 생선에 <em>운송장 번호를.</em>',
+      b1b: '택배는 추적되는데 오늘 밤 스시 재료는 추적이 안 된다 — 늘 이상했습니다. 고리즈시의 생선은 바다 위에서부터 추적됩니다.',
+      b2k: 'NO MIDDLE MEN',
+      b2h: '경유지 <em>제로.</em>',
+      b2b: '도쿄도, 중간 도매상도, 냉동고도 없습니다. 코로섬의 배에서 야나기바시의 도마까지 직행. 그래서 추적이 단순합니다.',
+      b3k: 'PLACE YOUR ORDER',
+      b3h: '발주는 <em>30초.</em>',
+      b3b: '좌석 발주가 곧 생선 발주. 체결되는 순간, 당신의 15칸 추적이 시작됩니다.',
+      b3c: '발주하기',
+      rcaps: 'ORDER ENTRY', rsub: '인도 시간대 선택',
+      s1z: '낮 인도', s2z: '저녁 인도 / 3석', s3z: '저녁 인도 · 3회',
+      gcaps: 'CONSIGNEE', gsub: '수취인 정보',
+      pcaps: 'SETTLE', psub: '결제로 발주가 체결됩니다',
+      pay: '체결하기',
+      cm1: 'ORDER CONFIRMED', cm2: '발주가 체결되었습니다.<br>운송장 번호를 발행합니다.', cmbtn: '운송장 번호 받기',
+      tcaps: 'TRACKING', tagT: '발주서 · 운송장 번호',
+      tagnote: '이 번호로 바다에서 도마까지 추적됩니다. 당일엔 이것만 보여주세요.',
+      toJourney: '추적 시작',
+      cdK: 'DELIVERY PROGRESS ｜ 진행률', cdS: '상태는 자동으로 갱신됩니다',
+      trkT: 'SHIPMENT TRACKING ｜ 화물 추적',
+      pend: '——',
+      e0t: '발주 체결', e0d: '체결가 ¥8,800/인 ・ 운송장',
+      e1t: '출항', e1d: '코로섬발 ・ 겐카이나다 <b>33.8°N 130.1°E</b> ・ 중조 ・ 북북서 3m',
+      e2t: '어획', e2d: '자바리 <b>4.2kg</b> 확보 ・ 외줄낚시 ・ 선상 피빼기',
+      e3t: '양륙·운송', e3d: '야나기바시 도착 07:15 ・ 운송 <b>1시간 35분</b> (도쿄 경유라면 +36시간)',
+      e4t: '준비', e4d: '아나고 조림 완료 ・ 계란 굽기 완료 ・ 숙성 없음 = 당일 승부',
+      e5t: '인도 준비 완료', e5d: '도마 위에서 대기 중. <b>마지막 단계는 당신이 서는 것.</b>',
+      c2w: 'MANIFEST ・ 07:15', c2h: '오늘의 적하 목록',
+      c4btn: '인도받으러 가기',
+      ew: 'PICKUP', eh: '인도',
+      eb: '운송장 번호를 제시해 주세요. 마지막 구간(도마 → 당신)은 셰프가 직접 배달합니다.',
+      lgT: '거 래 명 세', lsub: '인도 완료',
+      rcptT: 'COST BREAKDOWN ｜ 원가 내역 (1인분)',
+      costRows: [['생선 (코로섬 직매입)','¥3,300'],['쌀·붉은 식초·김','¥700'],['소스·준비 연료','¥800'],['장인의 손 (수련 12년)','¥2,600'],['임대료·그릇·광열','¥900'],['이익 (다음 바다에 투자)','¥500']],
+      rcptSum: '합계',
+      rcptNote: '* 목업용 가상 수치. 실제 구현에서는 실데이터와 연결되어 시세에 따라 변동합니다. 숨기는 것이 없는 가격입니다.',
+      lgb: '인도된 15칸 중 주요 품목.',
+      ppT: 'LEDGER ｜ 거래 이력', ppb: '한 집에 도장 하나. 거래소는 세계의 항구와 공항으로.',
+      again: '다시 발주하기',
+      demo0: '데모: 출항 (전날)', demo1: '데모: 어획~양륙 (아침)', demo2: '데모: 준비 (낮)', demo3: '데모: 인도 준비 완료', demo4: '데모: 인도받으러', demo5: '데모: 거래 명세', demoR: '데모: 처음부터'
+    }
+  }
+};
+</script>
+<script src="../core.js"></script>
+</body>
+</html>

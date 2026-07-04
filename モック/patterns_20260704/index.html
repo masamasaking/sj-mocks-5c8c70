@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PATTERNS｜伍り寿し 機能パターン比較 P1〜P7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F0EEE8;--ink:#1A1714;--enji:#8E1F2F;--line:#C9C4B8;--mute:#8b8577;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);background-image:var(--grain);color:var(--ink);
+  font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;line-height:1.9;-webkit-text-size-adjust:100%}
+.page{max-width:900px;margin:0 auto;padding:48px 24px 90px}
+h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;
+  font-size:clamp(44px,11vw,100px);letter-spacing:-0.02em;line-height:.95;margin:18px 0 6px}
+.sub{font-size:13px;letter-spacing:.32em;margin-bottom:16px}
+.lede{font-size:12.5px;color:#4c463c;max-width:38em;margin-bottom:12px}
+.lede b{color:var(--enji)}
+.rule{font-size:11px;color:var(--mute);border:1px solid var(--line);background:#F7F5EE;
+  padding:10px 14px;margin-bottom:36px;letter-spacing:.06em;line-height:2}
+.rule b{color:var(--ink)}
+.mon{width:40px;height:40px}
+.row{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding:20px 4px;
+  text-decoration:none;color:var(--ink);transition:padding .2s;flex-wrap:wrap}
+.row:last-of-type{border-bottom:1px solid var(--ink)}
+.row:hover{padding-left:14px;background:rgba(255,255,255,.5)}
+.row .no{font-family:"Helvetica Neue",Helvetica,sans-serif;font-size:11px;letter-spacing:.2em;color:var(--enji);width:2.6em;font-weight:700}
+.row h2{font-size:19px;font-weight:700;letter-spacing:.12em}
+.row .k{font-size:10.5px;color:var(--mute);letter-spacing:.1em;margin-left:auto;text-align:right}
+.row p{font-size:11.5px;color:#6d675c;line-height:1.95;width:100%;padding-left:calc(2.6em + 16px)}
+@media(max-width:600px){.row p{padding-left:0}}
+.sec{font-size:12px;letter-spacing:.3em;color:var(--mute);margin:34px 0 10px}
+.foot{margin-top:40px;font-size:11.5px;color:#6d675c;letter-spacing:.06em;line-height:2.2}
+.foot b{color:var(--enji)}
+</style>
+</head>
+<body>
+<div class="page">
+  <svg class="mon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#1A1714" stroke-width="7"/><polygon points="50,16 63,30 37,30" fill="#1A1714"/><polygon points="20,50 34,37 34,63" fill="#1A1714"/><polygon points="80,50 66,37 66,63" fill="#1A1714"/><polygon points="50,84 37,70 63,70" fill="#1A1714"/><rect x="41" y="38" width="18" height="5.5" fill="#1A1714"/><rect x="41" y="48" width="18" height="5.5" fill="#1A1714"/><rect x="41" y="58" width="18" height="5.5" fill="#1A1714"/></svg>
+  <h1>PATTERNS</h1>
+  <div class="sub">機能骨格の比較 ｜ P1〜P7</div>
+  <p class="lede">ジャーニー比較の反省から、今回は<b>機能だけが違う</b>。意思決定の回数・金が動くタイミング・店の入力・通知——骨格の差だけを触って比べるためのモック。</p>
+  <div class="rule"><b>比較のルール：</b>テイストはV2（和紙）に固定・日本語のみ（多言語化は骨格決定後）・数字は全て仮。
+  要求の全量は 要求定義v0.2、分岐の一覧は パターン別フロー比較 を正とする。右下の⏩で時間が進む。</div>
+
+  <div class="sec">基本4パターン</div>
+  <a class="row" href="p1.html"><span class="no">P1</span><h2>旅マエ前払い（A型）</h2><span class="k">意思決定1回・¥1回</span>
+    <p>価格を見て決める、それで終わり。当日は握るだけ。前日夜に発注が読めるのは店側の隠れた武器。</p></a>
+  <a class="row" href="p2.html"><span class="no">P2</span><h2>当日相場（B型）</h2><span class="k">意思決定2回・¥2回</span>
+    <p>席だけ確保→16:00価格確定通知→承諾か辞退か。「承諾」という第二の関門が生える。</p></a>
+  <a class="row" href="p3.html"><span class="no">P3</span><h2>ウォークイン行列</h2><span class="k">予約なし・¥店頭1回</span>
+    <p>整理券・残枠ライブ・呼び出し・5分ルール。予約決済アプリという前提への対案。空港に一番素直。</p></a>
+  <a class="row" href="p4.html"><span class="no">P4</span><h2>出し分け（C型）</h2><span class="k">識別必須・P1+P2両載せ</span>
+    <p>初回は前払い、常連は当日相場。記憶がリピートの報酬になる代わりに、ゲスト完結を捨てる。</p></a>
+
+  <div class="sec">拡張3パターン</div>
+  <a class="row" href="p5.html"><span class="no">P5</span><h2>競り（ぶっ飛び①）</h2><span class="k">客が価格を決める</span>
+    <p>16席のうち4席を毎晩オークション。入札→上回られ通知→再入札or降りる。DPの可視化の極致、展示映え最強。</p></a>
+  <a class="row" href="p6.html"><span class="no">P6</span><h2>白札（ぶっ飛び②）</h2><span class="k">日時を店が決める</span>
+    <p>「今週のどこか」を2割引で買い、前日に割当が届く。委ねるほど安い——実は「海に委ねる」思想に一番近い。</p></a>
+  <a class="row" href="p7.html"><span class="no">P7</span><h2>併用＝P1×P3（新対抗）</h2><span class="k">入口で二択</span>
+    <p>予約12席＋当日行列4席。売上の確実性とふらっと客を両取り。予約の空きは当日枠へ自動開放。</p></a>
+
+  <p class="foot">
+    見方：全部触って「<b>客として一番自然だったのはどれか</b>」「<b>店として回るのはどれか</b>」の2軸でメモ。<br>
+    ここで選ぶのは骨格＝DEC-001の実質決定。テイスト（見た目）はジャーニー比較（journeys_20260704）から別途選べる。<br>
+    GORIZUSHI — FUNCTIONAL PATTERNS ・ 2026.07.04 ・ 要求定義v0.2とセット
+  </p>
+</div>
+</body>
+</html>

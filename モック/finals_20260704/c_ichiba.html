@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案C 市場｜かっちゃん提示3案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="../patterns_20260704/patterns.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 三案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="../patterns_20260704/pc.js"></script>
+<script>
+const state = { v: 'board', party: 2, called: false, top: 7200, mine: 7500 };
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), 4); render(); }
+const VIEWS = {
+  board(){
+    return `<div class="page">
+      ${headHtml('案C','市場 — 予約しない店','16席、全部その日勝負。行列14席＋競り2席')}
+      <div class="status"><div class="sk"><i class="mk ops">板</i>本日の相場（朝に掲示・動かない）</div><div class="sv">¥8,800</div>
+      <div class="ss">クエ（糸島）・ケンサキイカ（呼子）・煮穴子（対馬）・アカムツ（壱岐）</div></div>
+      <div class="status hot"><div class="sk">QUEUE NOW ・ LIVE</div><div class="sv">6組待ち ・ 約35分</div>
+      <div class="ss">行列そのものが、店前の広告になる</div></div>
+      <div class="choice2">
+        <div class="fork" onclick="goV('ticket')"><div class="fk">壱</div><div class="fv">並ぶ</div><div class="fs">整理券・呼び出し・店頭精算</div></div>
+        <div class="fork" onclick="goV('seri')"><div class="fk">弐</div><div class="fv">競る</div><div class="fs">今夜の2席は入札で</div></div>
+      </div>
+      <div class="stepnote"><b>予約データが存在しない</b>＝返金規定もキャンセルも無い世界。空港ビジョンに一番素直。</div>
+    </div>`;
+  },
+  ticket(){
+    return `<div class="page">
+      ${headHtml('案C ・ 壱','整理券','30秒・人数だけ')}
+      ${partyHtml(state.party, 4)}
+      <div class="queue-num">#14</div>
+      ${state.called
+        ? `<div class="ntfcard"><div class="nk"><i class="mk ntf">鈴</i>お呼び出し</div><div class="nv">#14 さま、どうぞ。</div><div class="ns">5分ルール。店頭で精算（${yen(8800 * state.party)}）</div></div>
+           <div class="foot-fix"><button class="btn accent" onclick="goV('settle')">入 店 す る</button></div>`
+        : `<div class="status"><div class="sk">YOUR TURN IN</div><div class="sv">6組 ・ 約35分</div><div class="ss">15分前と直前に鳴らします</div></div>
+           ${demoBar('行列が進む→呼び出し', 'state.called=true;render()')}`}
+    </div>`;
+  },
+  seri(){
+    return `<div class="page">
+      ${headHtml('案C ・ 弐','競り（2席）','市場の目玉。あなたが値を決める')}
+      <div class="status hot"><div class="sk">一八時の競り席 ・ 現在</div><div class="sv">${yen(state.top)}</div>
+      <div class="ss">スタート ¥5,000 ・ 負けたら¥0</div></div>
+      <div class="bidrow">
+        <button onclick="state.mine=Math.max(state.top+100,state.mine-100);render()">−</button>
+        <div class="bv">${yen(state.mine)}</div>
+        <button onclick="state.mine+=100;render()">＋</button>
+      </div>
+      <div class="foot-fix"><button class="btn accent" onclick="state.top=state.mine;goV('won')">こ の 額 で 入 札（デモ：即落札）</button>
+      <button class="btn ghost" onclick="goV('board')">← 相場へ</button></div>
+    </div>`;
+  },
+  won(){
+    return `<div class="page">
+      ${headHtml('案C ・ 弐','落札','今夜の2席のうち1つは、あなたの値')}
+      ${minitag('GORI-ICB5', [['刻','一八時（競り席）'],['人','1名'],['価', yen(state.mine) + '（落札額・決済済）']])}
+      <div class="foot-fix"><button class="btn" onclick="goV('board')">相 場 へ も ど る</button></div>
+    </div>`;
+  },
+  settle(){
+    const total = 8800 * state.party;
+    return `<div class="page">
+      ${headHtml('案C','店頭精算','金が動くのはここ1回')}
+      <div class="breakdown">
+        <div class="brow"><span>本日のおまかせ × ${state.party}</span><b>${yen(total)}</b></div>
+        <div class="brow total"><span><i class="mk pay">¥</i>店頭決済</span><b>${yen(total)}</b></div>
+      </div>
+      <div class="stepnote">
+        <b>この案が買っているもの</b>：行列の広告効果・当日の熱・空港適性・「予約取れない店」の神話化。<br>
+        <b>捨てたもの</b>：売上の確実性・仕入れ逆連携・雨の日・11月までの実証のしやすさ。
+      </div>
+      <div class="foot-fix"><button class="btn" onclick="state.v='board';state.called=false;render()">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

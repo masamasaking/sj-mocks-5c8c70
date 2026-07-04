@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案E4 実況｜通しジャーニー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="abc.css">
+<style>
+/* 案E4専用：20分の内側 */
+.mono{font-family:"IBM Plex Mono",monospace}
+.langsel{display:flex;gap:8px;margin:12px 0}
+.langsel button{flex:1;border:1px solid var(--line);background:#F7F5EE;font-family:inherit;
+  font-size:12px;letter-spacing:.1em;padding:11px 6px;cursor:pointer;color:var(--ink)}
+.langsel button.on{border-color:var(--enji);background:rgba(142,31,47,.07);color:var(--enji);font-weight:700}
+.kanprog{display:flex;align-items:center;gap:10px;margin:12px 0 4px}
+.kanprog .kp{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;white-space:nowrap}
+.kanprog .bar{flex:1;height:8px;border:1px solid var(--ink);background:#fff;position:relative}
+.kanprog .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--enji)}
+.livecard{border:1.5px solid var(--ink);background:#fff;margin:12px 0;overflow:hidden;animation:lc .4s ease}
+@keyframes lc{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.livecard .lh{background:var(--enji);color:#fff;font-family:"IBM Plex Mono",monospace;
+  font-size:9px;letter-spacing:.22em;padding:6px 12px;display:flex;justify-content:space-between}
+.livecard .lph{height:150px;background-size:cover;background-position:center;filter:saturate(.85)}
+.livecard .lbody{padding:14px 16px 12px}
+.livecard .lnm{font-size:21px;font-weight:800;letter-spacing:.1em}
+.livecard .len{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mute);letter-spacing:.06em;margin-top:2px}
+.livecard .ldesc{font-size:12px;color:var(--ink-soft);letter-spacing:.05em;line-height:2;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.livecard .ldesc b{color:var(--enji)}
+.addrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.addbtn{border:1.5px solid var(--ink);background:#F7F5EE;font-family:inherit;padding:12px 10px;cursor:pointer;text-align:left}
+.addbtn .ak{font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.2em;color:var(--mute)}
+.addbtn .av{font-size:13px;font-weight:700;letter-spacing:.06em;margin-top:2px;color:var(--ink)}
+.addbtn .ap{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--enji);font-weight:600}
+.addbtn:active{background:rgba(142,31,47,.08)}
+.tabbar{position:sticky;bottom:0;background:var(--ink);color:var(--paper);margin:0 -24px -120px;
+  padding:13px 22px calc(13px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center}
+.tabbar .tk{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.2em;color:#9b958a}
+.tabbar .tv{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600}
+.addedpill{display:inline-block;background:var(--enji);color:#fff;font-size:10px;letter-spacing:.1em;
+  border-radius:20px;padding:3px 11px;margin-left:8px;animation:lc .3s ease}
+.receipt2{border:1.5px solid var(--ink);background:#fff;margin:14px 0}
+.receipt2 .rh{background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.24em;padding:7px 12px;text-align:center}
+.receipt2 .rr{display:flex;justify-content:space-between;font-size:12px;padding:9px 14px;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+.receipt2 .rr b{color:var(--ink)}
+.receipt2 .rr.hl{background:rgba(142,31,47,.05)}
+.receipt2 .rr.hl b{color:var(--enji)}
+.receipt2 .rr.sum{border-top:1.5px solid var(--ink);border-bottom:0}
+.receipt2 .rr.sum b{font-size:16px;color:var(--enji)}
+.loglist{border:1.5px solid var(--ink);background:#fff;margin-top:12px}
+.logrow{display:flex;align-items:baseline;gap:10px;font-size:12px;padding:8px 13px;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+.logrow:last-child{border-bottom:0}
+.logrow .no{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--mute);width:2.4em}
+.logrow b{color:var(--ink);letter-spacing:.06em}
+.logrow .t{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:9.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<a class="backlink" href="index.html">← 六案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="jc.js"></script>
+<script>
+const COURSE = [
+  { nm: 'クエ・腹', en: 'Kue grouper belly ・ 자바리 뱃살', d: '今朝6:31競り落とした6.2kgの腹。<b>皮目だけ藁で炙っています。</b>醤油は塗ってあります、そのままどうぞ', ph: IMG.fish1 },
+  { nm: 'ケンサキイカ', en: 'Swordtip squid ・ 한치', d: '呼子から。細かく包丁を入れて甘みを立たせています。<b>すだちを一滴</b>', ph: IMG.fishMany },
+  { nm: '煮穴子', en: 'Simmered sea eel ・ 아나고 조림', d: '対馬産、当店の看板。<b>ふっくら炊いて煮切りだけ。</b>崩れやすいので手でどうぞ', ph: IMG.anago },
+  { nm: 'アカムツ', en: 'Rosy seabass ・ 금태', d: '壱岐の希少もの。脂が強いので<b>大根おろしをひとつまみ</b>載せています', ph: IMG.market }
+];
+const ADDONS = [
+  { k: 'いまの一貫', v: 'クエ・腹 もう一貫', p: 600 },
+  { k: '希少', v: 'クエ・かま（1日2貫）', p: 900 },
+  { k: '酒', v: '田中六五（糸島）90ml', p: 800 },
+  { k: '締め', v: '本日の椀', p: 400 }
+];
+const state = { v: 'home', slot: 1, party: 2, amount: 0, sheet: false, paid: false,
+  piece: 0, adds: [], lang: 'ja', code: 'GORI-E4LV' };
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), 4); render(); }
+function openPay(){ state.amount = 8000 * state.party; state.paid = false; state.sheet = true; render(); }
+function afterPay(){ state.sheet = false; goV('tag'); }
+function addOn(i){ state.adds.push(ADDONS[i]); render(); }
+function addsTotal(){ return state.adds.reduce((s, a) => s + a.p, 0); }
+const VIEWS = {
+  home(){
+    return `${sbar(true)}
+    ${heroBlock(IMG.kitchen, '予約は、前菜。<br>本番は二十分の中に。',
+      '握られる一貫ずつが、あなたの言語で実況される店。追加の一貫も、酒も、声を出さずに頼めます。',
+      `<div class="livepill"><span class="dot"></span>いま店内 ｜ 14人が実況を見ながら立っています</div>`,
+      `<div style="margin-top:18px"><button class="btn btn-invert" style="max-width:320px" onclick="goV('reserve')">席 を 取 る（30秒）</button></div>`)}
+    <div class="gates" style="padding-top:12px">
+      <p class="note" style="text-align:center">予約はあえて最小限（前払い¥8,000固定）。この案の主役は<b>入店後</b>にいます。</p>
+    </div>`;
+  },
+  reserve(){
+    const total = 8000 * state.party;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">予約 ・ 30秒で終わります</div>
+      <div class="srow sel"><span class="t">一八時</span><span class="z">夜・一巡目</span><span class="p mono">¥8,000<small>固定</small></span></div>
+      ${partyHtml(state.party, 4)}
+      <div class="field" style="margin-top:14px"><label>実況の言語 ｜ LIVE LANGUAGE</label>
+        <div class="langsel">
+          <button class="${state.lang === 'ja' ? 'on' : ''}" onclick="state.lang='ja';render()">日本語</button>
+          <button class="${state.lang === 'en' ? 'on' : ''}" onclick="state.lang='en';render()">English</button>
+          <button class="${state.lang === 'ko' ? 'on' : ''}" onclick="state.lang='ko';render()">한국어</button>
+        </div></div>
+      <div class="breakdown"><div class="brow total"><span>お支払い（税・サ込）</span><b class="mono">${yen(total)}</b></div></div>
+      <div class="foot-fix"><button class="btn accent" onclick="openPay()"> Pay で ${yen(total)}</button>
+      <button class="btn ghost" onclick="goV('home')">←</button></div>
+    </div>`;
+  },
+  tag(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">確定 ・ 当日はこの札だけ</div>
+      ${tagWood(state.code, [['刻','一八時'],['人', state.party + '名'],['実況', state.lang === 'ja' ? '日本語' : state.lang === 'en' ? 'English' : '한국어'],['価', yen(state.amount) + '（先払済）']])}
+      <p class="note">当日、暖簾をくぐって札を見せた瞬間から、あなたのスマホが<b>お品書きの実況席</b>になります。</p>
+      <div class="foot-fix"><button class="btn accent" onclick="state.piece=0;state.adds=[];goV('live')">⏩ デ モ：当 日 、入 店 す る</button></div>
+    </div>`;
+  },
+  live(){
+    const i = Math.min(state.piece, COURSE.length - 1);
+    const c = COURSE[i];
+    const total = state.piece >= COURSE.length;
+    const shown = total ? 15 : state.piece + 1;
+    const pct = Math.round(shown / 15 * 100);
+    return `${sbar()}<div class="page" style="padding-top:10px;padding-bottom:150px">
+      <div class="routepill">LIVE ・ 実況中 ${state.lang === 'en' ? '(English)' : state.lang === 'ko' ? '(한국어)' : ''}</div>
+      <div class="kanprog"><span class="kp mono">${shown} / 15 貫</span>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>
+      ${total
+        ? `<div class="livecard"><div class="lh"><span>COURSE COMPLETE</span><span>19:26</span></div>
+           <div class="lbody"><div class="lnm">十五貫、揃いました</div>
+           <div class="ldesc">追加 ${state.adds.length} 品。ゆっくりどうぞ。お会計はこのまま画面で締められます。</div></div></div>
+           <div class="foot-fix" style="position:static;margin:14px 0 0;padding:0;background:none">
+           <button class="btn accent" onclick="goV('bill')">こ の ま ま 会 計 へ</button></div>`
+        : `<div class="livecard">
+            <div class="lh"><span>NOW SERVING ・ ${i + 1}貫目</span><span>19:0${4 + i}</span></div>
+            <div class="lph" style="background-image:url('${c.ph}')"></div>
+            <div class="lbody">
+              <div class="lnm">${c.nm}</div>
+              <div class="len">${c.en}</div>
+              <div class="ldesc">${c.d}</div>
+            </div></div>
+          <div class="addrow">
+            ${ADDONS.slice(0, 4).map((a, ai) => `<button class="addbtn" onclick="addOn(${ai})">
+              <div class="ak">${a.k}</div><div class="av">${a.v}</div><div class="ap mono">+${yen(a.p)}</div></button>`).join('')}
+          </div>
+          <p class="note">声を出さなくていい。板前の手も止めない。<b>ワンタップで、次の握りの列に載ります。</b>${state.adds.length ? '<span class="addedpill">追加 ' + state.adds.length + '品 ✓</span>' : ''}</p>
+          ${demoBar('次の一貫が握られる', 'state.piece++;render()')}`}
+      <div class="tabbar">
+        <div><div class="tk">RUNNING TAB ・ いまの合計</div>
+        <div class="tv">${yen(state.amount + addsTotal())}</div></div>
+        <div style="text-align:right"><div class="tk">コース＋追加${state.adds.length}品</div>
+        <div class="tv" style="font-size:12px;color:#c9c2b2">追加 ${yen(addsTotal())}</div></div>
+      </div>
+    </div>`;
+  },
+  bill(){
+    const addRows = state.adds.map(a => `<div class="rr hl"><span>追加 ・ ${a.v}</span><b class="mono">+${yen(a.p)}</b></div>`).join('');
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">会計 ・ 席で完結</div>
+      <div class="receipt2">
+        <div class="rh">TONIGHT ・ ${esc(state.code)}</div>
+        <div class="rr"><span>おまかせ十五貫 × ${state.party}（支払い済）</span><b class="mono">${yen(state.amount)}</b></div>
+        ${addRows || '<div class="rr"><span>追加なし</span><b>—</b></div>'}
+        <div class="rr sum"><span>本日の追加分のみ、いま決済</span><b class="mono">${yen(addsTotal())}</b></div>
+      </div>
+      <p class="note">レジに並ばない。<b>「ごちそうさま」と同時に会計が終わっている。</b>この¥${addsTotal().toLocaleString('ja-JP')}が、実況とワンタップが生んだ追加売上——資料の客単価¥8,000のうち、誰も取りに行っていなかった側です。</p>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('log')"> Pay で締めて、帳面へ</button></div>
+    </div>`;
+  },
+  log(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">帳面 ・ 実況ログがそのまま記録に</div>
+      <div class="loglist">
+        ${COURSE.map((c, i) => `<div class="logrow"><span class="no mono">${String(i + 1).padStart(2, '0')}</span><b>${c.nm}</b><span class="t mono">19:0${4 + i}</span></div>`).join('')}
+        <div class="logrow"><span class="no mono">…</span><b>ほか十一貫</b><span class="t mono">〜19:26</span></div>
+        ${state.adds.map(a => `<div class="logrow"><span class="no mono">＋</span><b>${a.v}</b><span class="t mono">追加</span></div>`).join('')}
+      </div>
+      <p class="note" style="margin-top:12px;text-align:center">全部で${15 + state.adds.length}品、二十二分。実況を見ていただけなのに、完全な食事の記録が残りました。<br>共有すれば、それがそのまま次の客の予約導線になります。</p>
+      <div class="foot-fix"><button class="btn" onclick="state.v='home';state.piece=0;state.adds=[];render()">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

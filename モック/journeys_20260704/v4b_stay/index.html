@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>伍り寿し｜ジャーニー 滞在 — 静謐</title>
+<meta name="theme-color" content="#2E2B25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../v4_aman/style.css">
+<style>
+/* 滞在ジャーニー専用 */
+.keycard{background:#FBF9F3;border:1px solid var(--hair);padding:34px 26px 26px;margin:22px 0;position:relative;
+  box-shadow:0 24px 50px rgba(62,58,51,.12);text-align:center}
+.keycard .kmon{width:38px;height:38px;margin:0 auto 16px;color:var(--bronze)}
+.keycard .kk{font-family:var(--serif);font-size:9px;letter-spacing:.5em;color:var(--mute)}
+.keycard .kv{font-family:var(--serif);font-size:26px;letter-spacing:.3em;margin:8px 0 18px;color:var(--sumi)}
+.keycard .krow{display:flex;justify-content:center;gap:26px;font-size:11px;color:var(--soft);letter-spacing:.16em;border-top:1px solid var(--hair);padding-top:16px}
+.keycard .krow b{display:block;font-size:14px;color:var(--sumi);margin-top:3px;letter-spacing:.1em}
+.guestbook{border:1px solid var(--hair);background:#FBF9F3;padding:20px;margin-top:18px;text-align:center}
+.guestbook h4{font-family:var(--serif);font-size:10px;letter-spacing:.5em;color:var(--mute);margin-bottom:12px}
+.guestbook textarea{width:100%;border:0;border-bottom:1px solid var(--hair);background:transparent;
+  font-family:var(--jp);font-size:14px;color:var(--sumi);padding:8px 2px;min-height:52px;resize:vertical;text-align:center}
+.guestbook textarea:focus{outline:none;border-bottom-color:var(--bronze)}
+.guestbook .signed{font-family:var(--jp);font-size:14px;letter-spacing:.14em;line-height:2.2;color:var(--sumi)}
+.guestbook .gb-btn{margin-top:12px;border:1px solid var(--sumi);background:transparent;color:var(--sumi);
+  font-family:var(--jp);font-size:10.5px;letter-spacing:.34em;padding:12px 26px;cursor:pointer}
+.guestbook .gb-btn:hover{background:var(--sumi);color:var(--ivory)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="lsw" id="lsw">
+    <button data-l="ja" onclick="setL('ja')">日本語</button>
+    <button data-l="en" onclick="setL('en')">English</button>
+    <button data-l="ko" onclick="setL('ko')">한국어</button>
+  </nav>
+  <div id="app"></div>
+</div>
+<script>
+let GB_SIGNED = '';
+function signGB(){
+  const el = document.getElementById('gb-input');
+  if (el && el.value.trim()){ GB_SIGNED = el.value.trim(); render(); }
+}
+window.GZ_THEME = {
+  img: {
+    introSea: '../img/sea-fog.jpg',
+    introBoat: '../img/boat-fog.jpg',
+    introHero: '../img/fish-one.jpg',
+    chBoat: '../img/sea-fog.jpg',
+    chMorning: '../img/fish-one.jpg',
+    chPrep: '../img/hero-anago.jpg',
+    logHero: '../img/sea-fog.jpg'
+  },
+  views: {
+    tag: function(){
+      const b = state.booking;
+      return `
+      <div class="page">
+        <h1 class="caps-h">${t('tcaps')}</h1>
+        <div class="sub-h">${t('tagT')} ・ ${esc(b.code)}</div>
+        <div class="keycard">
+          ${monSVG('currentColor','kmon')}
+          <div class="kk">${t('keyK')}</div>
+          <div class="kv">${esc(b.code)}</div>
+          <div class="krow">
+            <span>${t('tagD')}<b>${esc(b.date)}</b></span>
+            <span>${t('tagK')}<b>${esc(b.seat)}</b></span>
+            <span>${t('tagN')}<b>${b.party}${t('ppl')}</b></span>
+          </div>
+        </div>
+        <p class="note" style="text-align:center">${t('tagnote')}</p>
+        <div class="foot-fix"><button class="btn accent" onclick="go('home')">${t('toJourney')}</button></div>
+      </div>`;
+    },
+    log: function(){
+      const pieces = t('pieces').map(pp => `<div class="piece"><b>${pp[0]}</b><span>${pp[1]}</span></div>`).join('');
+      const gb = GB_SIGNED
+        ? `<div class="signed">「${esc(GB_SIGNED)}」<br><small style="font-size:10px;color:var(--mute);letter-spacing:.2em">— ${esc(state.guest.name || t('youLbl'))}</small></div>`
+        : `<textarea id="gb-input" placeholder="${esc(t('gbPh'))}"></textarea><button class="gb-btn" onclick="signGB()">${t('gbBtn')}</button>`;
+      return `
+      <div class="page">
+        <div class="log-head">${monSVG('currentColor','mon-s')}
+          <h1 class="log-t">${t('lgT')}</h1>
+          <div class="sub-h" style="margin-bottom:0">${t('lsub')}</div></div>
+        ${ph('logHero','ch-ph')}
+        <p class="note" style="text-align:center">${t('lgb')}</p>
+        <div class="piece-grid">${pieces}</div>
+        <div class="saying">${t('lsay')}</div>
+        <div class="guestbook"><h4>${t('gbT')}</h4>${gb}</div>
+        <div class="passport"><h3>${t('ppT')}</h3><p class="note">${t('ppb')}</p>
+          <div class="pp-grid">
+            <div class="pp stamped">${monSVG('var(--stamp-c)','')}<div class="nm">${t('pp1')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp2')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp3')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp4')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp5')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp6')}</div></div>
+          </div></div>
+        <div class="foot-fix"><button class="btn" onclick="resetAll()">${t('again')}</button></div>
+      </div>`;
+    }
+  },
+  dict: {
+    ja: {
+      b1k: 'GORIZUSHI — THE SHORTEST STAY',
+      b1h: '世界で最も短い、<em>滞在。</em>',
+      b1b: '二十分、立ったまま。それでも滞在と呼びたいのです。着いた時から発つ時まで、すべての瞬間に理由がある宿として。',
+      b2k: 'THE HOUSE',
+      b2h: '海がひとつ、<em>離れにひと部屋。</em>',
+      b2b: '離れの名は柳橋。窓の外は玄界灘——見えなくとも、皿の上に毎日届きます。豊洲を介さない、まっすぐの海。',
+      b3k: 'CHECK-IN OPENS',
+      b3h: 'ご滞在の日取りを、<em>どうぞ。</em>',
+      b3b: 'ご予約はチェックイン。前夜には支度の便り、当朝には本日の設えをお知らせします。お帰りの時間まで、係はひとり——店主です。',
+      b3c: '滞 在 を 予 約 す る',
+      rcaps: 'The Stay', rsub: 'ご滞在の日取り ｜ 伍り寿し 柳橋',
+      s1z: '昼のご滞在・一巡目', s2z: '宵のご滞在・一巡目／残り三席', s3z: '宵のご滞在・三巡目',
+      gcaps: 'The Guest', gsub: '宿帳 ｜ 二分で終わります',
+      gname: 'お名前（宿帳に記します）',
+      pcaps: 'The Rate', psub: '滞在料 ｜ お支払いでお部屋（お席）が立ちます',
+      pay: '滞 在 を 確 定 す る',
+      cm1: 'ご 予 約 を 承 り ま し た', cm2: 'お席の支度を始めます。<br>滞在のしるしをお渡しします。', cmbtn: 'し る し を 受 け 取 る',
+      tcaps: 'The Key', tagT: '滞在のしるし', keyK: 'RESIDENCE ・ YANAGIBASHI',
+      tagnote: '当日はこのしるしだけ。荷物も財布も要りません。',
+      toJourney: '滞 在 の し お り へ',
+      cdK: 'YOUR STAY BEGINS IN', cdS: 'それまで、支度の便りを静かにお届けします',
+      c0h: 'ご滞在の支度、始まりました',
+      c0b: 'ここからはお迎えの支度です。<b>海の支度、設えの支度、庖丁の支度。</b>整うたびに、この画面へ。',
+      c1w: '前夜 ・ TURNDOWN', c1h: '海の支度',
+      c1b: '小呂島の船が出ました。<b>あなたの献立は、今夜の海が整えています。</b>',
+      c2w: '当朝 ・ THE SETTING', c2h: '本日の設え',
+      c2b: '魚が着きました。本日の設えは——',
+      c3w: '午後 ・ HOUSE NOTES', c3h: '館内のご案内',
+      c3b: '穴子が炊きあがりました。当館の過ごし方を少しだけ。',
+      c3r1: '立ったままの、十六席でございます。',
+      c3r2: 'お手でも、お箸でも。',
+      c3r3: 'お写真はご自由に。フラッシュはお控えを。',
+      c3r4: 'ご質問は、握りながらお答えします。',
+      c3rT: 'HOUSE NOTES',
+      maplbl: '柳橋連合市場 そば ・ 藍の暖簾が当館の玄関',
+      c4w: 'お迎え ・ WELCOME', c4h: 'お部屋の準備が整いました',
+      c4b: '<b>あとは、お迎えするだけ。</b>玄関（暖簾）でしるしをお見せください。',
+      c4btn: 'し る し を 出 す',
+      ew: 'ARRIVAL', eh: 'お帰りなさいませ',
+      eb: '玄関でしるしを。お席へご案内します。',
+      lgT: 'Check-out', lsub: 'ご滞在の記録',
+      lgb: '二十分のご滞在で、お出ししたもの。',
+      lsay: '「今日のクエは、いい一本でした。次の滞在は、別の海をご用意します。」— 店主',
+      gbT: 'GUEST BOOK ｜ 芳名帳', gbPh: '一言、残していただけますか', gbBtn: '芳 名 帳 に 記 す', youLbl: 'ご滞在の方',
+      ppT: 'RESIDENCES ｜ 通い帳', ppb: '一館で一判。伍りの離れは、世界の港と空港へ。',
+      again: 'もう一度、はじめから',
+      demo0: 'デモ：前夜（海の支度）', demo1: 'デモ：当朝（本日の設え）', demo2: 'デモ：午後（館内案内）', demo3: 'デモ：お迎えへ', demo4: 'デモ：玄関に着いた', demo5: 'デモ：チェックアウトへ', demoR: 'デモ：はじめから'
+    },
+    en: {
+      b1k: 'GORIZUSHI — THE SHORTEST STAY',
+      b1h: 'The shortest stay <em>in the world.</em>',
+      b1b: 'Twenty minutes, standing. We still call it a stay — a house where every moment between arriving and leaving has a reason.',
+      b2k: 'THE HOUSE',
+      b2h: 'One sea, <em>one room.</em>',
+      b2b: 'The room is called Yanagibashi. Outside the window, the Genkai Sea — you may not see it, but it arrives on your plate daily. No Tokyo detour.',
+      b3k: 'CHECK-IN OPENS',
+      b3h: 'Choose the dates <em>of your stay.</em>',
+      b3b: 'Booking is check-in. The eve brings word of preparations; the morning brings the day’s setting. Your single member of staff: the chef.',
+      b3c: 'RESERVE YOUR STAY',
+      rcaps: 'The Stay', rsub: 'DATES ｜ GORIZUSHI YANAGIBASHI',
+      s1z: 'Noon stay, 1st', s2z: 'Evening stay, 1st / 3 left', s3z: 'Evening stay, 3rd',
+      gcaps: 'The Guest', gsub: 'THE REGISTER ・ TWO MINUTES',
+      gname: 'Name (for the register)',
+      pcaps: 'The Rate', psub: 'PAYMENT PREPARES YOUR ROOM (SEAT)',
+      pay: 'CONFIRM THE STAY',
+      cm1: 'WE ARE EXPECTING YOU', cm2: 'Your seat is being prepared.<br>Here is the token of your stay.', cmbtn: 'RECEIVE THE TOKEN',
+      tcaps: 'The Key', tagT: 'TOKEN OF STAY', keyK: 'RESIDENCE ・ YANAGIBASHI',
+      tagnote: 'On the day, only this. No luggage, no wallet.',
+      toJourney: 'OPEN THE STAY',
+      cdK: 'YOUR STAY BEGINS IN', cdS: 'Until then, quiet notes on the preparations',
+      c0h: 'Preparations have begun',
+      c0b: 'From here, we prepare your welcome. <b>The sea, the setting, the knife.</b> Each, when ready, arrives here.',
+      c1w: 'THE EVE ・ TURNDOWN', c1h: 'The sea prepares',
+      c1b: 'The boat has left Koro Island. <b>Tonight’s sea is arranging your menu.</b>',
+      c2w: 'MORNING ・ THE SETTING', c2h: 'Today’s setting',
+      c2b: 'The fish has arrived. Today’s setting —',
+      c3w: 'AFTERNOON ・ HOUSE NOTES', c3h: 'Notes on the house',
+      c3b: 'The anago is simmered. A few notes on how we live here.',
+      c3r1: 'Sixteen seats, standing.',
+      c3r2: 'Hands or chopsticks, as you please.',
+      c3r3: 'Photographs freely; flash, gently, no.',
+      c3r4: 'Questions answered while he works.',
+      c3rT: 'HOUSE NOTES',
+      maplbl: 'By Yanagibashi Market ・ the indigo curtain is our door',
+      c4w: 'WELCOME', c4h: 'Your room is ready',
+      c4b: '<b>All that remains is to welcome you.</b> Show the token at the door (the curtain).',
+      c4btn: 'PRESENT THE TOKEN',
+      ew: 'ARRIVAL', eh: 'Welcome home',
+      eb: 'The token, at the door. We will show you to your seat.',
+      lgT: 'Check-out', lsub: 'A record of your stay',
+      lgb: 'What we served, in your twenty minutes.',
+      lsay: '“Today’s grouper was a fine one. For your next stay, a different sea.” — the chef',
+      gbT: 'GUEST BOOK', gbPh: 'Would you leave a line?', gbBtn: 'SIGN THE BOOK', youLbl: 'a guest',
+      ppT: 'RESIDENCES', ppb: 'One seal per house. The Gorizushi rooms are headed for the world’s ports and airports.',
+      again: 'Stay again, from the start',
+      demo0: 'DEMO: the eve (turndown)', demo1: 'DEMO: morning (the setting)', demo2: 'DEMO: afternoon (house notes)', demo3: 'DEMO: welcome', demo4: 'DEMO: at the door', demo5: 'DEMO: check-out', demoR: 'DEMO: reset'
+    },
+    ko: {
+      b1k: 'GORIZUSHI — THE SHORTEST STAY',
+      b1h: '세상에서 가장 짧은 <em>체류.</em>',
+      b1b: '20분, 선 채로. 그래도 우리는 체류라 부르고 싶습니다. 도착부터 떠날 때까지 모든 순간에 이유가 있는 집으로서.',
+      b2k: 'THE HOUSE',
+      b2h: '바다 하나에, <em>방 하나.</em>',
+      b2b: '방의 이름은 야나기바시. 창밖은 겐카이나다 — 보이지 않아도 매일 접시 위로 도착합니다. 도쿄를 거치지 않는 바다.',
+      b3k: 'CHECK-IN OPENS',
+      b3h: '체류 날짜를 <em>고르세요.</em>',
+      b3b: '예약이 곧 체크인. 전날 밤엔 준비 소식이, 아침엔 오늘의 차림이 도착합니다. 담당 직원은 단 한 사람 — 셰프입니다.',
+      b3c: '체류 예약하기',
+      rcaps: 'The Stay', rsub: '체류 날짜 ｜ 고리즈시 야나기바시',
+      s1z: '낮 체류 · 1회', s2z: '저녁 체류 · 1회 / 3석', s3z: '저녁 체류 · 3회',
+      gcaps: 'The Guest', gsub: '숙박부 ・ 2분이면 끝',
+      gname: '이름 (숙박부에 기록됩니다)',
+      pcaps: 'The Rate', psub: '결제하면 방(좌석)이 준비됩니다',
+      pay: '체류 확정',
+      cm1: '기 다 리 고 있 겠 습 니 다', cm2: '좌석을 준비하기 시작했습니다.<br>체류의 증표를 드립니다.', cmbtn: '증표 받기',
+      tcaps: 'The Key', tagT: '체류의 증표', keyK: 'RESIDENCE ・ YANAGIBASHI',
+      tagnote: '당일엔 이 증표만. 짐도 지갑도 필요 없습니다.',
+      toJourney: '체류 안내 열기',
+      cdK: 'YOUR STAY BEGINS IN', cdS: '그때까지 준비 소식을 조용히 전해드립니다',
+      c0h: '체류 준비가 시작되었습니다',
+      c0b: '지금부터 맞이할 준비를 합니다. <b>바다의 준비, 차림의 준비, 칼의 준비.</b> 갖춰질 때마다 이 화면으로.',
+      c1w: '전날 밤 ・ TURNDOWN', c1h: '바다의 준비',
+      c1b: '코로섬의 배가 떠났습니다. <b>당신의 차림은 오늘 밤 바다가 정리하고 있습니다.</b>',
+      c2w: '아침 ・ THE SETTING', c2h: '오늘의 차림',
+      c2b: '생선이 도착했습니다. 오늘의 차림은 —',
+      c3w: '오후 ・ HOUSE NOTES', c3h: '이용 안내',
+      c3b: '아나고가 다 익었습니다. 이 집에서 지내는 법을 조금만.',
+      c3r1: '선 채로, 16석입니다.',
+      c3r2: '손으로도, 젓가락으로도.',
+      c3r3: '사진은 자유롭게. 플래시만 삼가주세요.',
+      c3r4: '궁금한 것은 쥐면서 답해드립니다.',
+      c3rT: 'HOUSE NOTES',
+      maplbl: '야나기바시 시장 옆 ・ 남색 노렌이 저희 집 현관',
+      c4w: 'WELCOME', c4h: '방이 준비되었습니다',
+      c4b: '<b>이제 맞이하는 일만 남았습니다.</b> 현관(노렌)에서 증표를 보여주세요.',
+      c4btn: '증표 꺼내기',
+      ew: 'ARRIVAL', eh: '어서 오세요, 잘 오셨습니다',
+      eb: '현관에서 증표를. 좌석으로 안내하겠습니다.',
+      lgT: 'Check-out', lsub: '체류의 기록',
+      lgb: '20분의 체류 동안 차려드린 것.',
+      lsay: '“오늘 자바리는 좋은 놈이었습니다. 다음 체류엔 다른 바다를 준비하겠습니다.” — 셰프',
+      gbT: 'GUEST BOOK ｜ 방명록', gbPh: '한 줄 남겨 주시겠어요?', gbBtn: '방명록에 기록', youLbl: '손님',
+      ppT: 'RESIDENCES ｜ 통행 장부', ppb: '한 집에 도장 하나. 고리즈시의 방은 세계의 항구와 공항으로.',
+      again: '처음부터 다시 머물기',
+      demo0: '데모: 전날 밤 (턴다운)', demo1: '데모: 아침 (오늘의 차림)', demo2: '데모: 오후 (이용 안내)', demo3: '데모: 웰컴', demo4: '데모: 현관 도착', demo5: '데모: 체크아웃', demoR: '데모: 처음부터'
+    }
+  }
+};
+</script>
+<script src="../core.js"></script>
+</body>
+</html>

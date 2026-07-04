@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案3 屋台｜伍り寿し 方向性パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reggae+One&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EFEBE0;--ink:#1C1915;--aka:#B23A26;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);background-image:var(--grain);color:var(--ink);
+  font-family:"Shippori Mincho","Apple SD Gothic Neo","Noto Sans KR",serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.lsw{position:fixed;top:12px;right:12px;z-index:40;display:flex;border:1px solid var(--paper);background:var(--ink)}
+.lsw button{background:transparent;border:0;cursor:pointer;color:#9b958a;
+  font-family:inherit;font-size:12px;letter-spacing:.08em;padding:8px 13px;min-width:44px}
+.lsw button.on{background:var(--paper);color:var(--ink)}
+
+/* 暖簾 */
+.noren{display:flex;justify-content:center;gap:5px;padding:0 8px;
+  background:linear-gradient(180deg,var(--ink) 0 12px,transparent 12px)}
+.noren .tab{width:min(21%,120px);background:var(--ink);color:var(--paper);text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  height:124px;font-family:"Reggae One",serif;font-size:clamp(22px,6.4vw,30px);letter-spacing:.1em;
+  clip-path:polygon(0 0,100% 0,100% 94%,50% 100%,0 94%);
+  box-shadow:inset 0 -30px 40px rgba(0,0,0,.35)}
+.noren .tab svg{width:30px;height:30px;display:block}
+.wrap{max-width:640px;margin:0 auto;padding:26px 18px 70px}
+
+.queue{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);
+  padding:11px 14px;font-size:12.5px;letter-spacing:.1em;margin-bottom:30px;flex-wrap:wrap}
+.queue .dot{width:9px;height:9px;border-radius:50%;background:#59B36A;animation:blink 1.6s infinite;flex:0 0 9px}
+@keyframes blink{50%{opacity:.3}}
+.queue b{font-size:16px}
+.queue .en{margin-left:auto;font-family:"Helvetica Neue",Helvetica,sans-serif;font-size:9px;letter-spacing:.2em;color:#9b958a}
+
+.hero{display:flex;flex-direction:column;gap:22px}
+@media(min-width:600px){.hero{flex-direction:row;gap:26px;align-items:flex-start}}
+.tate{writing-mode:vertical-rl;font-family:"Reggae One",serif;font-size:clamp(46px,12.5vw,84px);
+  line-height:1.08;letter-spacing:.06em;text-shadow:3px 3px 0 rgba(178,58,38,.18);
+  max-height:340px;margin:0 auto}
+@media(min-width:600px){.tate{margin:0}}
+.tate span{color:var(--aka)}
+.hero .side{padding-top:4px;flex:1}
+.hero .en-k{font-family:"Helvetica Neue",Helvetica,sans-serif;font-size:10.5px;letter-spacing:.26em;color:#7c766a;text-transform:uppercase;margin-bottom:12px}
+.hero p{font-size:14px;line-height:2;max-width:19em}
+.hero p b{color:var(--aka)}
+
+.ticket-row{margin-top:34px}
+.ticket-row h2{font-family:"Reggae One",serif;font-size:18px;letter-spacing:.18em;margin-bottom:12px}
+.tickets{display:flex;gap:10px}
+.tk{border:2.5px solid var(--ink);background:#F7F4EB;padding:13px 6px 11px;cursor:pointer;
+  text-align:center;position:relative;flex:1;min-width:0}
+.tk::before{content:"";position:absolute;left:6px;top:6px;right:6px;bottom:6px;border:1px solid rgba(28,25,21,.25);pointer-events:none}
+.tk .t{font-family:"Reggae One",serif;font-size:clamp(16px,4.8vw,24px);letter-spacing:.04em}
+.tk .m{font-size:10.5px;letter-spacing:.1em;color:#7c766a;margin-top:3px}
+.tk.sel{background:var(--aka);color:var(--paper);border-color:var(--aka)}
+.tk.sel .m{color:#f2d9d2}
+.tk .yen{font-size:clamp(12px,3.6vw,14px);margin-top:5px;letter-spacing:.04em}
+
+.speed{display:flex;gap:0;margin-top:32px;border:2.5px solid var(--ink)}
+.speed div{flex:1;text-align:center;padding:14px 4px;border-right:1px solid rgba(28,25,21,.3)}
+.speed div:last-child{border-right:0}
+.speed .n{font-family:"Reggae One",serif;font-size:clamp(20px,6vw,26px)}
+.speed .k{font-size:10px;letter-spacing:.16em;color:#7c766a;margin-top:2px}
+
+.cta{margin-top:30px;display:block;width:100%;background:var(--ink);color:var(--paper);border:0;
+  font-family:"Reggae One","Apple SD Gothic Neo","Noto Sans KR",serif;font-size:clamp(16px,5vw,20px);letter-spacing:.24em;padding:19px 8px;cursor:pointer}
+.cta:hover{background:var(--aka)}
+.foot-en{margin-top:13px;text-align:center;font-family:"Helvetica Neue",Helvetica,sans-serif;
+  font-size:9px;letter-spacing:.28em;color:#7c766a}
+.concept{position:fixed;left:12px;bottom:12px;background:var(--ink);color:var(--paper);
+  font-size:10px;letter-spacing:.12em;padding:6px 11px;z-index:30;max-width:70vw}
+</style>
+</head>
+<body>
+<nav class="lsw">
+  <button data-l="ja" class="on" onclick="setL('ja')">日</button>
+  <button data-l="en" onclick="setL('en')">EN</button>
+  <button data-l="ko" onclick="setL('ko')">한</button>
+</nav>
+
+<div class="noren">
+  <div class="tab">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#EFEBE0" stroke-width="7"/><polygon points="50,18 62,31 38,31" fill="#EFEBE0"/><polygon points="22,50 35,38 35,62" fill="#EFEBE0"/><polygon points="78,50 65,38 65,62" fill="#EFEBE0"/><polygon points="50,82 38,69 62,69" fill="#EFEBE0"/><rect x="42" y="39" width="16" height="5" fill="#EFEBE0"/><rect x="42" y="48" width="16" height="5" fill="#EFEBE0"/><rect x="42" y="57" width="16" height="5" fill="#EFEBE0"/></svg>
+    伍
+  </div>
+  <div class="tab">り</div>
+  <div class="tab">寿</div>
+  <div class="tab">し</div>
+</div>
+
+<div class="wrap">
+  <div class="queue">
+    <span class="dot"></span><span data-i="queue">いま <b>三人</b> 待ち ・ 次の入れ替えまで <b>約七分</b></span>
+    <span class="en">LIVE FROM YANAGIBASHI</span>
+  </div>
+
+  <div class="hero">
+    <div class="tate" data-i="tate">二十分で、<br><span>十五貫。</span></div>
+    <div class="side">
+      <div class="en-k">Edo Fast Food, Since 1800s</div>
+      <p data-i="lede">
+        江戸の寿司は屋台の<b>ファストフード</b>だった。
+        並んで、立って、つまんで、帰る。
+        伍り寿しはその速さのまま、玄界灘の地魚を握ります。
+        席の取り置きはこの画面から、<b>三十秒</b>。
+      </p>
+    </div>
+  </div>
+
+  <div class="ticket-row">
+    <h2 data-i="pickTitle">組をえらぶ</h2>
+    <div class="tickets">
+      <div class="tk" onclick="pick(this)"><div class="t" data-i="tk1">昼ノ二</div><div class="m" data-i="tk1m">12:00・残6</div><div class="yen" data-i="tk1y">七千円</div></div>
+      <div class="tk sel" onclick="pick(this)"><div class="t" data-i="tk2">夜ノ一</div><div class="m" data-i="tk2m">18:00・残3</div><div class="yen" data-i="tk2y">八千八百円</div></div>
+      <div class="tk" onclick="pick(this)"><div class="t" data-i="tk3">夜ノ三</div><div class="m" data-i="tk3m">20:00・残9</div><div class="yen" data-i="tk3y">八千円</div></div>
+    </div>
+  </div>
+
+  <div class="speed">
+    <div><div class="n">16</div><div class="k" data-i="sp1">席・立ち食い</div></div>
+    <div><div class="n">8</div><div class="k" data-i="sp2">回転／日</div></div>
+    <div><div class="n">20</div><div class="k" data-i="sp3">分・おまかせ</div></div>
+  </div>
+
+  <button class="cta" data-i="cta">こ の 組 に 並 ぶ</button>
+  <div class="foot-en">STANDING SUSHI — PAY FIRST, EAT FAST, LEAVE HAPPY</div>
+</div>
+<div class="concept">案3 屋台｜江戸ファストフードの継承・速さが売り（A型と相性）</div>
+<script>
+const DICT = {
+  ja: {
+    queue: 'いま <b>三人</b> 待ち ・ 次の入れ替えまで <b>約七分</b>',
+    tate: '二十分で、<br><span>十五貫。</span>',
+    lede: '江戸の寿司は屋台の<b>ファストフード</b>だった。並んで、立って、つまんで、帰る。伍り寿しはその速さのまま、玄界灘の地魚を握ります。席の取り置きはこの画面から、<b>三十秒</b>。',
+    pickTitle: '組をえらぶ',
+    tk1: '昼ノ二', tk1m: '12:00・残6', tk1y: '七千円',
+    tk2: '夜ノ一', tk2m: '18:00・残3', tk2y: '八千八百円',
+    tk3: '夜ノ三', tk3m: '20:00・残9', tk3y: '八千円',
+    sp1: '席・立ち食い', sp2: '回転／日', sp3: '分・おまかせ',
+    cta: 'こ の 組 に 並 ぶ'
+  },
+  en: {
+    queue: '<b>3</b> in line now ・ next seating in <b>~7 min</b>',
+    tate: '15 pieces,<br><span>20 minutes.</span>',
+    lede: 'Edo-period sushi was street <b>fast food</b>. Line up, stand, eat, go. Gorizushi keeps that speed — with fish from the Genkai Sea. Hold your spot from this screen in <b>30 seconds</b>.',
+    pickTitle: 'PICK YOUR SEATING',
+    tk1: 'NOON II', tk1m: '12:00 ・ 6 left', tk1y: '¥7,000',
+    tk2: 'NIGHT I', tk2m: '18:00 ・ 3 left', tk2y: '¥8,800',
+    tk3: 'NIGHT III', tk3m: '20:00 ・ 9 left', tk3y: '¥8,000',
+    sp1: 'seats, standing', sp2: 'seatings / day', sp3: 'min omakase',
+    cta: 'GET IN LINE'
+  },
+  ko: {
+    queue: '지금 <b>3명</b> 대기 ・ 다음 회전까지 <b>약 7분</b>',
+    tate: '20분에,<br><span>15칸.</span>',
+    lede: '에도 시대의 스시는 포장마차의 <b>패스트푸드</b>였습니다. 줄 서고, 서서 먹고, 떠난다. 고리즈시는 그 속도 그대로 겐카이나다의 생선을 쥡니다. 좌석 예약은 이 화면에서 <b>30초</b>.',
+    pickTitle: '회전 선택',
+    tk1: '점심 2회', tk1m: '12:00 ・ 6석', tk1y: '¥7,000',
+    tk2: '저녁 1회', tk2m: '18:00 ・ 3석', tk2y: '¥8,800',
+    tk3: '저녁 3회', tk3m: '20:00 ・ 9석', tk3y: '¥8,000',
+    sp1: '석 · 스탠딩', sp2: '회전 / 일', sp3: '분 · 오마카세',
+    cta: '이 회전에 줄서기'
+  }
+};
+let L = localStorage.getItem('gz_lang') || 'ja';
+function setL(l){ localStorage.setItem('gz_lang', l); L = l; applyL(); }
+function applyL(){
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const v = DICT[L][el.dataset.i];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('.lsw button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+}
+function pick(el){
+  el.parentNode.querySelectorAll('.tk').forEach(t => t.classList.remove('sel'));
+  el.classList.add('sel');
+}
+applyL();
+</script>
+</body>
+</html>

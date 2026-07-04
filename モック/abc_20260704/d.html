@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案D 競り舟｜通しジャーニー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="abc.css">
+<style>
+/* 案D専用：データの層（機能としてのテック。テイストは和紙のまま） */
+.mono{font-family:"IBM Plex Mono",monospace}
+.idx{border:1.5px solid var(--ink);background:#F7F5EE;margin:14px 0;overflow:hidden}
+.idx .ihead{background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;
+  font-size:9px;letter-spacing:.22em;padding:6px 12px;display:flex;justify-content:space-between}
+.idx .ibody{display:flex;align-items:center;gap:16px;padding:12px 14px}
+.idx .iv{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:600}
+.idx .iv small{font-size:12px;color:#3f7a54;font-weight:600}
+.idx .iv small.up{color:var(--enji)}
+.idx .why{font-size:10.5px;color:var(--mute);letter-spacing:.06em;line-height:1.8;flex:1}
+.spark{display:flex;align-items:flex-end;gap:3px;height:34px}
+.spark i{width:7px;background:#D8D2C2;display:block}
+.spark i.hi{background:var(--enji)}
+.tier{border:1px dashed var(--enji);background:rgba(142,31,47,.05);padding:9px 13px;font-size:11px;
+  letter-spacing:.06em;color:var(--enji);margin:10px 0;display:flex;justify-content:space-between;align-items:center}
+.tier .mono{font-weight:600}
+.boost{border:1.5px solid var(--ink);background:#F7F5EE;padding:14px;margin:14px 0}
+.boost .bk{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.22em;color:var(--mute);display:flex;justify-content:space-between}
+.boost .bar{height:14px;border:1px solid var(--ink);background:#fff;margin:10px 0 6px;position:relative}
+.boost .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#A98D55,var(--enji));display:block}
+.boost .bar em{position:absolute;right:6px;top:-22px;font-style:normal;font-family:"IBM Plex Mono",monospace;
+  font-size:10px;color:var(--enji);font-weight:600}
+.boost .bs{font-size:11px;color:var(--ink-soft);letter-spacing:.05em;line-height:1.9}
+.boost .bs b{color:var(--enji)}
+.origin{border:1.5px solid var(--ink);background:#fff;margin:14px 0}
+.origin .ohead{background:var(--enji);color:#fff;font-size:10px;letter-spacing:.24em;padding:7px 12px;text-align:center}
+.origin .orow{display:flex;justify-content:space-between;font-size:12px;padding:9px 14px;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+.origin .orow:last-child{border-bottom:0}
+.origin .orow b{color:var(--ink)}
+.win-card{border:1.5px solid var(--enji);background:rgba(142,31,47,.05);padding:14px 16px;margin:12px 0;text-align:center}
+.win-card .wk{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.26em;color:var(--enji)}
+.win-card .wv{font-size:17px;font-weight:700;letter-spacing:.08em;margin-top:6px;line-height:1.9}
+.ibreak{border-top:1px solid var(--line);margin-top:4px}
+.ibrow{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--ink-soft);
+  padding:7px 14px;border-bottom:1px dashed var(--line);letter-spacing:.04em}
+.ibrow:last-child{border-bottom:0}
+.ibrow .mono{font-weight:600}
+.ibrow .up{color:var(--enji)}.ibrow .dn{color:#3f7a54}
+.irange{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.14em;color:var(--mute);
+  padding:6px 14px 10px;display:flex;justify-content:space-between}
+.seika{position:relative;min-height:62dvh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:22px;color:#F2EFE7;overflow:hidden;margin:-44px -24px 16px}
+.seika .bg{position:absolute;inset:0;background-size:cover;background-position:center 20%;filter:saturate(.78) contrast(1.05)}
+.seika .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,10,.2),rgba(13,12,10,.86))}
+.seika>*:not(.bg):not(.veil){position:relative;z-index:2}
+.seika .stamp-win{position:absolute;top:56px;right:22px;z-index:3;width:108px;height:108px;border:3px solid var(--enji);
+  border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(142,31,47,.82);
+  font-size:19px;font-weight:800;letter-spacing:.18em;transform:rotate(-9deg);line-height:1.6;text-align:center;
+  animation:stampin .5s cubic-bezier(.2,1.5,.4,1) .3s both;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+@keyframes stampin{from{opacity:0;transform:rotate(-9deg) scale(1.9)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
+.seika .sk{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.3em;color:#d9b7a0}
+.seika h2{font-size:26px;font-weight:700;letter-spacing:.12em;margin-top:6px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.seika p{font-size:12px;color:#d9d2c2;letter-spacing:.08em;margin-top:6px;line-height:2}
+.contrib{border:1.5px solid var(--enji);background:#fff;margin:12px 0}
+.contrib .chead{background:var(--enji);color:#fff;font-size:10px;letter-spacing:.24em;padding:7px 12px;text-align:center}
+.contrib .crow{display:flex;justify-content:space-between;font-size:12px;padding:9px 14px;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+.contrib .crow:last-child{border-bottom:0}
+.contrib .crow b{color:var(--ink)}
+.contrib .crow.hl{background:rgba(142,31,47,.06)}
+.contrib .crow.hl b{color:var(--enji)}
+.optwrap{margin:14px 0}
+.optcard{display:block;width:100%;text-align:left;border:1.5px solid var(--ink);background:#fff;
+  padding:14px 16px;margin-bottom:10px;cursor:pointer;font-family:inherit}
+.optcard .ok{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.24em;color:var(--mute)}
+.optcard h4{font-size:15px;font-weight:700;letter-spacing:.08em;margin:4px 0 3px;color:var(--ink)}
+.optcard p{font-size:11px;color:var(--ink-soft);letter-spacing:.05em;line-height:1.9;margin:0}
+.optcard.reco{border:2px solid var(--enji);background:rgba(142,31,47,.04)}
+.optcard.reco .ok{color:var(--enji)}
+.carrycard{border:2px solid var(--enji);background:#fff;margin:14px 0;text-align:center;padding:20px 16px}
+.carrycard .ck{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.3em;color:var(--enji)}
+.carrycard .cv{font-size:28px;font-weight:800;letter-spacing:.34em;margin:8px 0 0;color:var(--enji);text-indent:.34em}
+.carrycard .cm{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--ink);margin-top:10px}
+.carrycard .cs{font-size:11px;color:var(--mute);letter-spacing:.06em;margin-top:8px;line-height:1.9}
+.fishmap{border:1.5px solid var(--ink);background:#fff;margin:14px 0;overflow:hidden}
+.fishmap .fhead{background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;
+  font-size:9px;letter-spacing:.22em;padding:6px 12px;display:flex;justify-content:space-between}
+.fishmap svg{display:block;width:100%;height:auto;padding:12px 12px 2px}
+.fishmap .fleg{display:flex;flex-wrap:wrap;gap:8px 14px;padding:6px 14px 10px;font-size:10.5px;color:var(--ink-soft);letter-spacing:.04em}
+.fishmap .fleg i{display:inline-block;width:9px;height:9px;border:1px solid var(--ink);margin-right:5px;vertical-align:-1px}
+.fishmap .fleg .you i{background:var(--enji);border-color:var(--enji)}
+.fishmap .fnote{font-size:11px;color:var(--ink-soft);letter-spacing:.05em;line-height:2;
+  padding:9px 14px 12px;border-top:1px dashed var(--line);margin:0}
+.fishmap .fnote b{color:var(--enji)}
+</style>
+</head>
+<body>
+<a class="backlink" href="index.html">← 四案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="jc.js"></script>
+<script>
+const D_SLOTS = [
+  { t: '一二時', z: '昼・残り六席', p: 6800 },
+  { t: '一八時', z: '夜・残り九席', p: 8300 },
+  { t: '二〇時', z: '夜・残り九席', p: 7600 }
+];
+const state = { v: 'home', slot: 1, party: 2, amount: 0, sheet: false, paid: false,
+  phase: 0, route: 'P', top: 9400, mine: 9600, pool: 39400, GOAL: 40000, code: 'GORI-D8FN' };
+function pickSlot(i){ state.slot = i; render(); }
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), 4); render(); }
+function openPay(){ state.amount = D_SLOTS[state.slot].p * state.party; state.paid = false; state.sheet = true; render(); }
+function afterPay(){ state.sheet = false; goV('ceremony'); }
+function placeBid(){ state.top = state.mine; state.pool = 39400 + (state.mine - 9400); goV('bidLead'); }
+function sparkHtml(){
+  const days = [98, 101, 97, 103, 100, 102, 104];
+  const min = 95, max = 106;
+  return `<div class="spark">${days.map((v, i) => `<i style="height:${Math.round((v - min) / (max - min) * 34)}px" class="${i === 6 ? 'hi' : ''}"></i>`).join('')}</div>`;
+}
+function idxBlock(full){
+  return `<div class="idx">
+    <div class="ihead"><span>GORI INDEX ・ 本日の時価指数</span><span>07:00 更新 ・ 基準100=平常月</span></div>
+    <div class="ibody">
+      <div class="iv mono">104.2<small class="up"> ▲+3.1</small></div>
+      ${sparkHtml()}
+      <div class="why">クエ気配良（糸島4〜6kg級の水揚げ予報）・北北西3m・週末需要。<b>根拠は全部ここに出します</b></div>
+    </div>
+    ${full ? `<div class="ibreak">
+      <div class="ibrow"><span>水揚げ予報（糸島・呼子・壱岐）</span><span class="mono up">+2.1</span></div>
+      <div class="ibrow"><span>需要（週末・予約の入り 82%）</span><span class="mono up">+1.4</span></div>
+      <div class="ibrow"><span>海況・燃料（北北西3m・凪寄り）</span><span class="mono dn">−0.4</span></div>
+    </div>
+    <div class="irange"><span>30日レンジ 96.2 — 109.8</span><span>昨日 101.1 ・ 更新は毎朝07:00と16:00</span></div>` : ''}
+  </div>`;
+}
+function fishMapHtml(){
+  return `<div class="fishmap">
+    <div class="fhead"><span>持ち分の部位 ・ クエ 6.2kg</span><span>大物枠 4名で分ける</span></div>
+    <svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="fmc"><path d="M20 75 C44 34,118 20,186 26 C238 31,268 50,284 75 C268 100,238 119,186 124 C118 130,44 116,20 75 Z"/></clipPath>
+        <pattern id="fmh" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="rgba(142,31,47,.88)"/><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <g clip-path="url(#fmc)">
+        <rect x="14" y="14" width="74" height="122" fill="#EAE6DA"/>
+        <rect x="88" y="14" width="150" height="61" fill="#F4F1E9"/>
+        <rect x="88" y="75" width="150" height="61" fill="url(#fmh)"/>
+        <rect x="238" y="14" width="52" height="122" fill="#E2DCCB"/>
+      </g>
+      <path d="M20 75 C44 34,118 20,186 26 C238 31,268 50,284 75 C268 100,238 119,186 124 C118 130,44 116,20 75 Z" fill="none" stroke="#1A1714" stroke-width="2"/>
+      <path d="M284 75 L322 44 L312 75 L322 106 Z" fill="#EAE6DA" stroke="#1A1714" stroke-width="2"/>
+      <line x1="88" y1="26" x2="88" y2="124" stroke="#1A1714" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="238" y1="28" x2="238" y2="122" stroke="#1A1714" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="88" y1="75" x2="238" y2="75" stroke="#1A1714" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <circle cx="46" cy="60" r="3.4" fill="#1A1714"/>
+      <text x="52" y="80" font-size="12" letter-spacing="2" fill="#1A1714" text-anchor="middle">かま</text>
+      <text x="163" y="52" font-size="12" letter-spacing="2" fill="#1A1714" text-anchor="middle">背</text>
+      <text x="163" y="105" font-size="13" font-weight="700" letter-spacing="2" fill="#fff" text-anchor="middle">腹</text>
+      <text x="261" y="80" font-size="12" letter-spacing="2" fill="#1A1714" text-anchor="middle">尾</text>
+    </svg>
+    <div class="fleg"><span class="you"><i></i>あなたの二貫 ＝ 腹（脂のいちばん乗るところ）</span></div>
+    <p class="fnote">大物枠の4名で、かま・背・腹・尾を分けます。順番は入札額の高い人から。<b>最高額のあなたが、いちばんいいところを取りました。</b>今夜、目の前で切りつけます。</p>
+  </div>`;
+}
+const VIEWS = {
+  home(){
+    return `${sbar(true)}
+    ${heroBlock(IMG.seaDark, '時価を、<br>見える化する。',
+      '価格が動く理由も、あなたの金がどこへ行くかも、全部見せる寿司屋。',
+      `<div class="livepill"><span class="dot"></span>いまの提示 <b>¥8,300</b>（一八時）・大物枠 現在 <b>¥9,400</b> ・ 買付ラインまで <b>あと¥600</b></div>`)}
+    <div class="gates">
+      ${gateCard('壱 ・ いまの値で', '席を押さえる', '買った瞬間ロック。早い人ほど安い', IMG.seaFog, "goV('reserve')")}
+      ${gateCard('弐 ・ 大物に', '大物枠に入札する', 'あなたの入札が、明日の買付力になる', IMG.catchWin, "goV('bid')")}
+      ${gateCard('参', '今日の指数と根拠を見る', '時価の中身を開く', IMG.market, "goV('index')")}
+    </div>`;
+  },
+  index(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">GORI INDEX ・ 時価の中身</div>
+      ${idxBlock(true)}
+      <div class="origin">
+        <div class="ohead">きのうの取得原価（公開）</div>
+        <div class="orow"><span>クエ 4.2kg（糸島・山田丸）</span><b class="mono">¥26,000</b></div>
+        <div class="orow"><span>アカムツ 3尾（壱岐）</span><b class="mono">¥12,400</b></div>
+        <div class="orow"><span>穴子 22本（対馬)</span><b class="mono">¥9,800</b></div>
+      </div>
+      <p class="note">時価はブラックボックスにしない。仕入れの実額まで見せるのが伍り寿しの流儀。</p>
+      <div class="foot-fix"><button class="btn" onclick="goV('home')">← 入 口 へ</button></div>
+    </div>`;
+  },
+  reserve(){
+    const total = D_SLOTS[state.slot].p * state.party;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">壱 ・ 提示価格で押さえる</div>
+      ${idxBlock()}
+      ${D_SLOTS.map((s, i) => `
+        <div class="srow ${i === state.slot ? 'sel' : ''}" onclick="pickSlot(${i})">
+          <span class="t">${s.t}</span><span class="z">${s.z}</span>
+          <span class="p mono">${yen(s.p)}<small>いま買えばロック</small></span>
+        </div>`).join('')}
+      <div class="tier"><span>一八時は残り2席売れると</span><span class="mono">¥8,300 → ¥8,600</span></div>
+      ${partyHtml(state.party, 4)}
+      <div class="breakdown"><div class="brow total"><span>お支払い（税・サ込）</span><b class="mono">${yen(total)}</b></div></div>
+      <p class="note">買ったあとは動きません。今夜の最終提示がいくらになっても、あなたの値はこのまま。</p>
+      <div class="foot-fix"><button class="btn accent" onclick="openPay()"> Pay で ${yen(total)} をロック</button>
+      <button class="btn ghost" onclick="goV('home')">← 入口へ</button></div>
+    </div>`;
+  },
+  ceremony(){ return ceremonyHtml('この値は、もう動きません。<br>ここからは海の仕事です。', '札 を 受 け 取 る', "goV('tag')"); },
+  tag(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">壱 ・ ロック完了</div>
+      ${tagWood(state.code, [['日','7/6（土）'],['刻', D_SLOTS[state.slot].t],['人', state.party + '名'],['価', yen(state.amount) + '（ロック済）']])}
+      <p class="note">ここから、海と市場の実況が届きます。あなたの値がどれだけ得だったかは、当日の最終提示と並べてお見せします。</p>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('phases')">実 況 を 見 る</button></div>
+    </div>`;
+  },
+  bid(){
+    const gap = Math.max(0, state.GOAL - state.pool);
+    const pct = Math.min(100, Math.round(state.pool / state.GOAL * 100));
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">弐 ・ 大物枠（4席）に入札</div>
+      <div class="statusbox hot"><div class="sk">一八時・大物枠 ・ 締切 前日20:00</div><div class="sv mono">現在 ${yen(state.top)}</div>
+      <div class="ss">スタート¥8,000 ・ 負けたら¥0</div></div>
+      <div class="boost">
+        <div class="bk"><span>買付ブースト ｜ 明日の市場でクエ6kg級に挑む</span><span class="mono">${pct}%</span></div>
+        <div class="bar"><i style="width:${pct}%"></i><em>${gap > 0 ? 'あと' + yen(gap) : '到達'}</em></div>
+        <div class="bs">入札の上乗せ分は、そのまま<b>翌朝の買付原資</b>になります。ラインを越えたら、ゴリさんが競り場で6kg級を狙う。<b>あなたの入札が、明日の魚を変える。</b>獲れなければ差額は返金。</div>
+      </div>
+      <div class="bidline">
+        <button onclick="state.mine=Math.max(state.top+100,state.mine-100);render()">−</button>
+        <div class="bv mono">${yen(state.mine)}</div>
+        <button onclick="state.mine+=100;render()">＋</button>
+      </div>
+      <div class="foot-fix"><button class="btn accent" onclick="placeBid()">こ の 額 で 入 札</button>
+      <button class="btn ghost" onclick="goV('home')">← 入口へ</button></div>
+    </div>`;
+  },
+  bidLead(){
+    const gap = Math.max(0, state.GOAL - state.pool);
+    const pct = Math.min(100, Math.round(state.pool / state.GOAL * 100));
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">弐 ・ 入札中（あなたが最高額）</div>
+      <div class="statusbox hot"><div class="sk">YOUR BID ・ LEADING</div><div class="sv mono">${yen(state.mine)}</div>
+      <div class="ss">締切 前日20:00 ・ 上回られたら鳴ります</div></div>
+      <div class="boost">
+        <div class="bk"><span>買付ブースト</span><span class="mono">${pct}%</span></div>
+        <div class="bar"><i style="width:${pct}%"></i><em>${gap > 0 ? 'あと' + yen(gap) : '🎯 買付ライン到達'}</em></div>
+        <div class="bs">${gap > 0 ? 'もう少しで6kg級に届きます。' : '<b>あなたの入札で買付ラインを越えました。</b>明朝、ゴリさんが競り場で挑みます。'}</div>
+      </div>
+      ${demoBar('締切→落札', "state.route='B';goV('bidWin')")}
+    </div>`;
+  },
+  bidWin(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">弐 ・ 落札</div>
+      ${pushCard('前日 20:00', '落札しました — ' + yen(state.mine), '大物枠の一席はあなたのもの。そして、買付ラインを越えています。')}
+      <div class="win-card"><div class="wk">TOMORROW 05:40</div>
+      <div class="wv">明朝、ゴリさんが競り場で<br>クエ6kg級に挑みます。</div></div>
+      ${tagWood('GORI-D8BD', [['刻','一八時（大物枠）'],['人','1名'],['価', yen(state.mine) + '（落札額・ロック）']])}
+      <div class="foot-fix"><button class="btn accent" onclick="goV('phases')">実 況 を 見 る</button></div>
+    </div>`;
+  },
+  phases(){
+    const p = state.phase;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="count"><div class="k">YOUR SEAT IN</div><div class="v">${['ふつか','今夜、船が出ます','いま、競り場です','今日です','いま'][Math.min(p,4)]}</div>
+      <div class="s">海と市場の実況が、そのまま届きます</div></div>
+      ${chapterBlock('いま', '値はロック済み', '提示価格は今後も動きますが、あなたの値はもう動きません。ここからは見ているだけでいい。', true)}
+      ${chapterBlock('前夜 22:00', '船が出ました',
+        pushCard('22:00', '小呂島、出航', '明日の指数予想 106。クエの気配、引き続き良し。') +
+        `<div class="ch-ph ph" style="background-image:url('${IMG.boat}')"></div>`, p >= 1)}
+      ${chapterBlock('当朝 06:12-06:31', '市場ライブ — 競りに挑んでいます',
+        pushCard('05:52', '水揚げ、届きました', '山田丸から今朝の便り。「6kg級、居る」') +
+        `<div class="ch-ph ph" style="background-image:url('${IMG.fisher}')"></div>` +
+        pushCard('06:12', 'ゴリさん、競り場に入りました', '目標：クエ6kg級。ブースト原資 ' + yen(Math.max(state.GOAL, state.pool)) + ' を握って。') +
+        `<div class="ch-ph ph" style="background-image:url('${IMG.scale}')"></div>` +
+        pushCard('06:31', '競り勝ちました 🎣', 'クエ 6.2kg（糸島・山田丸）を ¥38,000 で取得。' + (state.route === 'B' ? 'あなたの入札が効きました。' : '今夜の主役が決まりました。')) +
+        `<div style="margin-top:10px"><button class="btn accent" onclick="goV('seika')">大 物 を 見 る（写真）</button>
+        <button class="btn ghost" style="margin-top:4px" onclick="goV('lost')">もし競り負けていたら ↘（デモ分岐）</button></div>`, p >= 2)}
+      ${chapterBlock('当日 14:00', '仕込み — 献立が確定',
+        `<div class="ch-ph ph" style="background-image:url('${IMG.kitchen}')"></div>
+        <p style="font-size:12px;color:var(--ink-soft);letter-spacing:.05em;line-height:2">6.2kgのクエが主役に昇格。献立と<b>取得原価</b>は着席時に全公開します。</p>`
+        + (state.route === 'B' ? pushCard('14:05', '持ち分が決まりました', 'あなたの二貫は「腹」。脂のいちばん乗るところです。部位マップは着席時に。') : ''), p >= 3)}
+      ${chapterBlock('当日 その時刻', '支度は整いました',
+        `<b>あとは、握るだけ。</b><div style="margin-top:12px"><button class="btn accent" onclick="goV('arrive')">店 へ 向 か う</button></div>`, p >= 4)}
+      ${p < 4 ? demoBar('時間を進める', 'state.phase++;render()') : ''}
+    </div>`;
+  },
+  lost(){
+    const over = state.mine - 8000;
+    const carry = Math.round(over * 1.1 / 10) * 10;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">デモ分岐 ・ もし競り負けていたら</div>
+      ${pushCard('06:31', '競り負けました', 'クエは¥52,000まで上がりました。ゴリさん、引きました。')}
+      <div class="statusbox"><div class="sk">MORNING REPORT ・ 06:33</div>
+        <div class="sv">「その値で獲ると、席の値に嘘が出る。今日は引く」</div>
+        <div class="ss">原資 ${yen(Math.max(state.GOAL, state.pool))} ・ 競り値 ¥52,000 ・ 無理はしない約束です</div></div>
+      <p class="note">大物枠の上乗せ分 <b class="mono">${yen(over)}</b> の行き先を選んでください。どちらを選んでも、今夜の席は ¥8,000 のまま。通常の献立でお迎えします。</p>
+      <div class="optwrap">
+        <button class="optcard reco" onclick="goV('lostCarry')">
+          <div class="ok">RECOMMENDED ・ +10%</div>
+          <h4>次回の「一番札」に化ける</h4>
+          <p>${yen(over)} が ${yen(carry)} になって次の大物枠へ繰り越し。次回の入札で、同額ならあなたが勝ちます。</p>
+        </button>
+        <button class="optcard" onclick="goV('lostRefund')">
+          <div class="ok">REFUND</div>
+          <h4>全額返金</h4>
+          <p>${yen(over)} を本日中にカードへ。縁がなかった、ということで。</p>
+        </button>
+      </div>
+      <div class="foot-fix"><button class="btn ghost" onclick="goV('phases')">← 勝った朝にもどる（デモ）</button></div>
+    </div>`;
+  },
+  lostCarry(){
+    const over = state.mine - 8000;
+    const carry = Math.round(over * 1.1 / 10) * 10;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">デモ分岐 ・ 繰り越しを選んだ</div>
+      <div class="carrycard">
+        <div class="ck">ICHIBAN-FUDA ・ 次回の最優先</div>
+        <div class="cv">一番札</div>
+        <div class="cm mono">${yen(over)} → ${yen(carry)}</div>
+        <div class="cs">上乗せ分に一割足して、次の大物枠へ。<br>期限なし。次回の入札で自動的に効きます。</div>
+      </div>
+      ${pushCard('06:35', '一番札を発行しました', '負けた朝の悔しさは、次の海への前借りです。')}
+      <p class="note">気が変わったら、いつでも全額返金に戻せます。今夜の席は ¥8,000 のまま、通常の献立でお待ちしています。</p>
+      <div class="foot-fix"><button class="btn" onclick="goV('phases')">← 勝った朝にもどる（デモ）</button></div>
+    </div>`;
+  },
+  lostRefund(){
+    const over = state.mine - 8000;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">デモ分岐 ・ 返金を選んだ</div>
+      ${pushCard('06:35', yen(over) + ' を返金しました', '本日中にカードへ戻ります。手数料はいただきません。')}
+      <div class="statusbox"><div class="sk">TONIGHT</div><div class="sv">席は ¥8,000 のまま</div>
+        <div class="ss">今夜は通常の献立。クエは、また次の海で。</div></div>
+      <p class="note">海のことなので、獲れない朝もあります。それも含めて時価です。次の挑戦、お待ちしています。</p>
+      <div class="foot-fix"><button class="btn" onclick="goV('phases')">← 勝った朝にもどる（デモ）</button></div>
+    </div>`;
+  },
+  seika(){
+    const isBid = state.route === 'B';
+    const others = 38500 - Math.max(0, state.mine - 9400) - 9400;
+    return `${sbar()}<div class="page" style="padding-top:44px">
+      <div class="seika">
+        <div class="bg" style="background-image:url('${IMG.catchWin}')"></div><div class="veil"></div>
+        <div class="stamp-win" style="position:absolute">競り勝ち<br><span style="font-size:10px;letter-spacing:.2em">06:31 ・ 柳橋</span></div>
+        <div class="sk">THE CATCH ・ TODAY 06:31</div>
+        <h2>クエ 6.2kg、上がりました。</h2>
+        <p>糸島・山田丸の一本釣り。今朝の競り場で、目標どおり獲りました。今夜の主役です。</p>
+      </div>
+      <div class="contrib">
+        <div class="chead">買付原資の内訳 ・ このクエを連れてきた金</div>
+        ${isBid ? `<div class="crow hl"><span>大物枠 入札（あなた）</span><b class="mono">${yen(state.mine)}</b></div>` : ''}
+        <div class="crow"><span>大物枠 入札（${isBid ? 'ほか3名' : '4名'}）</span><b class="mono">${yen(isBid ? Math.max(28900, 38500 - state.mine) : 38500)}</b></div>
+        <div class="crow"><span>伍り持ち出し</span><b class="mono">¥1,500</b></div>
+        <div class="crow"><span>取得（競り落とし）</span><b class="mono">−¥38,000</b></div>
+        <div class="crow"><span>残り</span><b>明日の海へ繰り越し</b></div>
+      </div>
+      <p class="note" style="text-align:center">${isBid ? '<b style="color:var(--enji)">今夜のクエは、少しだけあなたの手柄です。</b>' : '大物枠の入札が、今日の主役を連れてきました。'}</p>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('phases')">実 況 へ も ど る</button></div>
+    </div>`;
+  },
+  arrive(){
+    const isBid = state.route === 'B';
+    const cfg = isBid ? 'rrrrrrrrrrrrsyss' : 'rrrrrryrrrrrssss';
+    return `${sbar()}<div class="page" style="padding-top:54px">
+      ${arriveScene('ようこそ、' + (isBid ? 'GORI-D8BD' : esc(state.code)) + ' さま',
+        isBid ? '落札額ロック・手ぶらでどうぞ' : 'ロック済み・手ぶらでどうぞ',
+        seatMap(cfg, 'あなたの立ち位置 ｜ 先着12＋大物枠4'))}
+      <div class="ch-ph ph" style="background-image:url('${IMG.catchWin}');height:200px;background-position:center 25%"></div>
+      <div class="origin">
+        <div class="ohead">今夜の主役 ・ 取得の物語（全公開）</div>
+        <div class="orow"><span>クエ 6.2kg ・ 糸島 ・ 山田丸（一本釣り）</span><b class="mono">¥38,000</b></div>
+        <div class="orow"><span>競り落とし</span><b>今朝 06:31 ・ 柳橋</b></div>
+        <div class="orow"><span>買付原資</span><b>大物枠の入札 ${state.route === 'B' ? '（あなたを含む）' : ''}</b></div>
+      </div>
+      ${isBid ? fishMapHtml() : `<div class="tier"><span>大物枠の客には「持ち分の部位」が付きます</span><span class="mono">次回、弐の入口から</span></div>`}
+      ${!isBid ? `<div class="win-card"><div class="wk">YOUR LOCK ・ 早い人の勝ち</div>
+        <div class="wv mono">あなた ${yen(D_SLOTS[state.slot].p)} ／ 本日の最終提示 ¥9,100</div>
+        <div style="font-size:11px;color:var(--mute);letter-spacing:.08em;margin-top:4px">早く決めた分だけ、${yen(9100 - D_SLOTS[state.slot].p)} 得をしています</div></div>` : ''}
+      <p class="note" style="text-align:center">時価の中身は、これが全部です。どうぞ、お立ちください。</p>
+      <div class="foot-fix"><button class="btn" onclick="state.v='home';state.phase=0;state.route='P';render()">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

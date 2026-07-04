@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案B 一本刀｜かっちゃん提示3案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="../patterns_20260704/patterns.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 三案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="../patterns_20260704/pc.js"></script>
+<script>
+const state = { v: 'reserve', slot: 1, party: 2 };
+function pickSlot(i){ state.slot = i; render(); }
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), SLOTS[state.slot].left); render(); }
+const VIEWS = {
+  reserve(){
+    const total = SLOTS[state.slot].p * state.party;
+    return `<div class="page">
+      ${headHtml('案B','一本刀 — 前払いのみ','全16席、売り方はひとつ。画面は3枚で終わる')}
+      ${slotsHtml(true, state.slot, 'pickSlot')}
+      ${partyHtml(state.party, SLOTS[state.slot].left)}
+      <div class="breakdown"><div class="brow total"><span><i class="mk pay">¥</i>前払い（税・サ込）</span><b>${yen(total)}</b></div></div>
+      <p class="note"><i class="mk dec">●</i>これが1枚目。意思決定はここだけ。</p>
+      <div class="foot-fix"><button class="btn" onclick="goV('pay')">つ ぎ へ（2枚目）</button></div>
+    </div>`;
+  },
+  pay(){
+    const total = SLOTS[state.slot].p * state.party;
+    return `<div class="page">
+      ${headHtml('案B','お支払い（2枚目）','以後、金の話は消える')}
+      <div class="payrow"><span>お支払い</span><b>${yen(total)}</b></div>
+      <div class="payrow"><span>カード</span><b>•••• 4242</b></div>
+      <p class="note">前日まで全額返金・当日五割・無断は全額。</p>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('done')">支 払 っ て 確 定</button>
+      <button class="btn ghost" onclick="goV('reserve')">←</button></div>
+    </div>`;
+  },
+  done(){
+    return `<div class="page">
+      ${headHtml('案B','確定（3枚目）','これで全部')}
+      ${minitag('GORI-IPN1', [['刻', SLOTS[state.slot].t],['人', state.party + '名'],['価', yen(SLOTS[state.slot].p * state.party) + '（先払済）']])}
+      <div class="stepnote">
+        <b>この案が買っているもの</b>：no-show消滅・前日夜に全発注が読める・ゴリさんは朝1回・実装1ヶ月級・オペ事故ゼロ設計。<br>
+        <b>捨てたもの</b>：当日フラッと客・競りの話題性・行列の広告効果。体験の厚みはテイスト（ジャーニー演出）で補う前提。
+      </div>
+      ${demoBar('唯一の通知（前日リマインド）', "goV('remind')")}
+    </div>`;
+  },
+  remind(){
+    return `<div class="page">
+      ${headHtml('案B','前日 20:00','通知はこれ1本だけ')}
+      ${ntf('REMINDER', '明日 ' + SLOTS[state.slot].t + '、お待ちしています。', '柳橋連合市場そば・藍の暖簾。お支払いは済んでいます。手ぶらでどうぞ')}
+      <div class="foot-fix"><button class="btn" onclick="goV('done')">も ど る</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

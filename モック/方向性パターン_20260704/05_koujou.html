@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案5 口上｜伍り寿し 方向性パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sumi:#0D0C0A;--shiro:#EDE8DC;--kie:#57534a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sumi);color:var(--shiro);min-height:100vh;
+  font-family:"Shippori Mincho","Apple SD Gothic Neo","Noto Sans KR",serif;-webkit-text-size-adjust:100%;
+  display:grid;place-items:center;padding:64px 20px 40px}
+.lsw{position:fixed;top:12px;right:12px;z-index:40;display:flex;border:1px solid #33302a;background:var(--sumi)}
+.lsw button{background:transparent;border:0;cursor:pointer;color:var(--kie);
+  font-family:inherit;font-size:12px;letter-spacing:.08em;padding:8px 13px;min-width:44px}
+.lsw button.on{background:var(--shiro);color:var(--sumi)}
+
+.scene{max-width:560px;width:100%;text-align:center}
+.mon{width:28px;height:28px;margin:0 auto 48px;opacity:.5}
+.line{font-size:clamp(19px,5.6vw,27px);font-weight:500;letter-spacing:.14em;line-height:2.1;
+  opacity:0;animation:appear 1.2s ease forwards}
+.line.q{color:var(--kie);font-size:13px;letter-spacing:.3em;margin-top:52px;margin-bottom:20px}
+@keyframes appear{to{opacity:1}}
+.d1{animation-delay:.2s}.d2{animation-delay:1.1s}
+.choices{display:flex;justify-content:center;gap:clamp(18px,6vw,38px);flex-wrap:wrap;
+  opacity:0;animation:appear 1.2s ease 2.2s forwards}
+.c{cursor:pointer;font-size:clamp(17px,5vw,21px);letter-spacing:.16em;padding:8px 4px;border-bottom:1px solid transparent;transition:border-color .3s,color .3s;color:var(--kie)}
+.c:hover{color:var(--shiro)}
+.c.sel{color:var(--shiro);border-bottom-color:var(--shiro)}
+.c small{display:block;font-size:10px;letter-spacing:.24em;color:var(--kie);margin-top:8px}
+.price{margin-top:56px;opacity:0;animation:appear 1.4s ease 3s forwards}
+.price .p{font-size:clamp(24px,7vw,34px);letter-spacing:.18em}
+.price .s{font-size:12px;color:var(--kie);letter-spacing:.18em;margin-top:14px;line-height:2.2}
+.act{margin-top:54px;opacity:0;animation:appear 1.4s ease 3.8s forwards}
+.act button{background:transparent;border:1px solid var(--shiro);color:var(--shiro);
+  font-family:inherit;font-size:14px;letter-spacing:.36em;
+  padding:17px 20px;width:min(320px,100%);cursor:pointer;transition:background .3s,color .3s}
+.act button:hover{background:var(--shiro);color:var(--sumi)}
+.en-k{margin-top:38px;font-family:"Helvetica Neue",Helvetica,sans-serif;font-size:8.5px;
+  letter-spacing:.44em;color:#3b382f}
+.concept{position:fixed;left:12px;bottom:12px;background:var(--shiro);color:var(--sumi);
+  font-size:10px;letter-spacing:.12em;padding:6px 11px;z-index:30;max-width:70vw}
+@media(prefers-reduced-motion:reduce){.line,.choices,.price,.act{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<nav class="lsw">
+  <button data-l="ja" class="on" onclick="setL('ja')">日</button>
+  <button data-l="en" onclick="setL('en')">EN</button>
+  <button data-l="ko" onclick="setL('ko')">한</button>
+</nav>
+
+<div class="scene">
+  <svg class="mon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#EDE8DC" stroke-width="7"/><polygon points="50,18 62,31 38,31" fill="#EDE8DC"/><polygon points="22,50 35,38 35,62" fill="#EDE8DC"/><polygon points="78,50 65,38 65,62" fill="#EDE8DC"/><polygon points="50,82 38,69 62,69" fill="#EDE8DC"/><rect x="42" y="39" width="16" height="5" fill="#EDE8DC"/><rect x="42" y="48" width="16" height="5" fill="#EDE8DC"/><rect x="42" y="57" width="16" height="5" fill="#EDE8DC"/></svg>
+
+  <p class="line d1" data-i="l1">今夜、空いているのは三枠。</p>
+  <p class="line q d2" data-i="l2">— いつ、いらっしゃいますか</p>
+
+  <div class="choices">
+    <div class="c" onclick="pick(this)"><span data-i="c1">十八時</span><small data-i="c1z">残八</small></div>
+    <div class="c sel" onclick="pick(this)"><span data-i="c2">十九時</span><small data-i="c2z">残四</small></div>
+    <div class="c" onclick="pick(this)"><span data-i="c3">二十時</span><small data-i="c3z">残十二</small></div>
+  </div>
+
+  <div class="price">
+    <div class="p" data-i="price">八千八百円。</div>
+    <div class="s" data-i="priceNote">それ以上は、いただきません。<br>今夜のクエが良いので、この値です。</div>
+  </div>
+
+  <div class="act"><button data-i="cta">承 知 し た</button></div>
+  <div class="en-k">GORIZUSHI — NO MENU, NO NOISE, ONE PRICE</div>
+</div>
+<div class="concept">案5 口上｜文字だけの静寂。店主の口上と客の返事（A型と相性）</div>
+<script>
+const DICT = {
+  ja: {
+    l1: '今夜、空いているのは三枠。', l2: '— いつ、いらっしゃいますか',
+    c1: '十八時', c1z: '残八', c2: '十九時', c2z: '残四', c3: '二十時', c3z: '残十二',
+    price: '八千八百円。', priceNote: 'それ以上は、いただきません。<br>今夜のクエが良いので、この値です。',
+    cta: '承 知 し た'
+  },
+  en: {
+    l1: 'Three seatings left tonight.', l2: '— When will you come?',
+    c1: '18:00', c1z: '8 left', c2: '19:00', c2z: '4 left', c3: '20:00', c3z: '12 left',
+    price: '¥8,800.', priceNote: 'Not a yen more.<br>Tonight’s grouper is good — that is the price.',
+    cta: 'V E R Y   W E L L'
+  },
+  ko: {
+    l1: '오늘 밤, 남은 자리는 세 타임.', l2: '— 언제 오시겠습니까',
+    c1: '18:00', c1z: '8석', c2: '19:00', c2z: '4석', c3: '20:00', c3z: '12석',
+    price: '¥8,800.', priceNote: '그 이상은 받지 않습니다.<br>오늘 밤 자바리가 좋아서, 이 가격입니다.',
+    cta: '알 겠 습 니 다'
+  }
+};
+let L = localStorage.getItem('gz_lang') || 'ja';
+function setL(l){ localStorage.setItem('gz_lang', l); L = l; applyL(); }
+function applyL(){
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const v = DICT[L][el.dataset.i];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('.lsw button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+}
+function pick(el){
+  el.parentNode.querySelectorAll('.c').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+applyL();
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案C 市場｜通しジャーニー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="abc.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 三案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="jc.js"></script>
+<script>
+const state = { v: 'home', party: 2, sheet: false, paid: false, amount: 0,
+  stage: 0, ahead: 6, top: 7200, mine: 7500, route: 'Q' };
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), 4); render(); }
+function advance(){ state.stage++; state.ahead = [6,3,1,0][Math.min(state.stage,3)]; render(); }
+const VIEWS = {
+  home(){
+    return `${sbar(true)}
+    ${heroBlock(IMG.market, '予約は、ありません。<br>今日の海が、あるだけ。',
+      '全席その日勝負。並ぶか、競るか。',
+      `<div class="livepill"><span class="dot"></span>いま ｜ <b>6組待ち・約35分</b> ・ 本日の相場 <b>¥8,800</b></div>`)}
+    <div class="gates">
+      ${gateCard('壱', '並ぶ', '整理券30秒。呼ばれたら来る', IMG.seaFog, "goV('ticket')")}
+      ${gateCard('弐', '競る', '今夜の2席は入札で。負けたら¥0', IMG.seaDark, "goV('seri')")}
+      ${gateCard('参', '今日の献立を見る', '朝に決まった15貫。値は動かない', IMG.anago, "goV('menu')")}
+    </div>`;
+  },
+  menu(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">本日の相場 ¥8,800 ・ 掲示価格</div>
+      ${menuBlock()}
+      <div class="foot-fix"><button class="btn" onclick="goV('ticket')">整 理 券 を 取 る</button>
+      <button class="btn ghost" onclick="goV('home')">←</button></div>
+    </div>`;
+  },
+  ticket(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">壱 ・ 並ぶ</div>
+      <div class="sub-h" style="margin-bottom:10px">人数だけ。名前も決済もまだ要らない</div>
+      ${partyHtml(state.party, 4)}
+      <div class="foot-fix"><button class="btn accent" onclick="goV('wait')">発 券 す る（30秒）</button>
+      <button class="btn ghost" onclick="goV('home')">←</button></div>
+    </div>`;
+  },
+  wait(){
+    const s = state.stage;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">壱 ・ 並んでいます</div>
+      <div class="queue-big">#14</div>
+      <div class="statusbox ${s >= 2 ? 'hot' : ''}">
+        <div class="sk">YOUR TURN IN</div>
+        <div class="sv">${s >= 3 ? 'いま' : state.ahead + '組 ・ 約' + (state.ahead * 6 + 5) + '分'}</div>
+        <div class="ss">${s >= 3 ? 'お呼び出し中（5分ルール）' : s >= 2 ? 'まもなく。店の近くでお待ちください' : '近くを歩いていてOK。列はスマホの中に'}</div>
+      </div>
+      ${s >= 1 && s < 3 ? pushCard('待ち時間に', '今日のクエ、いい一本です', '待っているあいだに、今日の献立をどうぞ。→ 献立を見る') : ''}
+      ${s >= 3
+        ? pushCard('いま', '#14さま、どうぞ', '暖簾へ。お会計は店頭で。') +
+          `<div class="foot-fix"><button class="btn accent" onclick="state.route='Q';goV('arrive')">入 店 す る</button></div>`
+        : demoBar('行列が進む', 'advance()')}
+    </div>`;
+  },
+  seri(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">弐 ・ 競る（2席）</div>
+      <div class="statusbox hot"><div class="sk">一八時の競り席 ・ 現在</div><div class="sv">${yen(state.top)}</div>
+      <div class="ss">スタート¥5,000 ・ 最低落札あり ・ 負けたら¥0</div></div>
+      <div class="bidline">
+        <button onclick="state.mine=Math.max(state.top+100,state.mine-100);render()">−</button>
+        <div class="bv">${yen(state.mine)}</div>
+        <button onclick="state.mine+=100;render()">＋</button>
+      </div>
+      <div class="foot-fix"><button class="btn accent" onclick="state.top=state.mine;goV('seriWin')">こ の 額 で 入 札（デモ：落札まで）</button>
+      <button class="btn ghost" onclick="goV('home')">←</button></div>
+    </div>`;
+  },
+  seriWin(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">弐 ・ 落札</div>
+      ${pushCard('20:00', '落札しました', yen(state.mine) + ' があなたの値。今夜の一席をどうぞ。')}
+      ${tagWood('GORI-C5SR', [['刻','一八時（競り席）'],['人','1名'],['価', yen(state.mine) + '（落札額）']])}
+      <div class="foot-fix"><button class="btn accent" onclick="state.route='S';goV('arrive')">店 へ 向 か う</button></div>
+    </div>`;
+  },
+  arrive(){
+    const cfg = state.route === 'S' ? 'qqqqqqqqqqqqqsye' : 'qqqqqqyqqqqqqsse';
+    const pill = state.route === 'S' ? '落札額決済済み・手ぶらでどうぞ' : '店頭でお会計（¥8,800×' + state.party + '）';
+    return `${sbar()}<div class="page" style="padding-top:54px">
+      ${arriveScene('ようこそ、#14 さま', pill,
+        seatMap(cfg, 'あなたの立ち位置 ｜ 全席当日') +
+        `<p class="note" style="text-align:center;margin-top:4px">今夜の十六人は、全員が今日ここで決めた人。市場の熱のまま、どうぞ。</p>`)}
+      <div class="stepnote" style="border-top:1px dashed var(--line);padding-top:12px;font-size:11px;color:var(--mute);letter-spacing:.06em;line-height:2">
+      案Cの着席風景：予約データが存在しない。<b style="color:var(--enji)">行列そのものが店前の広告になり、「予約が存在しない店」として神話化する。</b></div>
+      <div class="foot-fix"><button class="btn" onclick="state.v='home';state.stage=0;state.ahead=6;render()">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

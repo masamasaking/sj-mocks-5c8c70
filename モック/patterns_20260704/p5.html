@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>P5 競り｜機能パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="patterns.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 一覧</a>
+<div class="shell"><div id="app"></div></div>
+<script src="pc.js"></script>
+<script>
+const state = { v: 'seri', top: 7200, mine: 7500, leading: false };
+function bump(d){ state.mine = Math.max(state.top + 100, state.mine + d); render(); }
+function bid(){ state.leading = true; state.top = state.mine; goV('leading'); }
+function outbid(){ state.leading = false; state.top = state.mine + 600; goV('outbid'); }
+function rebid(){ state.mine = state.top + 300; state.leading = true; state.top = state.mine; goV('leading'); }
+const VIEWS = {
+  seri(){
+    return `<div class="page">
+      ${headHtml('P5','競り（ぶっ飛び①）','16席のうち4席は、毎晩オークション。客が価格を決める')}
+      <div class="status"><div class="sk">TONIGHT ・ 一八時の競り席（4席）</div><div class="sv">現在 ${yen(state.top)}</div>
+      <div class="ss">スタート ¥5,000 ・ <b>締切 前日20:00</b> ・ 最低落札価格あり（原価割れ防止）</div></div>
+      <p class="note"><i class="mk dec">●</i>入札額を決める（¥100刻み）。残り12席は通常の前払い（P1）で売る前提。</p>
+      <div class="bidrow">
+        <button onclick="bump(-100)">−</button>
+        <div class="bv">${yen(state.mine)}</div>
+        <button onclick="bump(100)">＋</button>
+      </div>
+      <div class="foot-fix"><button class="btn accent" onclick="bid()">こ の 額 で 入 札</button></div>
+    </div>`;
+  },
+  leading(){
+    return `<div class="page">
+      ${headHtml('P5','入札中','いまはあなたが最高額')}
+      <div class="status hot"><div class="sk">YOUR BID ・ LEADING</div><div class="sv">${yen(state.mine)}</div>
+      <div class="ss">締切 前日20:00 まで、上回られたら鳴ります</div></div>
+      ${demoBar('他の客が上回る', 'outbid()')}
+      <button class="demo" style="bottom:64px" onclick="goV('won')">⏩ デモ：このまま締切→落札</button>
+    </div>`;
+  },
+  outbid(){
+    return `<div class="page">
+      ${headHtml('P5','上回られました','競りの熱＝DPの可視化の極致')}
+      ${ntf('OUTBID', yen(state.top) + ' が出ました。', 'あなたの' + yen(state.mine) + 'は2番手。再入札するか、降りるか')}
+      <div class="choice2">
+        <button class="btn accent" onclick="rebid()"><i class="mk dec" style="background:#fff;color:var(--enji)">●</i> ${yen(state.top + 300)} で再入札</button>
+        <button class="btn" style="background:transparent;border:1px solid var(--ink);color:var(--ink)" onclick="goV('lost')">降 り る</button>
+      </div>
+      <div class="stepnote">新要件：入札管理・上回られ通知・最低落札価格・締切処理。<b>決済は落札時のみ</b>＝負けた人は1円も払わない。</div>
+    </div>`;
+  },
+  won(){
+    return `<div class="page">
+      ${headHtml('P5','落札','あなたの値が、今夜の値')}
+      ${ntf('WON ・ 前日20:00', yen(state.mine) + ' で落札しました。', 'そのまま決済します（登録カード）')}
+      ${minitag('GORI-P5AU', [['刻','一八時（競り席）'],['人','1名'],['価', yen(state.mine) + '（落札額・決済済）']])}
+      <div class="stepnote">論点：熱は作れるが「気軽な立ち食い」と合うか。<b>展示デモ映えは全パターン中最強</b>（マリンテックで競りが動く）。</div>
+      <div class="foot-fix"><button class="btn" onclick="state.v='seri';state.top=7200;state.mine=7500;render()">最 初 か ら</button></div>
+    </div>`;
+  },
+  lost(){
+    return `<div class="page">
+      ${headHtml('P5','見送り','支払いは発生しません')}
+      <div class="status"><div class="sk">NO CHARGE</div><div class="sv">¥0</div>
+      <div class="ss">通常席（前払い）は空いていれば買えます。また明晩の競りで。</div></div>
+      <div class="foot-fix"><button class="btn" onclick="state.v='seri';state.top=7200;state.mine=7500;render()">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

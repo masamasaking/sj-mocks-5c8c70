@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>P2 当日相場｜機能パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="patterns.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 一覧</a>
+<div class="shell"><div id="app"></div></div>
+<script src="pc.js"></script>
+<script>
+const state = { v: 'hold', slot: 1, party: 2, price: 8800, code: 'GORI-P2SB' };
+function pickSlot(i){ state.slot = i; render(); }
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), SLOTS[state.slot].left); render(); }
+const VIEWS = {
+  hold(){
+    return `<div class="page">
+      ${headHtml('P2','当日相場（B型）','席だけ確保。価格は今夜の海が決める')}
+      ${slotsHtml(false, state.slot, 'pickSlot')}
+      ${partyHtml(state.party, SLOTS[state.slot].left)}
+      <p class="note"><i class="mk dec">●</i>第一の意思決定：価格「?」のまま席を押さえる。目安レンジ ¥8,000〜12,000。</p>
+      <div class="foot-fix"><button class="btn" onclick="goV('depo')">席 だ け お さ え る</button></div>
+    </div>`;
+  },
+  depo(){
+    return `<div class="page">
+      ${headHtml('P2','デポジット','枠を締める¥1,000。当日会計に充当')}
+      <div class="payrow"><span><i class="mk pay">¥</i>デポジット</span><b>¥1,000</b></div>
+      <div class="payrow"><span>カード（当日精算用に登録）</span><b>•••• 4242</b></div>
+      <p class="note">承諾前の辞退は全額返金。</p>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('wait')">¥1,000 で 確 保</button>
+      <button class="btn ghost" onclick="goV('hold')">←</button></div>
+    </div>`;
+  },
+  wait(){
+    return `<div class="page">
+      ${headHtml('P2','確保済み','あとは16:00を待つ')}
+      <div class="status"><div class="sk">PRICE FIXES AT</div><div class="sv">16:00</div>
+      <div class="ss"><i class="mk ops">板</i>朝、ゴリさんが入荷を入力 → 夕方に価格が確定します</div></div>
+      ${minitag(state.code, [['刻', SLOTS[state.slot].t],['人', state.party + '名'],['価','未確定（デポ¥1,000済）']])}
+      ${demoBar('16:00になる（価格確定）', "goV('notify')")}
+    </div>`;
+  },
+  notify(){
+    return `<div class="page">
+      ${headHtml('P2','16:00','第二の意思決定が届く')}
+      ${ntf('PRICE FIXED ・ 16:00', '今夜は ' + yen(state.price) + ' です。', '糸島のクエがいい一本だったので、この値です。承諾は17:00まで。辞退はデポジット全額返金。')}
+      <div class="status hot"><div class="sk">RESPOND BY</div><div class="sv">17:00</div>
+      <div class="ss">未応答は自動辞退（返金）扱い＝安全側</div></div>
+      <div class="choice2">
+        <button class="btn accent" onclick="goV('accepted')"><i class="mk dec" style="background:#fff;color:var(--enji)">●</i> 承 諾</button>
+        <button class="btn" style="background:transparent;border:1px solid var(--ink);color:var(--ink)" onclick="goV('declined')">辞 退（全額返金）</button>
+      </div>
+      <div class="stepnote">v0.1に無かった要件が全部ここに生えている：<b>確定通知・承諾期限・未応答規定</b>。</div>
+    </div>`;
+  },
+  accepted(){
+    return `<div class="page">
+      ${headHtml('P2','承諾済み','あとは来店。決済は当日')}
+      ${minitag(state.code, [['刻', SLOTS[state.slot].t],['人', state.party + '名'],['価', yen(state.price) + ' × ' + state.party + '（承諾済）']])}
+      <p class="note"><i class="mk pay">¥</i>登録カードに事前オーソリ。来店で確定、失敗時は店頭決済へフォールバック。</p>
+      ${demoBar('来店して精算する', "goV('done')")}
+    </div>`;
+  },
+  declined(){
+    return `<div class="page">
+      ${headHtml('P2','辞退','デポジット¥1,000は全額返金')}
+      <div class="status"><div class="sk">REFUND</div><div class="sv">¥1,000</div><div class="ss">3営業日以内にカードへ。また、海の良い日に。</div></div>
+      <div class="foot-fix"><button class="btn" onclick="state.v='hold';render()">最 初 か ら</button></div>
+    </div>`;
+  },
+  done(){
+    const total = state.price * state.party;
+    return `<div class="page">
+      ${headHtml('P2','精算完了','デポ充当・残額決済')}
+      <div class="breakdown">
+        <div class="brow"><span>本日のおまかせ × ${state.party}</span><b>${yen(total)}</b></div>
+        <div class="brow"><span>デポジット充当</span><b>−¥1,000</b></div>
+        <div class="brow total"><span>当日決済額</span><b>${yen(total - 1000)}</b></div>
+      </div>
+      <div class="stepnote">P1との構造差：意思決定が<b>2回</b>、金が動くのが<b>2回</b>、ゴリさんの入力が<b>毎日必須</b>。</div>
+      <div class="foot-fix"><button class="btn" onclick="state.v='hold';render()">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

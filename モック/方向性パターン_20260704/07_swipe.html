@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案7 縦送り｜伍り寿し 方向性パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sumi:#100F0C;--shiro:#F2EFE7;--aka:#C13B2A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050505;display:grid;place-items:center;min-height:100vh;padding:18px;
+  font-family:"Zen Kaku Gothic New",sans-serif;-webkit-text-size-adjust:100%}
+.phone{width:min(390px,94vw);height:min(760px,92vh);border-radius:40px;background:#000;
+  padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 2px #2a2a2a;position:relative}
+.feed{position:absolute;inset:10px;border-radius:32px;overflow-y:auto;scroll-snap-type:y mandatory;
+  scrollbar-width:none;background:var(--sumi)}
+.feed::-webkit-scrollbar{display:none}
+.card{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:30px 26px 40px;color:var(--shiro);overflow:hidden}
+.card .bg{position:absolute;inset:0;z-index:0}
+.card>*{position:relative;z-index:1}
+
+.c1 .bg{background:
+  radial-gradient(500px 380px at 70% 22%, rgba(193,59,42,.32), transparent 60%),
+  radial-gradient(700px 500px at 10% 90%, rgba(70,90,110,.35), transparent 65%),
+  linear-gradient(180deg,#181611, #0c0b09 70%)}
+.c2 .bg{background:
+  radial-gradient(600px 420px at 30% 15%, rgba(90,120,140,.3), transparent 60%),
+  linear-gradient(180deg,#10130f,#0a0c09)}
+.c3 .bg{background:
+  radial-gradient(500px 400px at 80% 85%, rgba(193,59,42,.25), transparent 60%),
+  linear-gradient(180deg,#12100d,#0b0a08)}
+.grain{position:absolute;inset:0;opacity:.35;z-index:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.tag{font-size:10px;letter-spacing:.3em;color:#9f988a;margin-bottom:12px}
+.big{font-family:"Shippori Mincho",serif;font-weight:800;font-size:30px;line-height:1.5;letter-spacing:.02em}
+.big em{font-style:normal;color:var(--aka)}
+.kr{font-size:13px;color:#c9c2b2;margin-top:12px;line-height:1.8}
+.en{font-size:11px;letter-spacing:.16em;color:#9f988a;margin-top:6px}
+.mon-float{position:absolute;top:26px;left:26px;width:40px;height:40px;opacity:.85;z-index:1}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:9.5px;letter-spacing:.3em;color:#6f695d;z-index:1;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,5px)}}
+
+.neta-line{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(242,239,231,.16);padding:12px 2px;font-size:15px}
+.neta-line b{font-family:"Shippori Mincho",serif;font-size:18px;letter-spacing:.1em}
+.neta-line span{font-size:11px;color:#9f988a}
+.neta-line .hot{color:var(--aka);font-weight:700;font-size:11px;letter-spacing:.1em}
+
+.slots{display:flex;gap:8px;margin:18px 0 14px}
+.sl{flex:1;border:1.5px solid rgba(242,239,231,.35);border-radius:12px;text-align:center;padding:11px 4px;cursor:pointer}
+.sl b{display:block;font-size:16px}
+.sl small{font-size:10px;color:#9f988a}
+.sl.sel{background:var(--shiro);color:#12100d;border-color:var(--shiro)}
+.sl.sel small{color:#6b6659}
+.pay{display:block;width:100%;border:0;border-radius:14px;background:var(--aka);color:#fff;
+  font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;
+  padding:16px;cursor:pointer}
+.pay small{display:block;font-weight:500;font-size:10px;margin-top:2px;letter-spacing:.14em;color:#f4cfc7}
+.concept{position:fixed;right:14px;bottom:14px;background:var(--shiro);color:#12100d;
+  font-size:10.5px;letter-spacing:.14em;padding:7px 13px;font-family:"Shippori Mincho",serif;z-index:5}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="feed">
+    <section class="card c1">
+      <div class="bg"></div><div class="grain"></div>
+      <svg class="mon-float" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#F2EFE7" stroke-width="7"/><polygon points="50,18 62,31 38,31" fill="#F2EFE7"/><polygon points="22,50 35,38 35,62" fill="#F2EFE7"/><polygon points="78,50 65,38 65,62" fill="#F2EFE7"/><polygon points="50,82 38,69 62,69" fill="#F2EFE7"/><rect x="42" y="39" width="16" height="5" fill="#F2EFE7"/><rect x="42" y="48" width="16" height="5" fill="#F2EFE7"/><rect x="42" y="57" width="16" height="5" fill="#F2EFE7"/></svg>
+      <div class="tag">FUKUOKA — YANAGIBASHI MARKET</div>
+      <p class="big">「船の上で食べた<br>イワシが、<br><em>一番美味しかった。</em>」</p>
+      <p class="kr">배 위에서 먹은 정어리가 제일 맛있었다 — 셰프 고토 신페이</p>
+      <p class="en">The freshest fish, standing, 20 minutes. Swipe ↑</p>
+      <div class="hint">SWIPE</div>
+    </section>
+
+    <section class="card c2">
+      <div class="bg"></div><div class="grain"></div>
+      <div class="tag">TODAY'S CATCH ｜ 오늘의 생선</div>
+      <p class="big" style="font-size:26px;margin-bottom:14px">今朝、玄界灘から。</p>
+      <div class="neta-line"><b>クエ</b><span>糸島 Longtooth grouper</span><span class="hot">主役</span></div>
+      <div class="neta-line"><b>ケンサキイカ</b><span>呼子 Squid</span><span></span></div>
+      <div class="neta-line"><b>煮穴子</b><span>対馬 Sea eel 간판메뉴</span><span class="hot">看板</span></div>
+      <div class="neta-line"><b>アカムツ</b><span>壱岐 Rosy seabass</span><span class="hot">希少</span></div>
+      <p class="en" style="margin-top:16px">No menu. The sea decides, the chef edits.</p>
+      <div class="hint">SWIPE</div>
+    </section>
+
+    <section class="card c3">
+      <div class="bg"></div><div class="grain"></div>
+      <div class="tag">RESERVE ｜ 예약</div>
+      <p class="big" style="font-size:26px">今夜、立てる？</p>
+      <div class="slots">
+        <div class="sl" onclick="pick(this)"><b>18:00</b><small>残8 · seats</small></div>
+        <div class="sl sel" onclick="pick(this)"><b>19:00</b><small>残4 · seats</small></div>
+        <div class="sl" onclick="pick(this)"><b>20:00</b><small>残12 · seats</small></div>
+      </div>
+      <button class="pay">¥8,800 — Pay & Lock<small>Apple Pay / KakaoPay / Alipay ・ 予約時に価格確定</small></button>
+      <p class="en" style="margin-top:12px;text-align:center">Price locked at booking. No surprises.</p>
+    </section>
+  </div>
+</div>
+<div class="concept">案7 縦送り｜インバウンドSNS動線そのまま予約へ（外国人観光客60%向け・A/C型と相性）</div>
+<script>
+function pick(el){
+  el.parentNode.querySelectorAll('.sl').forEach(s => s.classList.remove('sel'));
+  el.classList.add('sel');
+}
+</script>
+</body>
+</html>

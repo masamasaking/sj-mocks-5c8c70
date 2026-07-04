@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>P4 出し分け｜機能パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="patterns.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 一覧</a>
+<div class="shell"><div id="app"></div></div>
+<script src="pc.js"></script>
+<script>
+const state = { v: 'id', slot: 1, party: 2, mode: null };
+function pickSlot(i){ state.slot = i; render(); }
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), SLOTS[state.slot].left); render(); }
+function enter(mode){ state.mode = mode; state.v = mode === 'first' ? 'flowA' : 'flowB'; render(); }
+const VIEWS = {
+  id(){
+    return `<div class="page">
+      ${headHtml('P4','出し分け（C型）','初回=前払い／常連=当日相場。ただし識別が必須')}
+      <div class="field"><label><i class="mk dec">●</i> メールで識別（パスワードなし）</label>
+      <input type="email" value="hana@example.com"></div>
+      <p class="note">P4最大の代償：<b>ゲスト完結を捨てる</b>。ここで離脱する客が必ず出る。
+      引き換えに、申告・好みが記憶されてリピートの報酬になる。</p>
+      <div class="choice2">
+        <div class="fork" onclick="enter('first')"><div class="fk">DEMO A</div><div class="fv">初回として進む</div><div class="fs">来店実績なし → 前払いモード</div></div>
+        <div class="fork" onclick="enter('repeat')"><div class="fk">DEMO B</div><div class="fv">常連として進む</div><div class="fs">来店3回 → 当日相場モード</div></div>
+      </div>
+      <div class="stepnote">判定ルール（初期案）：来店実績1回以上＝常連。<b>系</b>が自動で振り分け、客はモードを選ばない。</div>
+    </div>`;
+  },
+  flowA(){
+    const total = SLOTS[state.slot].p * state.party;
+    return `<div class="page">
+      ${headHtml('P4','ようこそ、はじめまして','初回のあなたには価格を確定して渡します')}
+      ${slotsHtml(true, state.slot, 'pickSlot')}
+      ${partyHtml(state.party, SLOTS[state.slot].left)}
+      <div class="breakdown"><div class="brow total"><span><i class="mk pay">¥</i>前払い</span><b>${yen(total)}</b></div></div>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('doneA')">支 払 っ て 確 定</button>
+      <button class="btn ghost" onclick="goV('id')">←</button></div>
+    </div>`;
+  },
+  doneA(){
+    return `<div class="page">
+      ${headHtml('P4','確定（初回・前払い）','次からあなたは常連')}
+      ${minitag('GORI-P4FH', [['刻', SLOTS[state.slot].t],['人', state.party + '名'],['価', yen(SLOTS[state.slot].p * state.party) + '（先払済）']])}
+      ${ntf('REMEMBERED', 'えびアレルギー、覚えました。', '次回から申告不要。2回目からは当日相場（一期一会）が開きます')}
+      <div class="foot-fix"><button class="btn" onclick="goV('id')">最 初 か ら</button></div>
+    </div>`;
+  },
+  flowB(){
+    return `<div class="page">
+      ${headHtml('P4','おかえりなさい（来店3回）','常連のあなたには海の揺らぎを渡します')}
+      ${ntf('WELCOME BACK', '前回はクエでした。えびは今回も外します。', '記憶が効いている状態。申告は不要')}
+      ${slotsHtml(false, 1, 'pickSlot')}
+      <p class="note"><i class="mk dec">●</i>席だけ確保 → 16:00価格確定 → 承諾（P2のフローに接続）。デポジットは常連信頼で不要にする案も。</p>
+      <div class="foot-fix"><button class="btn" onclick="goV('doneB')">席 を お さ え る</button>
+      <button class="btn ghost" onclick="goV('id')">←</button></div>
+    </div>`;
+  },
+  doneB(){
+    return `<div class="page">
+      ${headHtml('P4','確保済み（常連・当日相場）','16:00に価格が届きます')}
+      ${minitag('GORI-P4RP', [['刻','一八時'],['人', state.party + '名'],['価','未確定（16:00確定→承諾）']])}
+      <div class="stepnote">実装の現実：P4は<b>P1とP2の両方</b>を作った上に識別・CRMが乗る。一番重い。
+      その分、リピート動機（記憶・モード解放）はここにしか無い。</div>
+      <div class="foot-fix"><button class="btn" onclick="goV('id')">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案1 余白｜伍り寿し 方向性パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F0EEE8; --ink:#1A1714; --enji:#8E1F2F; --line:#C9C4B8;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);background-image:var(--grain);color:var(--ink);
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Apple SD Gothic Neo","Noto Sans KR",serif;line-height:1.9;
+  -webkit-text-size-adjust:100%}
+.page{max-width:1060px;margin:0 auto;padding:20px 22px 90px}
+
+.lsw{position:sticky;top:12px;z-index:40;display:flex;justify-content:flex-end}
+.lsw div{display:flex;border:1px solid var(--ink);background:var(--paper)}
+.lsw button{background:transparent;border:0;cursor:pointer;color:var(--ink);
+  font-family:inherit;font-size:11.5px;letter-spacing:.1em;padding:8px 14px;min-width:46px}
+.lsw button.on{background:var(--ink);color:var(--paper)}
+
+.mon{width:40px;height:40px;margin-top:8px}
+.caps{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;
+  font-size:clamp(56px,15vw,128px);letter-spacing:-0.02em;line-height:.95;margin:20px 0 6px}
+.sub{font-size:13.5px;letter-spacing:.4em;margin-bottom:44px}
+.quote{font-size:clamp(19px,5.4vw,26px);font-weight:600;letter-spacing:.06em;max-width:24em}
+.attrib{font-size:12px;color:#6d675c;margin-top:10px;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:1fr;gap:40px;margin-top:52px;align-items:start}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1.35fr;gap:70px;margin-top:74px}}
+.lede{font-size:13.5px;color:#4c463c;max-width:26em}
+.lede b{font-weight:700;color:var(--ink)}
+.idx-head{display:flex;justify-content:space-between;font-family:"Helvetica Neue",Helvetica,sans-serif;
+  font-size:10.5px;letter-spacing:.28em;color:#8b8577;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.row{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);
+  padding:20px 2px;cursor:pointer;transition:padding .25s ease;flex-wrap:wrap}
+.row:hover{padding-left:10px}
+.row.sel{border-bottom-color:var(--enji)}
+.row .no{font-family:"Helvetica Neue",Helvetica,sans-serif;font-size:11px;letter-spacing:.2em;color:#8b8577;width:2.2em}
+.row.sel .no{color:var(--enji)}
+.row .time{font-size:clamp(20px,5.6vw,26px);font-weight:600;letter-spacing:.08em}
+.row .note{font-size:11.5px;color:#6d675c;letter-spacing:.1em}
+.row .price{margin-left:auto;font-size:clamp(18px,5vw,22px);font-weight:600;letter-spacing:.04em}
+.row.sel .price{color:var(--enji)}
+.row .price small{font-size:10px;color:#8b8577;display:block;text-align:right;letter-spacing:.18em;font-weight:500}
+.fine{font-size:12px;color:#6d675c;margin-top:22px;letter-spacing:.05em}
+.cta{margin-top:48px;display:flex;flex-direction:column;gap:18px}
+@media(min-width:640px){.cta{flex-direction:row;align-items:center;gap:26px}}
+.btn{background:var(--ink);color:var(--paper);border:0;cursor:pointer;
+  font-family:inherit;font-size:15px;letter-spacing:.3em;
+  padding:19px 20px;width:100%;transition:background .2s}
+@media(min-width:640px){.btn{width:auto;padding:20px 54px 20px 58px}}
+.btn:hover{background:var(--enji)}
+.cta .cap{font-family:"Helvetica Neue",Helvetica,sans-serif;font-size:10px;letter-spacing:.28em;color:#8b8577;text-align:center}
+.concept{position:fixed;left:14px;bottom:14px;background:var(--ink);color:var(--paper);
+  font-size:10px;letter-spacing:.12em;padding:6px 11px;font-family:"Shippori Mincho",serif;z-index:30;max-width:70vw}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="lsw"><div>
+    <button data-l="ja" class="on" onclick="setL('ja')">日</button>
+    <button data-l="en" onclick="setL('en')">EN</button>
+    <button data-l="ko" onclick="setL('ko')">한</button>
+  </div></nav>
+
+  <svg class="mon" viewBox="0 0 100 100" aria-label="伍り寿し">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#1A1714" stroke-width="7"/>
+    <polygon points="50,16 63,30 37,30" fill="#1A1714"/>
+    <polygon points="20,50 34,37 34,63" fill="#1A1714"/>
+    <polygon points="80,50 66,37 66,63" fill="#1A1714"/>
+    <polygon points="50,84 37,70 63,70" fill="#1A1714"/>
+    <rect x="41" y="38" width="18" height="5.5" fill="#1A1714"/>
+    <rect x="41" y="48" width="18" height="5.5" fill="#1A1714"/>
+    <rect x="41" y="58" width="18" height="5.5" fill="#1A1714"/>
+  </svg>
+
+  <h1 class="caps">RESERVE</h1>
+  <div class="sub" data-i="sub">ご予約 ｜ 伍り寿し 柳橋</div>
+
+  <p class="quote" data-i="quote">「船の上で食べたイワシが、<br>一番美味しかった。」</p>
+  <p class="attrib" data-i="attrib">— 伍藤新平（伍り寿し 店主）</p>
+
+  <div class="grid">
+    <p class="lede" data-i="lede">
+      玄界灘の地魚を、鮮度がいちばん高い状態で、地元で。
+      席は十六。立ち食いです。<b>お代は予約のときに確定し、当日は動きません。</b>
+      手ぶらで来て、握りにだけ向き合ってください。
+    </p>
+
+    <div>
+      <div class="idx-head"><span>SEATS — TODAY</span><span>7 / 4 FRI</span></div>
+      <div class="row" onclick="pick(this)">
+        <span class="no">01</span><span class="time" data-i="t1">一一時</span><span class="note" data-i="n1">昼・一巡目</span>
+        <span class="price">¥7,000<small data-i="lock">LOCKED</small></span>
+      </div>
+      <div class="row sel" onclick="pick(this)">
+        <span class="no">02</span><span class="time" data-i="t2">一九時</span><span class="note" data-i="n2">夜・二巡目／残り四席</span>
+        <span class="price">¥8,800<small data-i="lock2">LOCKED</small></span>
+      </div>
+      <div class="row" onclick="pick(this)">
+        <span class="no">03</span><span class="time" data-i="t3">二〇時半</span><span class="note" data-i="n3">夜・三巡目</span>
+        <span class="price">¥8,000<small data-i="lock3">LOCKED</small></span>
+      </div>
+      <p class="fine" data-i="fine">おまかせ・約二十分。価格は仕込みと席の埋まりで日々変わります。予約した時点の価格から、上がることはありません。</p>
+    </div>
+  </div>
+
+  <div class="cta">
+    <button class="btn" data-i="cta">席 を 取 る</button>
+    <span class="cap">PREPAID ・ NO SHOW ZERO ・ 20 MIN OMAKASE</span>
+  </div>
+</div>
+<div class="concept">案1 余白｜資料のエディトリアルをそのままUIに（A型と相性）</div>
+<script>
+const DICT = {
+  ja: {
+    sub: 'ご予約 ｜ 伍り寿し 柳橋',
+    quote: '「船の上で食べたイワシが、<br>一番美味しかった。」',
+    attrib: '— 伍藤新平（伍り寿し 店主）',
+    lede: '玄界灘の地魚を、鮮度がいちばん高い状態で、地元で。席は十六。立ち食いです。<b>お代は予約のときに確定し、当日は動きません。</b>手ぶらで来て、握りにだけ向き合ってください。',
+    t1: '一一時', n1: '昼・一巡目',
+    t2: '一九時', n2: '夜・二巡目／残り四席',
+    t3: '二〇時半', n3: '夜・三巡目',
+    lock: 'LOCKED', lock2: 'LOCKED', lock3: 'LOCKED',
+    fine: 'おまかせ・約二十分。価格は仕込みと席の埋まりで日々変わります。予約した時点の価格から、上がることはありません。',
+    cta: '席 を 取 る'
+  },
+  en: {
+    sub: 'RESERVATION ｜ GORIZUSHI YANAGIBASHI',
+    quote: '“The sardine I ate on the boat<br>was the best fish of my life.”',
+    attrib: '— Shimpei Goto, chef & owner',
+    lede: 'Local fish from the Genkai Sea, served at peak freshness, where it was caught. Sixteen seats, standing. <b>Your price is locked when you book and never changes on the day.</b> Come empty-handed and face the sushi.',
+    t1: '11:00', n1: 'Lunch, first seating',
+    t2: '19:00', n2: 'Dinner, second seating / 4 seats left',
+    t3: '20:30', n3: 'Dinner, third seating',
+    lock: 'LOCKED', lock2: 'LOCKED', lock3: 'LOCKED',
+    fine: 'Omakase, about 20 minutes. Prices shift day to day with the catch and demand — but once you book, your price never goes up.',
+    cta: 'TAKE A SEAT'
+  },
+  ko: {
+    sub: '예약 ｜ 고리즈시 야나기바시',
+    quote: '“배 위에서 먹은 정어리가<br>제일 맛있었다.”',
+    attrib: '— 고토 신페이 (고리즈시 대표)',
+    lede: '겐카이나다의 생선을 가장 신선한 상태로, 잡힌 그 고장에서. 16석, 스탠딩. <b>가격은 예약 시점에 확정되며 당일에는 바뀌지 않습니다.</b> 빈손으로 오셔서 스시에만 집중하세요.',
+    t1: '11:00', n1: '점심 · 1회전',
+    t2: '19:00', n2: '저녁 · 2회전 / 4석 남음',
+    t3: '20:30', n3: '저녁 · 3회전',
+    lock: '확정가', lock2: '확정가', lock3: '확정가',
+    fine: '오마카세 · 약 20분. 가격은 그날의 수급에 따라 달라지지만, 예약한 순간의 가격에서 오르는 일은 없습니다.',
+    cta: '좌석 예약'
+  }
+};
+let L = localStorage.getItem('gz_lang') || 'ja';
+function setL(l){ localStorage.setItem('gz_lang', l); L = l; applyL(); }
+function applyL(){
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const v = DICT[L][el.dataset.i];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('.lsw button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+}
+function pick(el){
+  el.parentNode.querySelectorAll('.row').forEach(r => r.classList.remove('sel'));
+  el.classList.add('sel');
+}
+applyL();
+</script>
+</body>
+</html>

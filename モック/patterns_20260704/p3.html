@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>P3 ウォークイン行列｜機能パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="patterns.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 一覧</a>
+<div class="shell"><div id="app"></div></div>
+<script src="pc.js"></script>
+<script>
+const state = { v: 'board', party: 2, num: 14, ahead: 6, stage: 0 };
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), 4); render(); }
+function advance(){
+  state.stage++;
+  if (state.stage === 1) state.ahead = 3;
+  if (state.stage === 2) state.ahead = 1;
+  if (state.stage === 3) state.ahead = 0;
+  render();
+}
+const VIEWS = {
+  board(){
+    return `<div class="page">
+      ${headHtml('P3','ウォークイン行列','予約という概念がない。行列のデジタル化')}
+      <div class="status"><div class="sk"><i class="mk ops">板</i>本日の相場（朝に掲示・動かない）</div><div class="sv">¥8,800</div>
+      <div class="ss">クエ（糸島）・ケンサキイカ（呼子）・煮穴子（対馬）・アカムツ（壱岐）</div></div>
+      <div class="status hot"><div class="sk">QUEUE NOW</div><div class="sv">6組待ち ・ 約35分</div>
+      <div class="ss">回転の実測から算出。列はスマホの中にある</div></div>
+      ${partyHtml(state.party, 4)}
+      <div class="foot-fix"><button class="btn" onclick="goV('ticket')">整 理 券 を 取 る（30秒）</button></div>
+    </div>`;
+  },
+  ticket(){
+    return `<div class="page">
+      ${headHtml('P3','整理券','これだけ。名前も決済もまだ要らない')}
+      <div class="queue-num">#${state.num}</div>
+      <div class="status"><div class="sk">YOUR TURN IN</div><div class="sv">${state.ahead}組 ・ 約${state.ahead * 6 + 5}分</div>
+      <div class="ss">${state.stage >= 2 ? '<b>まもなく。店の近くでお待ちください</b>' : '近くを歩いていてOK。順番が来たら鳴らします'}</div></div>
+      ${state.stage >= 1 ? ntf('15分前', 'そろそろ柳橋へ。', '呼び出しから5分不在で次の組に回ります（列の自然浄化＝no-show対策そのもの）') : ''}
+      ${state.stage >= 3
+        ? `<div class="ntfcard"><div class="nk"><i class="mk ntf">鈴</i>お呼び出し</div><div class="nv">#${state.num} さま、どうぞ。</div><div class="ns">5分以内にお越しください</div></div>
+           <div class="foot-fix"><button class="btn accent" onclick="goV('enter')">入 店 す る</button></div>`
+        : demoBar('行列が進む', 'advance()')}
+    </div>`;
+  },
+  enter(){
+    const total = 8800 * state.party;
+    return `<div class="page">
+      ${headHtml('P3','店頭精算','金が動くのはここ1回だけ')}
+      <div class="breakdown">
+        <div class="brow"><span>本日のおまかせ × ${state.party}</span><b>${yen(total)}</b></div>
+        <div class="brow total"><span><i class="mk pay">¥</i>店頭決済</span><b>${yen(total)}</b></div>
+      </div>
+      <div class="stepnote">このパターンに<b>無いもの</b>：予約データ・事前決済・返金規定・キャンセル。
+      <b>空港展開に一番素直</b>（空港で予約は取らない）。弱点：仕入れが読めない・雨の日の列。</div>
+      <div class="foot-fix"><button class="btn" onclick="state.v='board';state.stage=0;state.ahead=6;render()">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

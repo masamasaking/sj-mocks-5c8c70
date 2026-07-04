@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>P6 白札｜機能パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="patterns.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 一覧</a>
+<div class="shell"><div id="app"></div></div>
+<script src="pc.js"></script>
+<script>
+const state = { v: 'buy', week: 0, party: 2, ng: [], swapped: false };
+const DAYS = ['月','火','水','木','金','土','日'];
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), 4); render(); }
+function pickWeek(i){ state.week = i; render(); }
+function toggleNG(d){
+  const i = state.ng.indexOf(d);
+  if (i >= 0) state.ng.splice(i, 1);
+  else if (state.ng.length < 2) state.ng.push(d);
+  render();
+}
+const VIEWS = {
+  buy(){
+    return `<div class="page">
+      ${headHtml('P6','白札（ぶっ飛び②）','日時を海と店に委ねる。代わりに2割安い')}
+      <div class="dates">
+        <div class="dchip ${state.week === 0 ? 'sel' : ''}" onclick="pickWeek(0)"><div class="w">WEEK</div><div class="d">今週</div></div>
+        <div class="dchip ${state.week === 1 ? 'sel' : ''}" onclick="pickWeek(1)"><div class="w">WEEK</div><div class="d">来週</div></div>
+      </div>
+      ${partyHtml(state.party, 4)}
+      <div class="field"><label>来られない日（最大2つ）</label>
+        <div class="ngchips">${DAYS.map(d => `<button class="${state.ng.includes(d) ? 'on' : ''}" onclick="toggleNG('${d}')">${d}</button>`).join('')}</div>
+      </div>
+      <div class="breakdown">
+        <div class="brow"><span>通常価格（一八時基準）</span><b>¥8,800</b></div>
+        <div class="brow"><span>白札割引（日時委任）</span><b>−¥1,800</b></div>
+        <div class="brow total"><span><i class="mk pay">¥</i>白札価格（ロック・前払い）</span><b>${yen(7000 * state.party)}</b></div>
+      </div>
+      <p class="note"><i class="mk dec">●</i>意思決定は「週と人数」だけ。日時は<b>海と席の都合で店が選ぶ</b>——「海に委ねる」の思想に一番近い型。</p>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('wait')">白 札 を 買 う</button></div>
+    </div>`;
+  },
+  wait(){
+    return `<div class="page">
+      ${headHtml('P6','白札、お預かり','前日にいちばん良い夜をお知らせします')}
+      ${minitag('GORI-P6WH', [['週', state.week === 0 ? '今週' : '来週'],['NG', state.ng.length ? state.ng.join('・') + '曜' : 'なし'],['人', state.party + '名'],['価', yen(7000 * state.party) + '（先払済・2割引）']])}
+      <p class="note"><i class="mk ops">板</i>店側では：閑散枠の充填＋仕入れの良い日への誘導に使う。稼働平準化の道具。</p>
+      ${demoBar('前日になる（割当通知）', "goV('assign')")}
+    </div>`;
+  },
+  assign(){
+    return `<div class="page">
+      ${headHtml('P6','前日 18:00','海が日を選びました')}
+      ${ntf('ASSIGNED', state.swapped ? '振替：7/8（月）一二時 に決まりました。' : '7/6（土）一九時 に決まりました。', state.swapped ? '振替は1回まで。この夜で確定します' : '土曜の海が良さそうです。クエを狙います')}
+      ${state.swapped
+        ? `<div class="foot-fix"><button class="btn accent" onclick="goV('done')">こ の 夜 で 行 く</button></div>`
+        : `<div class="choice2">
+            <button class="btn accent" onclick="goV('done')"><i class="mk dec" style="background:#fff;color:var(--enji)">●</i> この夜で行く</button>
+            <button class="btn" style="background:transparent;border:1px solid var(--ink);color:var(--ink)" onclick="state.swapped=true;render()">振替を頼む（1回まで）</button>
+          </div>`}
+      <div class="stepnote">新要件：割当ロジック・割当通知・<b>振替1回ルール</b>・不成立時の返金規定。</div>
+    </div>`;
+  },
+  done(){
+    return `<div class="page">
+      ${headHtml('P6','確定','安さの理由は、委ねたから')}
+      ${minitag('GORI-P6WH', [['日時', state.swapped ? '7/8（月）一二時' : '7/6（土）一九時'],['人', state.party + '名'],['価', yen(7000 * state.party) + '（先払済）']])}
+      <div class="stepnote">P1との構造差：<b>日時の決定権が客から店に移る</b>。閑散平準化と引き換えに、旅程の固い客は取れない。地元・柔軟旅程向け。</div>
+      <div class="foot-fix"><button class="btn" onclick="state.v='buy';state.swapped=false;render()">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

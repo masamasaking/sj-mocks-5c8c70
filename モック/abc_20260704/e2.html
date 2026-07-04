@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案E2 一本｜通しジャーニー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="abc.css">
+<style>
+/* 案E2専用：一本＝魚単位の商い */
+.mono{font-family:"IBM Plex Mono",monospace}
+.kanmeter{border:1.5px solid var(--ink);background:#F7F5EE;padding:14px;margin:14px 0}
+.kanmeter .kk{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.22em;color:var(--mute);display:flex;justify-content:space-between}
+.kanmeter .kv{font-size:30px;font-weight:800;letter-spacing:.04em;margin-top:6px}
+.kanmeter .kv small{font-size:12px;color:var(--mute);font-weight:500;letter-spacing:.1em}
+.kanmeter .bar{height:12px;border:1px solid var(--ink);background:#fff;margin-top:10px;position:relative}
+.kanmeter .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#A98D55,var(--enji))}
+.kanmeter .ks{font-size:10.5px;color:var(--mute);letter-spacing:.08em;margin-top:8px}
+.fishcard{border:1.5px solid var(--ink);background:#fff;margin:14px 0;overflow:hidden}
+.fishcard .fh{background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;
+  font-size:9px;letter-spacing:.2em;padding:6px 12px;display:flex;justify-content:space-between}
+.fishcard .frow{display:flex;justify-content:space-between;font-size:12px;padding:9px 14px;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+.fishcard .frow:last-child{border-bottom:0}
+.fishcard .frow b{color:var(--ink)}
+.fmap{padding:10px 12px 4px;background:#fff}
+.fmap svg{display:block;width:100%;height:auto}
+.fmap .zone{fill:#F1EDE0;stroke:#1A1714;stroke-width:1.4;cursor:pointer;transition:fill .15s}
+.fmap .zone.sold{fill:#DDD6C4}
+.fmap .zone.you{fill:var(--enji)}
+.fmap text{font-family:"Shippori Mincho",serif;font-size:7.5px;letter-spacing:.08em;fill:#4c463c;pointer-events:none}
+.fmap .zlbl-you{fill:#fff;font-weight:700}
+.fleg{display:flex;flex-wrap:wrap;gap:8px 14px;padding:6px 14px 12px;font-size:10px;color:var(--ink-soft);letter-spacing:.06em;background:#fff}
+.fleg i{display:inline-block;width:9px;height:9px;border:1px solid var(--ink);margin-right:5px;vertical-align:-1px}
+.fleg .l-sold i{background:#DDD6C4}
+.fleg .l-you i{background:var(--enji);border-color:var(--enji)}
+.soldout{border:2.5px solid var(--enji);color:var(--enji);display:inline-block;padding:8px 20px;
+  font-size:20px;font-weight:800;letter-spacing:.4em;text-indent:.4em;transform:rotate(-6deg);
+  animation:stmp .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stmp{from{opacity:0;transform:rotate(-6deg) scale(1.8)}to{opacity:1;transform:rotate(-6deg) scale(1)}}
+</style>
+</head>
+<body>
+<a class="backlink" href="index.html">← 六案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="jc.js"></script>
+<script>
+const state = { v: 'home', slot: 1, party: 2, amount: 0, sheet: false, paid: false,
+  phase: 0, left: 23, code: 'GORI-E2IP', myZone: '腹' };
+const E2_SLOTS = [
+  { t: '一八時', z: '夜・一巡目', p: 8800 },
+  { t: '二〇時', z: '夜・三巡目', p: 8800 }
+];
+function pickSlot(i){ state.slot = i; render(); }
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), 4); render(); }
+function openPay(){ state.amount = 8800 * state.party; state.paid = false; state.sheet = true; render(); }
+function afterPay(){ state.sheet = false; state.left = Math.max(0, state.left - state.party * 3); goV('ceremony'); }
+function fishMapSVG(youZone){
+  const zones = [
+    { id: 'かま', d: 'M20,50 Q22,30 48,26 L52,74 Q24,70 20,50 Z', lx: 33, ly: 52, sold: true },
+    { id: '背', d: 'M48,26 Q120,10 190,30 L190,50 L52,50 Z', lx: 118, ly: 42, sold: false },
+    { id: '腹', d: 'M52,50 L190,50 L190,70 Q120,90 52,74 Z', lx: 118, ly: 66, sold: false },
+    { id: '尾', d: 'M190,30 Q214,24 232,14 L226,50 L232,86 Q214,76 190,70 Z', lx: 212, ly: 52, sold: true }
+  ];
+  return `<svg viewBox="0 0 250 100">
+    ${zones.map(z => `<path class="zone ${z.id === youZone ? 'you' : z.sold ? 'sold' : ''}" d="${z.d}"></path>
+      <text x="${z.lx}" y="${z.ly}" text-anchor="middle" class="${z.id === youZone ? 'zlbl-you' : ''}">${z.id}${z.id === youZone ? '・あなた' : z.sold ? '・完売' : ''}</text>`).join('')}
+    <circle cx="36" cy="44" r="2.6" fill="#1A1714"></circle>
+  </svg>`;
+}
+function fishCard(){
+  return `<div class="fishcard">
+    <div class="fh"><span>TONIGHT'S ONE ・ 今夜の一本</span><span>NO. 0704-K</span></div>
+    <div class="frow"><span>クエ（アラ）</span><b class="mono">6.2kg ・ 全128貫</b></div>
+    <div class="frow"><span>獲った人</span><b>糸島・山田丸 ・ 一本釣り</b></div>
+    <div class="frow"><span>競り落とし</span><b>今朝 06:31 ・ 柳橋 ・ <span class="mono">¥38,000</span>（公開）</b></div>
+  </div>`;
+}
+const VIEWS = {
+  home(){
+    return `${sbar(true)}
+    ${heroBlock(IMG.catchWin || IMG.fish1, '今夜は、<br>この一本だけ。',
+      '席を売る店ではありません。今朝競り落とした一本を、百二十八貫で分かち合う店です。',
+      `<div class="livepill"><span class="dot"></span>今夜の一本 ｜ クエ 6.2kg ・ <b>残り ${state.left} 貫</b> ・ 売り切れたら今日は終い</div>`)}
+    <div class="gates">
+      ${gateCard('壱', '一本を見る', '重さ・釣った人・取得値まで全部', IMG.scale || IMG.market, "goV('fish')")}
+      ${gateCard('弐', 'この一本に、立つ', '価格は固定 ¥8,800。旅程に安全', IMG.kitchen, "goV('reserve')")}
+    </div>`;
+  },
+  fish(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">壱 ・ 今夜の一本</div>
+      <div class="ch-ph ph" style="background-image:url('${IMG.catchWin || IMG.fish1}');height:190px;margin-top:0"></div>
+      ${fishCard()}
+      <div class="fishcard"><div class="fh"><span>部位の行き先（ライブ）</span><span>残り ${state.left} 貫</span></div>
+        <div class="fmap">${fishMapSVG(null)}</div>
+        <div class="fleg"><span class="l-sold"><i></i>完売</span><span><i></i>残りあり</span></div>
+      </div>
+      <div class="kanmeter">
+        <div class="kk"><span>SELL-THROUGH ・ 128貫の行方</span><span class="mono">${Math.round((128 - state.left) / 128 * 100)}%</span></div>
+        <div class="kv">残り ${state.left} <small>/ 128 貫</small></div>
+        <div class="bar"><i style="width:${Math.round((128 - state.left) / 128 * 100)}%"></i></div>
+        <div class="ks">売り切れたらその瞬間に<b>完売</b>。値引きも値上げもしない。海が獲らせてくれた分だけの商い。</div>
+      </div>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('reserve')">こ の 一 本 に 立 つ</button>
+      <button class="btn ghost" onclick="goV('home')">← もどる</button></div>
+    </div>`;
+  },
+  reserve(){
+    const total = 8800 * state.party;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">弐 ・ この一本に立つ</div>
+      ${E2_SLOTS.map((s, i) => `
+        <div class="srow ${i === state.slot ? 'sel' : ''}" onclick="pickSlot(${i})">
+          <span class="t">${s.t}</span><span class="z">${s.z}</span>
+          <span class="p mono">${yen(s.p)}<small>固定・時価なし</small></span>
+        </div>`).join('')}
+      ${partyHtml(state.party, 4)}
+      <div class="breakdown">
+        <div class="brow"><span>おまかせ十五貫（今夜の一本から） × ${state.party}</span><b class="mono">${yen(total)}</b></div>
+        <div class="brow total"><span>お支払い（税・サ込・固定）</span><b class="mono">${yen(total)}</b></div>
+      </div>
+      <p class="note">価格は動きません。動くのは<b>残り貫数だけ</b>。いま押さえないと、今夜の一本は他の誰かの15貫になります。</p>
+      <div class="foot-fix"><button class="btn accent" onclick="openPay()"> Pay で ${yen(total)}</button>
+      <button class="btn ghost" onclick="goV('home')">← 入口へ</button></div>
+    </div>`;
+  },
+  ceremony(){ return ceremonyHtml('今夜の一本の、あなたの取り分を確保しました。<br>腹の三貫は、あなたのものです。', '札 を 受 け 取 る', "goV('tag')"); },
+  tag(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">確保済み ・ 残り ${state.left} 貫</div>
+      ${tagWood(state.code, [['一本','クエ 6.2kg ・ NO.0704-K'],['刻', E2_SLOTS[state.slot] ? E2_SLOTS[state.slot].t : '一八時'],['人', state.party + '名'],['価', yen(state.amount) + '（固定）']])}
+      <div class="fishcard"><div class="fh"><span>あなたの取り分</span><span>YOUR CUTS</span></div>
+        <div class="fmap">${fishMapSVG('腹')}</div>
+        <div class="fleg"><span class="l-you"><i></i>あなた（腹×3ほか）</span><span class="l-sold"><i></i>完売</span><span><i></i>残りあり</span></div>
+      </div>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('phases')">一 本 の 行 方 を 見 る</button></div>
+    </div>`;
+  },
+  phases(){
+    const p = state.phase;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="count"><div class="k">THE ONE ・ 一本の行方</div><div class="v">${['ふつか前','船が出た夜','今朝、決まった','完売','いま'][Math.min(p,4)]}</div>
+      <div class="s">魚一本のドキュメンタリーが、そのまま届きます</div></div>
+      ${chapterBlock('前夜 22:00', '船が出ました',
+        pushCard('22:00', '山田丸、小呂島を出ました', '明日の一本を獲りに。海は中潮、クエの気配。') +
+        `<div class="ch-ph ph" style="background-image:url('${IMG.boat}')"></div>`, p >= 1)}
+      ${chapterBlock('当朝 06:31', '今夜の一本、決定',
+        pushCard('06:31', 'クエ 6.2kg。今夜はこの一本です', '競り値¥38,000（公開）。128貫ぶん。あなたの腹×3は確保済み。') +
+        `<div class="ch-ph ph" style="background-image:url('${IMG.catchWin || IMG.market}')"></div>`, p >= 2)}
+      ${chapterBlock('当日 15:12', '完売',
+        `<div style="text-align:center;padding:8px 0 4px"><span class="soldout">本 日 完 売</span></div>
+        <p style="font-size:12px;color:var(--ink-soft);letter-spacing:.05em;line-height:2;text-align:center;margin-top:10px">
+        128貫、すべて行き先が決まりました。<b>今夜、柳橋でこの魚を食べられるのは32人だけ。</b></p>`, p >= 3)}
+      ${chapterBlock('当日 その時刻', '支度は整いました',
+        `<b>あとは、握るだけ。</b><div style="margin-top:12px"><button class="btn accent" onclick="goV('arrive')">店 へ 向 か う</button></div>`, p >= 4)}
+      ${p < 4 ? demoBar('時間を進める', 'state.phase++;render()') : ''}
+    </div>`;
+  },
+  arrive(){
+    return `${sbar()}<div class="page" style="padding-top:54px">
+      ${arriveScene('ようこそ、' + esc(state.code) + ' さま', '固定¥8,800・支払い済み・手ぶらでどうぞ',
+        seatMap('rrrrrryrrrrrrrre', 'あなたの立ち位置 ｜ 今夜の一本を囲む32人のうちの' + state.party + '人'))}
+      ${fishCard()}
+      <div class="fishcard"><div class="fh"><span>あなたの取り分 ・ 帳面に残ります</span><span>腹×3 ほか12貫</span></div>
+        <div class="fmap">${fishMapSVG('腹')}</div>
+        <div class="fleg"><span class="l-you"><i></i>あなた</span><span class="l-sold"><i></i>完売</span></div>
+      </div>
+      <p class="note" style="text-align:center">「この魚の、ここを食べた」まで持って帰れる店。どうぞ、お立ちください。</p>
+      <div class="foot-fix"><button class="btn" onclick="state.v='home';state.phase=0;state.left=23;render()">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>伍り寿し｜ジャーニー 文通 — 和紙</title>
+<meta name="theme-color" content="#0D0C0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../v2_washi/style.css">
+<style>
+/* 文通ジャーニー専用 */
+.letter{background:#FBF9F2;border:1px solid var(--line);padding:24px 22px 18px;margin-top:14px;
+  box-shadow:0 10px 26px rgba(26,23,20,.08);position:relative;line-height:2.2}
+.letter::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:repeating-linear-gradient(90deg,var(--enji) 0 14px,transparent 14px 28px, #3E5C76 28px 42px, transparent 42px 56px)}
+.letter .date{font-family:var(--caps);font-size:9px;letter-spacing:.28em;color:var(--mute);text-align:right}
+.letter p{font-size:13px;letter-spacing:.08em;margin-top:8px;color:var(--ink)}
+.letter p b{color:var(--enji)}
+.letter .from{text-align:right;font-size:13px;letter-spacing:.2em;margin-top:12px}
+.letter .ps{font-size:11.5px;color:var(--ink-soft);border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;letter-spacing:.06em}
+.reply{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.reply button{border:1px solid var(--ink);background:transparent;font-family:var(--serif);
+  font-size:11.5px;letter-spacing:.12em;padding:9px 16px;cursor:pointer;color:var(--ink)}
+.reply button:hover{background:var(--ink);color:var(--paper)}
+.reply .sent{border-color:var(--enji);color:var(--enji);font-size:11.5px;letter-spacing:.12em;padding:9px 16px;border:1px solid var(--enji)}
+.ukesho{background:#FBF9F2;border:1px solid var(--line);padding:30px 26px;margin:18px 0;
+  box-shadow:0 14px 34px rgba(26,23,20,.12);line-height:2.4;position:relative}
+.ukesho .mon-u{width:34px;height:34px;position:absolute;right:20px;top:20px;color:var(--enji);opacity:.85}
+.ukesho p{font-size:14px;letter-spacing:.1em}
+.ukesho p b{color:var(--enji)}
+.ukesho .sign{text-align:right;font-size:15px;letter-spacing:.24em;margin-top:16px}
+.ukesho .stamp-mini{position:absolute;left:22px;bottom:18px;font-family:var(--caps);font-size:8.5px;letter-spacing:.24em;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="lsw" id="lsw">
+    <button data-l="ja" onclick="setL('ja')">日</button>
+    <button data-l="en" onclick="setL('en')">EN</button>
+    <button data-l="ko" onclick="setL('ko')">한</button>
+  </nav>
+  <div id="app"></div>
+</div>
+<script>
+const REPLIED = {};
+function reply(id, label){
+  REPLIED[id] = label;
+  render();
+}
+function letterCard(id, date, body, ps, replies){
+  const rep = REPLIED[id]
+    ? `<div class="reply"><span class="sent">✓ ${esc(REPLIED[id])}</span></div>`
+    : (replies && replies.length
+      ? `<div class="reply">${replies.map(r => `<button onclick="reply('${id}','${r.replace(/'/g,'')}')">${r}</button>`).join('')}</div>`
+      : '');
+  return `<div class="letter"><div class="date">${date}</div><p>${body}</p>${ps ? `<div class="ps">${ps}</div>` : ''}<div class="from">${t('lFrom')}</div>${rep}</div>`;
+}
+window.GZ_THEME = {
+  img: {
+    introSea: '../img/sea-film.jpg',
+    introBoat: '../img/boat-fog.jpg',
+    introHero: '../img/hero-anago.jpg',
+    chBoat: '../img/boat-fog.jpg',
+    chMorning: '../img/market-ice.jpg'
+  },
+  views: {
+    tag: function(){
+      const b = state.booking;
+      return `
+      <div class="page">
+        <h1 class="caps-h">${t('tcaps')}</h1>
+        <div class="sub-h">${t('tsub')} ・ ${esc(b.code)}</div>
+        <div class="ukesho">
+          ${monSVG('currentColor','mon-u')}
+          <p>${t('uke1')}<b>${esc(state.guest.name || t('ukeYou'))}</b>${t('uke2')}</p>
+          <p>${t('uke3')}<b>${esc(b.date)} ${esc(b.seat)}</b>${t('uke4')}<b>${b.party}${t('ppl')}</b>${t('uke5')}<b>${yen(b.amount)}</b>${t('uke6')}</p>
+          <p>${t('uke7')}</p>
+          <div class="sign">${t('ukeSign')}</div>
+          <div class="stamp-mini">GORIZUSHI ・ ${esc(b.code)}</div>
+        </div>
+        <p class="note">${t('tagnote')}</p>
+        <div class="foot-fix"><button class="btn accent" onclick="go('home')">${t('toJourney')}</button></div>
+      </div>`;
+    },
+    home: function(){
+      const p = state.phase;
+      const cd = t('cd' + Math.min(p, 5));
+      const locked = w => `<div class="chapter locked"><div class="when">${w}</div><h3>${t('lockedT')}</h3><div class="body">${t('locked')}</div></div>`;
+      return `
+      <div class="page">
+        <div class="count"><div class="k">${t('cdK')}</div><div class="v">${cd}</div><div class="s">${t('cdS')}</div></div>
+        <div class="chapter open"><div class="when">${t('c0w')}</div><h3>${t('c0h')}</h3><div class="body">${t('c0b')}</div></div>
+        ${p >= 1 ? `<div class="chapter open"><div class="when">${t('c1w')}</div><h3>${t('c1h')}</h3><div class="body">
+          ${letterCard('L1', t('c1w'), t('l1body'), t('l1ps'), [t('r1a'), t('r1b')])}
+          ${ph('chBoat','ch-ph')}
+        </div></div>` : locked(t('c1w'))}
+        ${p >= 2 ? `<div class="chapter open"><div class="when">${t('c2w')}</div><h3>${t('c2h')}</h3><div class="body">
+          ${letterCard('L2', t('c2w'), t('l2body'), t('l2ps'), [t('r2a')])}
+          ${ph('chMorning','ch-ph')}
+        </div></div>` : locked(t('c2w'))}
+        ${p >= 3 ? `<div class="chapter open"><div class="when">${t('c3w')}</div><h3>${t('c3h')}</h3><div class="body">
+          ${letterCard('L3', t('c3w'), t('l3body'), t('l3ps'), null)}
+        </div></div>` : locked(t('c3w'))}
+        ${p >= 4 ? `<div class="chapter open"><div class="when">${t('c4w')}</div><h3>${t('c4h')}</h3><div class="body">${t('c4b')}
+          <div style="margin-top:14px"><button class="btn accent" onclick="go('entry')">${t('c4btn')}</button></div>
+        </div></div>` : locked(t('c4w'))}
+      </div>`;
+    },
+    entry: function(){
+      return `
+      <div class="page entry-page">
+        <div class="sub-h" style="margin-bottom:6px">${t('ew')}</div>
+        <h1 class="entry-h">${t('eh')}</h1>
+        <p class="note" style="margin-bottom:4px">${t('eb')}</p>
+        ${GZ_THEME.views.tagInner()}
+      </div>`;
+    },
+    tagInner: function(){
+      const b = state.booking;
+      return `<div class="ukesho">${monSVG('currentColor','mon-u')}
+        <p>${t('uke3')}<b>${esc(b.date)} ${esc(b.seat)}</b>${t('uke4')}<b>${b.party}${t('ppl')}</b>${t('uke5')}<b>${yen(b.amount)}</b>${t('uke6')}</p>
+        <div class="sign">${t('ukeSign')}</div>
+        <div class="stamp-mini">GORIZUSHI ・ ${esc(b.code)}</div></div>`;
+    },
+    log: function(){
+      const pieces = t('pieces').map(pp => `<div class="piece"><b>${pp[0]}</b><span>${pp[1]}</span></div>`).join('');
+      return `
+      <div class="page">
+        <div class="log-head">${monSVG('currentColor','mon-s')}
+          <h1 class="log-t">${t('lgT')}</h1>
+          <div class="sub-h" style="margin-bottom:0">${t('lsub')}</div></div>
+        <div class="letter"><div class="date">${t('lgDate')}</div>
+          <p>${t('thx1')}<b>${esc(state.guest.name || t('ukeYou'))}</b>${t('thx2')}</p>
+          <p>${t('thx3')}</p>
+          <div class="from">${t('ukeSign')}</div>
+          <div class="ps">${t('thxPs')}</div>
+        </div>
+        <p class="note" style="text-align:center;margin-top:16px">${t('lgb')}</p>
+        <div class="piece-grid">${pieces}</div>
+        <div class="passport"><h3>${t('ppT')}</h3><p class="note">${t('ppb')}</p>
+          <div class="pp-grid">
+            <div class="pp stamped">${monSVG('var(--stamp-c)','')}<div class="nm">${t('pp1')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp2')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp3')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp4')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp5')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp6')}</div></div>
+          </div></div>
+        <div class="foot-fix"><button class="btn" onclick="resetAll()">${t('again')}</button></div>
+      </div>`;
+    }
+  },
+  dict: {
+    ja: {
+      b1k: '拝啓 — A LETTER FROM GORIZUSHI',
+      b1h: '拝啓、<em>見知らぬあなたへ。</em>',
+      b1b: '僕は福岡・柳橋で立ち食いの鮨屋を始めた伍藤新平と申します。玄界灘の小さな島で育ちました。船の上で食べたイワシが、いまも僕の基準です。',
+      b2k: 'THE SECOND PAGE',
+      b2h: '魚は、手紙に<em>似ています。</em>',
+      b2b: '遠回りするほど、鮮度が落ちる。だから僕の魚は豊洲を経由しません。海から、まっすぐこの店へ。あなたへの便りも、同じようにまっすぐ届けます。',
+      b3k: 'R.S.V.P.',
+      b3h: 'お返事の代わりに、<em>席をひとつ。</em>',
+      b3b: 'この先は文通です。予約した夜から、船の便り、今朝の海の便り、仕込みの便りが届きます。あなたも一言だけ、返せます。',
+      b3c: '手 紙 を し た た め る',
+      rcaps: 'LETTERS', rsub: 'いつ伺うかを、便箋に',
+      gcaps: 'FROM', gsub: '差出人 ｜ お名前と送り先を',
+      pcaps: 'SEAL', psub: '封をする ｜ お支払いで手紙が発ちます',
+      pay: '封 を し て 送 る',
+      cm1: '受 書 が 届 き ま し た', cm2: '店主からの返事です。<br>開けてください。', cmbtn: '受 書 を 開 く',
+      tcaps: 'THE REPLY', tsub: '受書',
+      uke1: '拝復　', uke2: ' 様', uke3: 'お手紙、たしかに拝受しました。', uke4: 'に', uke5: 'さま、お代 ', uke6: ' も頂戴しております。',
+      uke7: '当日は、この受書ひとつでお入りください。あとは、僕が支度をして待つだけです。',
+      ukeSign: '伍藤 新平 拝', ukeYou: 'あなた',
+      tagnote: 'この受書が入店の証。紙も財布も要りません。',
+      toJourney: '文 通 を つ づ け る',
+      cdK: 'NEXT LETTER ｜ 次の便り', cdS: '手紙は、その時が来たら届きます',
+      lockedT: '（まだ封の中）',
+      c0h: '文通が、始まりました',
+      c0b: 'ここからは手紙のやりとりです。<b>船の便り、今朝の海の便り、仕込みの便り。</b>あなたの一言も、握りの参考にします。',
+      c1h: '一通目 ｜ 船の便り',
+      l1body: '拝啓　今夜、小呂島から船が出ます。海は中潮、風は北北西。<b>あなたの十五貫は、今夜の海の上です。</b>',
+      l1ps: '追伸　この時期のクエは、いい脂をしています。',
+      r1a: '楽しみにしています', r1b: '海が荒れませんように',
+      c2h: '二通目 ｜ 今朝の海',
+      l2body: '拝啓　魚が着きました。クエ（糸島・一本釣り）、ケンサキイカ（呼子）、対馬の穴子、壱岐のアカムツ。<b>今日はクエに任せてほしい。</b>',
+      l2ps: '追伸　苦手なものがあれば、いまのうちに。',
+      r2a: 'お任せします',
+      c3h: '三通目 ｜ 仕込みの便り',
+      l3body: '拝啓　穴子が炊きあがり、玉子も焼けました。店は立ち食いで十六席、二十分ほどの短い時間です。手で食べても、箸でもいい。<b>不作法の心配は、うちには要りません。</b>',
+      l3ps: '追伸　青い暖簾と丸の紋が目印です。柳橋連合市場のそば。',
+      c4h: '支度、整いました',
+      c4b: '<b>あとは、握るだけ。</b>暖簾のところで受書を見せてください。',
+      c4btn: '受 書 を 持 っ て い く',
+      ew: '来店', eh: 'ようこそ', eb: '受書を見せてください。返事は、握りでします。',
+      lgT: '礼 状', lsub: '文通の結び',
+      lgDate: '七月四日 夜',
+      thx1: '拝啓　', thx2: ' 様。今日は立ってくださって、ありがとうございました。',
+      thx3: '今日のクエは、いい一本でした。あなたの一言のおかげで、いい仕事ができました。海と僕は、また明日から支度をします。',
+      thxPs: '追伸　また手紙をください。次は、別の海をお見せします。',
+      lgb: '今日お出しした献立。',
+      again: 'もう一度、最初の手紙から',
+      demo0: 'デモ：一通目が届く（前夜）', demo1: 'デモ：二通目（今朝の海）', demo2: 'デモ：三通目（仕込み）', demo3: 'デモ：支度完了へ', demo4: 'デモ：店に着いた', demo5: 'デモ：礼状へ', demoR: 'デモ：最初から'
+    },
+    en: {
+      b1k: 'A LETTER FROM GORIZUSHI',
+      b1h: 'Dear <em>stranger,</em>',
+      b1b: 'My name is Shimpei Goto. I run a standing sushi counter in Yanagibashi, Fukuoka. I grew up on a small island in the Genkai Sea — a sardine eaten on a boat is still my standard.',
+      b2k: 'THE SECOND PAGE',
+      b2h: 'Fish is like <em>a letter.</em>',
+      b2b: 'The longer the detour, the less it says. So my fish never goes through Tokyo — straight from the sea to this counter. My letters to you will travel the same way.',
+      b3k: 'R.S.V.P.',
+      b3h: 'Instead of a reply, <em>take a seat.</em>',
+      b3b: 'From the night you book, letters arrive: the boat leaving, the morning catch, the prep. You can write one line back.',
+      b3c: 'WRITE YOUR LETTER',
+      rcaps: 'LETTERS', rsub: 'PUT A DATE ON THE PAGE',
+      gcaps: 'FROM', gsub: 'THE SENDER',
+      pcaps: 'SEAL', psub: 'SEAL IT ｜ PAYMENT SENDS YOUR LETTER',
+      pay: 'SEAL & SEND',
+      cm1: 'A REPLY HAS ARRIVED', cm2: 'From the chef.<br>Open it.', cmbtn: 'OPEN THE REPLY',
+      tcaps: 'THE REPLY', tsub: 'Letter of acceptance',
+      uke1: 'Dear ', uke2: ',', uke3: 'Your letter has arrived safely. ', uke4: ', ', uke5: ' guests, and your payment of ', uke6: ' is received with thanks.',
+      uke7: 'On the day, this reply is all you need. The rest is my work: to prepare, and to wait for you.',
+      ukeSign: 'Yours, Shimpei Goto', ukeYou: 'guest',
+      tagnote: 'This reply is your way in. No paper, no wallet.',
+      toJourney: 'CONTINUE THE CORRESPONDENCE',
+      cdK: 'NEXT LETTER', cdS: 'Letters arrive when their moment comes',
+      lockedT: '(still sealed)',
+      c0h: 'The correspondence has begun',
+      c0b: 'From here, we write to each other. <b>The boat, the morning sea, the prep.</b> Your one-line replies reach the cutting board.',
+      c1h: 'First letter ｜ The boat',
+      l1body: 'Dear guest — tonight the boat leaves Koro Island. Mid tide, wind NNW. <b>Your fifteen pieces are on the night sea.</b>',
+      l1ps: 'P.S. The grouper carries fine fat this time of year.',
+      r1a: 'Looking forward to it', r1b: 'Calm seas, please',
+      c2h: 'Second letter ｜ This morning’s sea',
+      l2body: 'Dear guest — the fish has landed. Kue grouper (Itoshima), swordtip squid (Yobuko), Tsushima anago, Iki seabass. <b>Today, trust the grouper.</b>',
+      l2ps: 'P.S. If anything troubles you, tell me now.',
+      r2a: 'In your hands',
+      c3h: 'Third letter ｜ The prep',
+      l3body: 'Dear guest — the anago is simmered, the tamago is done. Sixteen standing seats, about twenty minutes. Hands or chopsticks. <b>No manners required here, only appetite.</b>',
+      l3ps: 'P.S. Look for the indigo curtain and the round crest, by Yanagibashi Market.',
+      c4h: 'Everything is ready',
+      c4b: '<b>All that’s left is to make your sushi.</b> Show the reply at the curtain.',
+      c4btn: 'BRING THE REPLY',
+      ew: 'ARRIVAL', eh: 'Welcome', eb: 'Show the reply. Mine comes as sushi.',
+      lgT: 'THE LAST LETTER', lsub: 'Closing the correspondence',
+      lgDate: 'July 4, night',
+      thx1: 'Dear ', thx2: ' — thank you for standing with me today.',
+      thx3: 'Today’s grouper was a fine one. Your one line helped me work better. The sea and I will start preparing again tomorrow.',
+      thxPs: 'P.S. Write again. Next time, I will show you a different sea.',
+      lgb: 'Tonight’s menu, for the record.',
+      again: 'From the first letter again',
+      demo0: 'DEMO: first letter (the eve)', demo1: 'DEMO: second (morning sea)', demo2: 'DEMO: third (the prep)', demo3: 'DEMO: all ready', demo4: 'DEMO: arrived', demo5: 'DEMO: the last letter', demoR: 'DEMO: reset'
+    },
+    ko: {
+      b1k: 'A LETTER FROM GORIZUSHI',
+      b1h: '삼가, <em>낯선 당신께.</em>',
+      b1b: '후쿠오카 야나기바시에서 스탠딩 스시집을 시작한 고토 신페이입니다. 겐카이나다의 작은 섬에서 자랐습니다. 배 위에서 먹은 정어리가 지금도 저의 기준입니다.',
+      b2k: 'THE SECOND PAGE',
+      b2h: '생선은 편지를 <em>닮았습니다.</em>',
+      b2b: '멀리 돌수록 신선함이 사라집니다. 그래서 제 생선은 도쿄를 거치지 않습니다. 바다에서 곧장 이 가게로. 당신에게 보내는 편지도 그렇게 곧장 갑니다.',
+      b3k: 'R.S.V.P.',
+      b3h: '답장 대신, <em>자리 하나를.</em>',
+      b3b: '예약한 밤부터 편지가 옵니다. 배의 소식, 아침 바다의 소식, 준비의 소식. 당신도 한 줄 답할 수 있습니다.',
+      b3c: '편지 쓰기',
+      rcaps: 'LETTERS', rsub: '언제 올지, 편지지에',
+      gcaps: 'FROM', gsub: '보내는 사람',
+      pcaps: 'SEAL', psub: '봉인 ｜ 결제하면 편지가 떠납니다',
+      pay: '봉인하고 보내기',
+      cm1: '답 장 이 왔 습 니 다', cm2: '셰프의 답장입니다.<br>열어보세요.', cmbtn: '답장 열기',
+      tcaps: 'THE REPLY', tsub: '수령증',
+      uke1: '삼가 ', uke2: ' 님', uke3: '보내주신 편지, 잘 받았습니다. ', uke4: ', ', uke5: '분, 대금 ', uke6: '도 감사히 받았습니다.',
+      uke7: '당일에는 이 답장 하나면 됩니다. 나머지는 제 몫 — 준비하고, 기다리겠습니다.',
+      ukeSign: '고토 신페이 올림', ukeYou: '손님',
+      tagnote: '이 답장이 입장 증표입니다. 종이도 지갑도 필요 없습니다.',
+      toJourney: '서신 이어가기',
+      cdK: 'NEXT LETTER ｜ 다음 편지', cdS: '편지는 때가 되면 도착합니다',
+      lockedT: '(아직 봉인 중)',
+      c0h: '서신이 시작되었습니다',
+      c0b: '여기서부터는 편지의 왕래입니다. <b>배의 소식, 아침 바다, 준비.</b> 당신의 한 줄도 도마까지 전해집니다.',
+      c1h: '첫 번째 편지 ｜ 배',
+      l1body: '삼가 — 오늘 밤 코로섬에서 배가 떠납니다. 중조, 북북서풍. <b>당신의 15칸은 밤바다 위에 있습니다.</b>',
+      l1ps: '추신. 이맘때 자바리는 기름이 좋습니다.',
+      r1a: '기대하고 있습니다', r1b: '바다가 잔잔하길',
+      c2h: '두 번째 편지 ｜ 아침 바다',
+      l2body: '삼가 — 생선이 도착했습니다. 자바리(이토시마), 한치(요부코), 쓰시마 아나고, 이키 금태. <b>오늘은 자바리에 맡겨 주세요.</b>',
+      l2ps: '추신. 못 드시는 게 있다면 지금 알려주세요.',
+      r2a: '맡기겠습니다',
+      c3h: '세 번째 편지 ｜ 준비',
+      l3body: '삼가 — 아나고가 다 익고 계란도 구웠습니다. 스탠딩 16석, 20분 남짓. 손으로도 젓가락으로도 좋습니다. <b>예절 걱정은 저희 집엔 필요 없습니다.</b>',
+      l3ps: '추신. 남색 노렌과 둥근 문장이 표시입니다. 야나기바시 시장 옆.',
+      c4h: '준비가 끝났습니다',
+      c4b: '<b>이제 쥐기만 하면 됩니다.</b> 노렌 앞에서 답장을 보여주세요.',
+      c4btn: '답장 가져가기',
+      ew: '방문', eh: '어서 오세요', eb: '답장을 보여주세요. 저의 답은 스시로 하겠습니다.',
+      lgT: '감 사 편 지', lsub: '서신의 맺음',
+      lgDate: '7월 4일 밤',
+      thx1: '삼가 ', thx2: ' 님 — 오늘 서서 함께해 주셔서 감사합니다.',
+      thx3: '오늘 자바리는 좋은 놈이었습니다. 당신의 한 줄 덕에 더 좋은 일을 할 수 있었습니다. 바다와 저는 내일 또 준비를 시작합니다.',
+      thxPs: '추신. 또 편지 주세요. 다음엔 다른 바다를 보여드리겠습니다.',
+      lgb: '오늘의 차림, 기록으로.',
+      again: '첫 편지부터 다시',
+      demo0: '데모: 첫 편지 (전날 밤)', demo1: '데모: 두 번째 (아침 바다)', demo2: '데모: 세 번째 (준비)', demo3: '데모: 준비 완료', demo4: '데모: 도착', demo5: '데모: 감사 편지', demoR: '데모: 처음부터'
+    }
+  }
+};
+</script>
+<script src="../core.js"></script>
+</body>
+</html>

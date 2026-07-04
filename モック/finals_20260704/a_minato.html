@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案A 港｜かっちゃん提示3案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="../patterns_20260704/patterns.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 三案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="../patterns_20260704/pc.js"></script>
+<script>
+const state = { v: 'gate', slot: 1, party: 2, top: 7200, mine: 7500, called: false, booked: 9 };
+function pickSlot(i){ state.slot = i; render(); }
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), SLOTS[state.slot].left); render(); }
+function bid(){ state.top = state.mine; goV('leading'); }
+function outbid(){ state.top = state.mine + 600; goV('outbid'); }
+function rebid(){ state.mine = state.top + 300; state.top = state.mine; goV('leading'); }
+const VIEWS = {
+  gate(){
+    return `<div class="page">
+      ${headHtml('案A','港 — 席ポートフォリオ','ひとつの港に、三つの入口。売り方を配分で持つ')}
+      <div class="status"><div class="sk">TONIGHT ・ 枠の内訳（ライブ）</div>
+      <div class="sv">予約 ${state.booked}/10 ・ 並び 4 ・ 競り 2</div>
+      <div class="ss">予約が埋まらない分は当日、行列へ自動開放</div></div>
+      <div class="choice2">
+        <div class="fork" onclick="goV('reserve')"><div class="fk">壱 ・ 確実に</div><div class="fv">予約する</div><div class="fs">価格ロック・前払い。旅マエ・計画派</div></div>
+        <div class="fork" onclick="goV('queue')"><div class="fk">弐 ・ ふらっと</div><div class="fv">今日並ぶ</div><div class="fs">整理券・店頭精算。当日参加</div></div>
+      </div>
+      <div class="choice2" style="margin-top:10px">
+        <div class="fork" style="grid-column:1/-1" onclick="goV('seri')"><div class="fk">参 ・ 遊びに</div><div class="fv">夜の競りへ（2席だけ）</div><div class="fs">今夜の2席は、あなたが値を決める</div></div>
+      </div>
+      <div class="stepnote"><b>DEC-015の原則</b>：値が動くのは、客が自分で選んだ入口（競り）だけ。予約は動かない。</div>
+    </div>`;
+  },
+  reserve(){
+    const total = SLOTS[state.slot].p * state.party;
+    return `<div class="page">
+      ${headHtml('案A ・ 壱','予約する','価格を見て決める。1回で終わり')}
+      ${slotsHtml(true, state.slot, 'pickSlot')}
+      ${partyHtml(state.party, SLOTS[state.slot].left)}
+      <div class="breakdown"><div class="brow total"><span><i class="mk pay">¥</i>前払い（税・サ込）</span><b>${yen(total)}</b></div></div>
+      <div class="foot-fix"><button class="btn accent" onclick="state.booked=Math.min(10,state.booked+1);goV('doneA')">支 払 っ て 確 定</button>
+      <button class="btn ghost" onclick="goV('gate')">← 入口へ</button></div>
+    </div>`;
+  },
+  doneA(){
+    return `<div class="page">
+      ${headHtml('案A ・ 壱','確定','当日は札を見せるだけ')}
+      ${minitag('GORI-MNT1', [['刻', SLOTS[state.slot].t],['人', state.party + '名'],['価', yen(SLOTS[state.slot].p * state.party) + '（先払済）']])}
+      ${ntf('NEXT TIME', '2回目から、ご褒美が開きます。', '競りへの優先招待・行列スキップ・申告の引き継ぎ（メール識別だけで、パスワードは作らせない）')}
+      <p class="note"><i class="mk ops">板</i>店側：前日夜に予約${state.booked}組分の発注が読める。当日勝負は6席分だけ。</p>
+      <div class="foot-fix"><button class="btn" onclick="goV('phase2')">こ の 港 の 二 期 工 事 を 見 る</button>
+      <button class="btn ghost" onclick="goV('gate')">← 入口へ</button></div>
+    </div>`;
+  },
+  queue(){
+    return `<div class="page">
+      ${headHtml('案A ・ 弐','今日並ぶ','当日枠4席＋予約の空き自動開放分')}
+      <div class="status"><div class="sk">本日の相場（掲示・動かない）</div><div class="sv">¥8,800</div>
+      <div class="ss">クエ（糸島）・ケンサキイカ（呼子）・煮穴子（対馬）・アカムツ（壱岐）</div></div>
+      <div class="queue-num">#7</div>
+      ${state.called
+        ? `<div class="ntfcard"><div class="nk"><i class="mk ntf">鈴</i>お呼び出し</div><div class="nv">#7 さま、どうぞ。</div><div class="ns">店頭で精算（${yen(8800 * state.party)}・${state.party}名）。5分ルール</div></div>
+           <div class="foot-fix"><button class="btn accent" onclick="state.called=false;goV('gate')">入 店 → 入 口 へ</button></div>`
+        : `<div class="status"><div class="sk">YOUR TURN IN</div><div class="sv">2組 ・ 約17分</div><div class="ss">近くを歩いていてOK</div></div>
+           ${demoBar('行列が進む→呼び出し', 'state.called=true;render()')}`}
+    </div>`;
+  },
+  seri(){
+    return `<div class="page">
+      ${headHtml('案A ・ 参','夜の競り（2席）','今夜の値は、あなたが決める')}
+      <div class="status hot"><div class="sk">一八時の競り席 ・ 締切 前日20:00</div><div class="sv">現在 ${yen(state.top)}</div>
+      <div class="ss">スタート ¥5,000 ・ 最低落札価格あり ・ 負けたら¥0</div></div>
+      <div class="bidrow">
+        <button onclick="state.mine=Math.max(state.top+100,state.mine-100);render()">−</button>
+        <div class="bv">${yen(state.mine)}</div>
+        <button onclick="state.mine+=100;render()">＋</button>
+      </div>
+      <div class="foot-fix"><button class="btn accent" onclick="bid()">こ の 額 で 入 札</button>
+      <button class="btn ghost" onclick="goV('gate')">← 入口へ</button></div>
+    </div>`;
+  },
+  leading(){
+    return `<div class="page">
+      ${headHtml('案A ・ 参','入札中','いまはあなたが最高額')}
+      <div class="status hot"><div class="sk">YOUR BID ・ LEADING</div><div class="sv">${yen(state.mine)}</div><div class="ss">上回られたら鳴ります</div></div>
+      ${demoBar('他の客が上回る', 'outbid()')}
+      <button class="demo" style="bottom:64px" onclick="goV('won')">⏩ デモ：締切→落札</button>
+    </div>`;
+  },
+  outbid(){
+    return `<div class="page">
+      ${headHtml('案A ・ 参','上回られました','競りの熱')}
+      ${ntf('OUTBID', yen(state.top) + ' が出ました。', 'あなたの' + yen(state.mine) + 'は2番手')}
+      <div class="choice2">
+        <button class="btn accent" onclick="rebid()">${yen(state.top + 300)} で再入札</button>
+        <button class="btn" style="background:transparent;border:1px solid var(--ink);color:var(--ink)" onclick="goV('gate')">降りる（¥0）</button>
+      </div>
+    </div>`;
+  },
+  won(){
+    return `<div class="page">
+      ${headHtml('案A ・ 参','落札','あなたの値が、今夜の値')}
+      ${minitag('GORI-MNT5', [['刻','一八時（競り席）'],['人','1名'],['価', yen(state.mine) + '（落札額・決済済）']])}
+      <div class="foot-fix"><button class="btn" onclick="goV('gate')">入 口 へ も ど る</button></div>
+    </div>`;
+  },
+  phase2(){
+    return `<div class="page">
+      ${headHtml('案A','二期工事','この港は、増築できる（正輝採用：D・F）')}
+      <div class="fork" style="cursor:default;text-align:left;margin-bottom:10px"><div class="fk">PHASE 2 ・ D</div><div class="fv">劇場</div>
+      <div class="fs">席ではなく「回」を売る。19時の回＝16人一斉スタートの20分公演。予約枠の売り方を差し替えるだけで成立。展示演出にも</div></div>
+      <div class="fork" style="cursor:default;text-align:left"><div class="fk">PHASE 2 ・ F</div><div class="fv">取次</div>
+      <div class="fs">席をホテルに卸す。コンシェルジュが「今夜2席」を押さえるパートナー枠。前受金＋URAKATAの座組が活きるB2B2C</div></div>
+      <div class="stepnote">B（一本刀）やC（市場）を選ぶと、この増築の土台が細くなる——案Aの隠れた価値はここ。</div>
+      <div class="foot-fix"><button class="btn" onclick="goV('gate')">入 口 へ も ど る</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

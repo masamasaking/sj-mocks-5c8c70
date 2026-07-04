@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案2 黒板｜伍り寿し 方向性パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--board:#23241F;--chalk:#E8E4D8;--chalk-dim:#9d998c;--aka:#C2452D;--wood:#8a6a45}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#151511;min-height:100vh;padding:60px 12px 40px;
+  font-family:"Yuji Syuku","Apple SD Gothic Neo","Noto Sans KR",serif;-webkit-text-size-adjust:100%;
+  display:flex;justify-content:center;align-items:flex-start}
+.lsw{position:fixed;top:12px;right:12px;z-index:40;display:flex;border:1px solid #6f5233;background:#151511}
+.lsw button{background:transparent;border:0;cursor:pointer;color:#9d998c;
+  font-family:inherit;font-size:12px;letter-spacing:.08em;padding:8px 13px;min-width:44px}
+.lsw button.on{background:var(--chalk);color:#23241F}
+
+.board{
+  width:min(560px,100%);background:
+    radial-gradient(1200px 500px at 30% 10%, rgba(255,255,255,.045), transparent 60%),
+    var(--board);
+  border:12px solid var(--wood);
+  border-image:linear-gradient(160deg,#9a7a50,#6f5233 55%,#8a6a45) 12;
+  box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 0 60px rgba(0,0,0,.45);
+  color:var(--chalk);padding:32px 22px 26px;position:relative
+}
+.dust{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .95 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid rgba(232,228,216,.5);padding-bottom:14px}
+.head h1{font-size:clamp(24px,7vw,30px);letter-spacing:.14em;font-weight:400}
+.head .date{font-size:12px;color:var(--chalk-dim);letter-spacing:.1em;text-align:right;line-height:1.6}
+.maru{position:absolute;top:-14px;right:-8px;width:72px;height:72px;border-radius:50%;
+  background:var(--aka);color:#fff;display:grid;place-items:center;text-align:center;
+  font-size:12px;line-height:1.35;transform:rotate(8deg);box-shadow:0 8px 22px rgba(0,0,0,.45);letter-spacing:.04em}
+.fish{list-style:none;margin-top:10px}
+.fish li{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px dashed rgba(232,228,216,.22);
+  font-size:clamp(17px,5vw,21px);letter-spacing:.08em;flex-wrap:wrap}
+.fish .from{font-size:12px;color:var(--chalk-dim);letter-spacing:.1em}
+.fish .star{margin-left:auto;font-size:12px;color:var(--aka);border:1.5px solid var(--aka);border-radius:50%;
+  width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;transform:rotate(-9deg);line-height:1.2;text-align:center}
+.fish .soso{margin-left:auto;font-size:12px;color:var(--chalk-dim)}
+.souba{margin-top:22px;text-align:center;border:2px solid rgba(232,228,216,.55);padding:16px 10px 12px;position:relative}
+.souba .lbl{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--board);padding:0 14px;font-size:12.5px;color:var(--chalk-dim);letter-spacing:.24em;white-space:nowrap}
+.souba .val{font-size:clamp(26px,8vw,34px);letter-spacing:.08em}
+.souba .val b{color:var(--aka);font-weight:400}
+.souba .note{font-size:11.5px;color:var(--chalk-dim);margin-top:4px;letter-spacing:.08em}
+.slots{display:flex;gap:8px;margin-top:20px}
+.slot{flex:1;text-align:center;border:1.5px solid rgba(232,228,216,.4);padding:12px 2px 10px;cursor:pointer;font-family:inherit;min-height:64px}
+.slot .t{font-size:clamp(15px,4.6vw,20px);letter-spacing:.06em}
+.slot .z{font-size:11px;color:var(--chalk-dim);margin-top:3px;letter-spacing:.1em}
+.slot.sel{background:rgba(232,228,216,.94);color:#23241F;border-color:transparent}
+.slot.sel .z{color:#6b6659}
+.foot{margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.btn{background:var(--aka);border:0;color:#fff;font-family:inherit;
+  font-size:clamp(16px,4.8vw,19px);letter-spacing:.2em;padding:16px 8px 14px;cursor:pointer;box-shadow:0 6px 0 #7d2c1c;width:100%}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #7d2c1c}
+.foot .memo{font-size:11.5px;color:var(--chalk-dim);line-height:1.9;letter-spacing:.06em;text-align:center}
+.concept{position:fixed;left:12px;bottom:12px;background:#E8E4D8;color:#23241F;
+  font-size:10px;letter-spacing:.12em;padding:6px 11px;font-family:"Shippori Mincho",serif;z-index:30;max-width:70vw}
+</style>
+</head>
+<body>
+<nav class="lsw">
+  <button data-l="ja" class="on" onclick="setL('ja')">日</button>
+  <button data-l="en" onclick="setL('en')">EN</button>
+  <button data-l="ko" onclick="setL('ko')">한</button>
+</nav>
+
+<div class="board">
+  <div class="dust"></div>
+  <div class="maru" data-i="maru">今朝<br>小呂島<br>直送</div>
+  <div class="head">
+    <h1 data-i="title">本日の海</h1>
+    <div class="date" data-i="date">七月四日 金<br>玄界灘・中潮</div>
+  </div>
+  <ul class="fish">
+    <li><span data-i="f1">クエ</span> <span class="from" data-i="f1f">糸島・一本釣り</span><span class="star" data-i="f1s">主役</span></li>
+    <li><span data-i="f2">ケンサキイカ</span> <span class="from" data-i="f2f">呼子</span><span class="soso" data-i="f2s">よく肥えた</span></li>
+    <li><span data-i="f3">煮穴子</span> <span class="from" data-i="f3f">対馬</span><span class="soso" data-i="f3s">看板</span></li>
+    <li><span data-i="f4">アカムツ</span> <span class="from" data-i="f4f">壱岐</span><span class="star" data-i="f4s">希少</span></li>
+  </ul>
+  <div class="souba">
+    <span class="lbl" data-i="soubaLbl">今夜の相場</span>
+    <div class="val" data-i="soubaVal">八千円 <b>前後</b></div>
+    <div class="note" data-i="soubaNote">値は今日の海しだい。夕方四時に決まります</div>
+  </div>
+  <div class="slots">
+    <div class="slot" onclick="pick(this)"><div class="t" data-i="s1">十八時</div><div class="z" data-i="s1z">残八</div></div>
+    <div class="slot sel" onclick="pick(this)"><div class="t" data-i="s2">十九時</div><div class="z" data-i="s2z">残四</div></div>
+    <div class="slot" onclick="pick(this)"><div class="t" data-i="s3">二十時</div><div class="z" data-i="s3z">残十二</div></div>
+  </div>
+  <div class="foot">
+    <button class="btn" data-i="cta">席だけ、おさえる</button>
+    <p class="memo" data-i="memo">札一枚（千円）で席を確保。お代は当日、海と相談。</p>
+  </div>
+</div>
+<div class="concept">案2 黒板｜柳橋市場の値札の世界（B型と相性）</div>
+<script>
+const DICT = {
+  ja: {
+    maru: '今朝<br>小呂島<br>直送', title: '本日の海', date: '七月四日 金<br>玄界灘・中潮',
+    f1: 'クエ', f1f: '糸島・一本釣り', f1s: '主役',
+    f2: 'ケンサキイカ', f2f: '呼子', f2s: 'よく肥えた',
+    f3: '煮穴子', f3f: '対馬', f3s: '看板',
+    f4: 'アカムツ', f4f: '壱岐', f4s: '希少',
+    soubaLbl: '今夜の相場', soubaVal: '八千円 <b>前後</b>', soubaNote: '値は今日の海しだい。夕方四時に決まります',
+    s1: '十八時', s1z: '残八', s2: '十九時', s2z: '残四', s3: '二十時', s3z: '残十二',
+    cta: '席だけ、おさえる', memo: '札一枚（千円）で席を確保。お代は当日、海と相談。'
+  },
+  en: {
+    maru: 'FRESH<br>FROM<br>KORO IS.', title: "TODAY'S SEA", date: 'JUL 4 FRI<br>GENKAI SEA',
+    f1: 'Kue grouper', f1f: 'Itoshima, line-caught', f1s: 'STAR',
+    f2: 'Swordtip squid', f2f: 'Yobuko', f2s: 'well-fattened',
+    f3: 'Simmered anago', f3f: 'Tsushima', f3s: 'signature',
+    f4: 'Rosy seabass', f4f: 'Iki', f4s: 'RARE',
+    soubaLbl: "TONIGHT'S RATE", soubaVal: 'around <b>¥8,000</b>', soubaNote: 'The sea sets the price. Fixed at 4 pm.',
+    s1: '18:00', s1z: '8 left', s2: '19:00', s2z: '4 left', s3: '20:00', s3z: '12 left',
+    cta: 'HOLD A SEAT ONLY', memo: 'One tag (¥1,000) holds your seat. Pay the day’s rate at the counter.'
+  },
+  ko: {
+    maru: '오늘아침<br>코로섬<br>직송', title: '오늘의 바다', date: '7월 4일 금<br>겐카이나다',
+    f1: '자바리(쿠에)', f1f: '이토시마 · 외줄낚시', f1s: '주역',
+    f2: '한치', f2f: '요부코', f2s: '통통함',
+    f3: '아나고 조림', f3f: '쓰시마', f3s: '간판',
+    f4: '금태', f4f: '이키', f4s: '희소',
+    soubaLbl: '오늘 밤 시세', soubaVal: '<b>¥8,000</b> 안팎', soubaNote: '가격은 그날의 바다가 정합니다. 오후 4시 확정.',
+    s1: '18:00', s1z: '8석', s2: '19:00', s2z: '4석', s3: '20:00', s3z: '12석',
+    cta: '좌석만 잡아두기', memo: '패 한 장(¥1,000)으로 좌석 확보. 결제는 당일 시세로.'
+  }
+};
+let L = localStorage.getItem('gz_lang') || 'ja';
+function setL(l){ localStorage.setItem('gz_lang', l); L = l; applyL(); }
+function applyL(){
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const v = DICT[L][el.dataset.i];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('.lsw button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+}
+function pick(el){
+  el.parentNode.querySelectorAll('.slot').forEach(s => s.classList.remove('sel'));
+  el.classList.add('sel');
+}
+applyL();
+</script>
+</body>
+</html>

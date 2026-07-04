@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案4 木札｜伍り寿し 方向性パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14120E;--wood1:#C89B62;--wood2:#A87B45;--yaki:#3A2415;--rope:#7E3B2A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:
+  radial-gradient(900px 500px at 50% -10%, #2a251c, transparent 65%), var(--bg);
+  min-height:100vh;display:grid;place-items:center;padding:56px 14px 30px;
+  font-family:"Shippori Mincho","Apple SD Gothic Neo","Noto Sans KR",serif;-webkit-text-size-adjust:100%;color:#E9E2D2}
+.lsw{position:fixed;top:12px;right:12px;z-index:40;display:flex;border:1px solid #4a4335;background:var(--bg)}
+.lsw button{background:transparent;border:0;cursor:pointer;color:#8d8672;
+  font-family:inherit;font-size:12px;letter-spacing:.08em;padding:8px 13px;min-width:44px}
+.lsw button.on{background:#E9E2D2;color:var(--bg)}
+
+.stage{text-align:center;width:100%;max-width:420px}
+.stage .en-k{font-family:"Helvetica Neue",Helvetica,sans-serif;font-size:9.5px;letter-spacing:.4em;color:#8d8672;margin-bottom:20px}
+
+.rope{width:3px;height:52px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--rope) 0 6px,#5e2b1e 6px 12px);border-radius:2px}
+.hole{width:14px;height:14px;border-radius:50%;background:var(--bg);margin:-4px auto 0;position:relative;z-index:2;box-shadow:0 0 0 5px rgba(0,0,0,.25) inset}
+
+.fuda{
+  width:100%;margin:-7px auto 0;padding:30px 22px 24px;position:relative;
+  background:
+    repeating-linear-gradient(94deg, rgba(0,0,0,.05) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(2deg, rgba(255,255,255,.05) 0 1px, transparent 1px 9px),
+    linear-gradient(165deg, var(--wood1), var(--wood2) 70%);
+  border-radius:10px 10px 14px 14px;
+  clip-path:polygon(50% 0, 88% 5%, 100% 14%, 100% 100%, 0 100%, 0 14%, 12% 5%);
+  box-shadow:0 26px 60px rgba(0,0,0,.55), inset 0 0 30px rgba(58,36,21,.25);
+  color:var(--yaki)
+}
+.fuda .mon{width:50px;height:50px;margin:6px auto 12px;opacity:.9;filter:drop-shadow(0 1px 0 rgba(255,255,255,.25))}
+.fuda h1{font-family:"Yuji Syuku",serif;font-size:clamp(24px,7vw,30px);letter-spacing:.22em;margin-bottom:4px}
+.fuda .sub{font-size:10.5px;letter-spacing:.28em;color:#6b4c2c;margin-bottom:18px}
+
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1.5px solid rgba(58,36,21,.35);padding:12px 2px;font-size:13px;letter-spacing:.08em}
+.line .v{font-family:"Yuji Syuku","Apple SD Gothic Neo","Noto Sans KR",serif;font-size:clamp(16px,5vw,20px);cursor:pointer;user-select:none;text-align:center;flex:1}
+.line .v small{font-size:11px;color:#6b4c2c;margin-left:6px;letter-spacing:.14em}
+.line .hint{font-size:9px;color:#7d5a34;letter-spacing:.14em;white-space:nowrap}
+.yakiin{
+  margin:18px auto 4px;width:116px;height:116px;border-radius:50%;
+  border:3px solid rgba(58,36,21,.7);display:grid;place-items:center;
+  font-family:"Yuji Syuku","Apple SD Gothic Neo","Noto Sans KR",serif;font-size:clamp(19px,5.6vw,24px);letter-spacing:.04em;color:rgba(58,36,21,.85);
+  text-shadow:0 1px 0 rgba(255,255,255,.2);transform:rotate(-7deg);
+  box-shadow:inset 0 0 18px rgba(58,36,21,.35);line-height:1.4;padding:6px;text-align:center}
+.yakiin small{display:block;font-size:10px;letter-spacing:.24em;margin-top:2px}
+.burn{animation:burn .5s ease}
+@keyframes burn{0%{transform:rotate(-7deg) scale(1.7);opacity:0}70%{transform:rotate(-7deg) scale(.94)}100%{transform:rotate(-7deg) scale(1)}}
+
+.btn{margin-top:26px;background:#1C1915;color:#E9E2D2;border:0;cursor:pointer;
+  font-family:inherit;font-size:14px;letter-spacing:.28em;padding:17px 20px;width:100%}
+.btn:hover{background:#7E3B2A}
+.note{margin-top:14px;font-size:10.5px;color:#8d8672;letter-spacing:.1em;line-height:2}
+.concept{position:fixed;left:12px;bottom:12px;background:#E9E2D2;color:#14120E;
+  font-size:10px;letter-spacing:.12em;padding:6px 11px;font-family:"Shippori Mincho",serif;z-index:30;max-width:70vw}
+</style>
+</head>
+<body>
+<nav class="lsw">
+  <button data-l="ja" class="on" onclick="setL('ja')">日</button>
+  <button data-l="en" onclick="setL('en')">EN</button>
+  <button data-l="ko" onclick="setL('ko')">한</button>
+</nav>
+
+<div class="stage">
+  <div class="en-k">GORIZUSHI — THE WOODEN TAG</div>
+  <div class="rope"></div>
+  <div class="hole"></div>
+  <div class="fuda">
+    <svg class="mon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#3A2415" stroke-width="7"/><polygon points="50,18 62,31 38,31" fill="#3A2415"/><polygon points="22,50 35,38 35,62" fill="#3A2415"/><polygon points="78,50 65,38 65,62" fill="#3A2415"/><polygon points="50,82 38,69 62,69" fill="#3A2415"/><rect x="42" y="39" width="16" height="5" fill="#3A2415"/><rect x="42" y="48" width="16" height="5" fill="#3A2415"/><rect x="42" y="57" width="16" height="5" fill="#3A2415"/></svg>
+    <h1 data-i="title">席札</h1>
+    <div class="sub" data-i="sub">伍り寿し 柳橋 ・ 立ち食い十六席</div>
+
+    <div class="line"><span data-i="lday">日</span><span class="v" id="v-day" onclick="cycle('day')">七月四日 金</span><span class="hint" data-i="hint1">押して替える</span></div>
+    <div class="line"><span data-i="ltime">刻</span><span class="v" id="v-time" onclick="cycle('time')">十九時<small>残四</small></span><span class="hint" data-i="hint2">押して替える</span></div>
+    <div class="line"><span data-i="lppl">人</span><span class="v" id="v-ppl" onclick="cycle('ppl')">二名</span><span class="hint" data-i="hint3">押して替える</span></div>
+
+    <div class="yakiin" id="yaki">¥8,800<small data-i="paid">先 払 済</small></div>
+  </div>
+  <button class="btn" onclick="restamp()" data-i="cta">こ の 札 を 買 う</button>
+  <p class="note" data-i="note">木札がそのまま入店証。お代は札を買った時点で確定、当日は札を見せるだけ。<br>無くしても、名前で照合できます。</p>
+</div>
+<div class="concept">案4 木札｜前払いを「札を買う」という物性に変換（A型と相性）</div>
+<script>
+const DICT = {
+  ja: {
+    title: '席札', sub: '伍り寿し 柳橋 ・ 立ち食い十六席',
+    lday: '日', ltime: '刻', lppl: '人',
+    hint1: '押して替える', hint2: '押して替える', hint3: '押して替える',
+    paid: '先 払 済', cta: 'こ の 札 を 買 う',
+    note: '木札がそのまま入店証。お代は札を買った時点で確定、当日は札を見せるだけ。<br>無くしても、名前で照合できます。',
+    day: ['七月四日 金', '七月五日 土', '七月六日 日'],
+    time: ['十九時<small>残四</small>', '十二時<small>残六</small>', '二十時<small>残九</small>'],
+    ppl: ['二名', '一名', '三名', '四名']
+  },
+  en: {
+    title: 'SEAT TAG', sub: 'GORIZUSHI YANAGIBASHI ・ 16 STANDING SEATS',
+    lday: 'DAY', ltime: 'TIME', lppl: 'GUESTS',
+    hint1: 'tap to change', hint2: 'tap to change', hint3: 'tap to change',
+    paid: 'PREPAID', cta: 'BUY THIS TAG',
+    note: 'The tag is your ticket in. Your price is fixed the moment you buy it — just show the tag on the day.<br>Lost it? We can look you up by name.',
+    day: ['JUL 4 FRI', 'JUL 5 SAT', 'JUL 6 SUN'],
+    time: ['19:00<small>4 left</small>', '12:00<small>6 left</small>', '20:00<small>9 left</small>'],
+    ppl: ['2 guests', '1 guest', '3 guests', '4 guests']
+  },
+  ko: {
+    title: '좌석패', sub: '고리즈시 야나기바시 ・ 스탠딩 16석',
+    lday: '날', ltime: '시', lppl: '인원',
+    hint1: '눌러서 변경', hint2: '눌러서 변경', hint3: '눌러서 변경',
+    paid: '선불 완료', cta: '이 패 를 사 기',
+    note: '나무패가 곧 입장증. 가격은 패를 산 순간 확정, 당일에는 패만 보여주세요.<br>잃어버려도 이름으로 확인됩니다.',
+    day: ['7월 4일 금', '7월 5일 토', '7월 6일 일'],
+    time: ['19:00<small>4석</small>', '12:00<small>6석</small>', '20:00<small>9석</small>'],
+    ppl: ['2명', '1명', '3명', '4명']
+  }
+};
+let L = localStorage.getItem('gz_lang') || 'ja';
+const idx = { day: 0, time: 0, ppl: 0 };
+const V = { day: 'v-day', time: 'v-time', ppl: 'v-ppl' };
+function setL(l){ localStorage.setItem('gz_lang', l); L = l; applyL(); }
+function applyL(){
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const v = DICT[L][el.dataset.i];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  Object.keys(V).forEach(k => { document.getElementById(V[k]).innerHTML = DICT[L][k][idx[k]]; });
+  document.querySelectorAll('.lsw button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+}
+function cycle(k){
+  idx[k] = (idx[k] + 1) % DICT[L][k].length;
+  document.getElementById(V[k]).innerHTML = DICT[L][k][idx[k]];
+  restamp();
+}
+function restamp(){
+  const y = document.getElementById('yaki');
+  y.classList.remove('burn');
+  void y.offsetWidth;
+  y.classList.add('burn');
+}
+applyL();
+</script>
+</body>
+</html>

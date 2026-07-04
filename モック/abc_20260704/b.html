@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案B 一本刀｜通しジャーニー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="abc.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 三案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="jc.js"></script>
+<script>
+const state = { v: 'home', slot: 1, party: 2, amount: 0, sheet: false, paid: false, phase: 0, code: 'GORI-B3TZ' };
+function pickSlot(i){ state.slot = i; render(); }
+function setParty(d){ state.party = Math.min(Math.max(1, state.party + d), SLOTS[state.slot].left); render(); }
+function openPay(){ state.amount = SLOTS[state.slot].p * state.party; state.paid = false; state.sheet = true; render(); }
+function afterPay(){ state.sheet = false; goV('ceremony'); }
+const VIEWS = {
+  home(){
+    return `${sbar(true)}
+    ${heroBlock(IMG.seaFilm, '予約は、一本。<br>迷いは、置いてきて。',
+      '全席前払いの価格ロック。当日は握りだけに向き合う店。',
+      `<div class="livepill"><span class="dot"></span>今夜の席 ｜ <b>残り7 / 16</b></div>`,
+      `<div style="margin-top:20px"><button class="btn btn-invert" style="max-width:320px" onclick="goV('reserve')">席 を 取 る</button></div>`)}
+    <div class="gates" style="padding-top:14px">
+      <p class="note" style="text-align:center">入口はこれだけ。だから迷わない。予約から着席まで、画面は4枚。</p>
+    </div>`;
+  },
+  reserve(){
+    const total = SLOTS[state.slot].p * state.party;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">1 / 4 ・ 日時</div>
+      <div class="sub-h" style="margin-bottom:16px">価格はこの瞬間にロック。当日は動きません</div>
+      ${slotsHtml(true, state.slot, 'pickSlot')}
+      ${partyHtml(state.party, SLOTS[state.slot].left)}
+      <div class="breakdown"><div class="brow total"><span>お支払い（税・サ込）</span><b>${yen(total)}</b></div></div>
+      <div class="foot-fix"><button class="btn" onclick="goV('menu')">献 立 を 見 る（2 / 4）</button>
+      <button class="btn ghost" onclick="goV('home')">←</button></div>
+    </div>`;
+  },
+  menu(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">2 / 4 ・ 献立</div>
+      ${menuBlock()}
+      <div class="foot-fix"><button class="btn accent" onclick="openPay()"> Pay で ${yen(SLOTS[state.slot].p * state.party)} を支払う（3 / 4）</button>
+      <button class="btn ghost" onclick="goV('reserve')">←</button></div>
+    </div>`;
+  },
+  ceremony(){ return ceremonyHtml('これで全部、終わりました。<br>あとは当日、暖簾をくぐるだけ。', '札 を 受 け 取 る（4 / 4）', "goV('tag')"); },
+  tag(){
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">4 / 4 ・ 完了</div>
+      ${tagWood(state.code, [['日','7/6（土）'],['刻', SLOTS[state.slot].t],['人', state.party + '名'],['価', yen(state.amount)]])}
+      <p class="note">通知は前日と当朝の2本だけ。静かに、その日を待ってください。</p>
+      <div class="foot-fix"><button class="btn accent" onclick="goV('phases')">そ の 日 ま で</button></div>
+    </div>`;
+  },
+  phases(){
+    const p = state.phase;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="count"><div class="k">YOUR SEAT IN</div><div class="v">${['ふつか','あす','今日です','いま'][Math.min(p,3)]}</div>
+      <div class="s">通知は2本だけ。それも一本刀の作法</div></div>
+      ${chapterBlock('前日 20:00', 'リマインド',
+        pushCard('前日 20:00', '明日 ' + SLOTS[state.slot].t + '、お待ちしています', '柳橋連合市場そば、藍の暖簾。お支払いは済んでいます。手ぶらでどうぞ。'), p >= 1)}
+      ${chapterBlock('当日 07:15', '本日の献立が決まりました',
+        pushCard('07:15', '今日はクエがいい一本です', '献立を差し替えました。あとは任せてほしい。— 店主') +
+        `<div class="ch-ph ph" style="background-image:url('${IMG.fish1}')"></div>`, p >= 2)}
+      ${chapterBlock('当日 その時刻', '支度は整いました',
+        `<b>あとは、握るだけ。</b><div style="margin-top:12px"><button class="btn accent" onclick="goV('arrive')">店 へ 向 か う</button></div>`, p >= 3)}
+      ${p < 3 ? demoBar('時間を進める', 'state.phase++;render()') : ''}
+    </div>`;
+  },
+  arrive(){
+    return `${sbar()}<div class="page" style="padding-top:54px">
+      ${arriveScene('ようこそ、' + esc(state.code) + ' さま', '支払い済み・手ぶらでどうぞ',
+        seatMap('rrrrrryrrrrrrrre', 'あなたの立ち位置 ｜ 全席予約') +
+        `<p class="note" style="text-align:center;margin-top:4px">今夜の十六人は、全員が約束して来た人。静かで、読める夜です。</p>`)}
+      <div class="stepnote" style="border-top:1px dashed var(--line);padding-top:12px;font-size:11px;color:var(--mute);letter-spacing:.06em;line-height:2">
+      案Bの着席風景：全席が前払い予約。<b style="color:var(--enji)">no-showゼロ・発注は前日確定・オペは朝1回。</b>体験の起伏はテイスト演出で作る。</div>
+      <div class="foot-fix"><button class="btn" onclick="state.v='home';state.phase=0;render()">最 初 か ら</button></div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

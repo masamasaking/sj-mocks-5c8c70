@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伍｜予約・決済モック（2パターン比較）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1E36;
+    --ink-2:#16294a;
+    --indigo:#1E3560;
+    --indigo-line:#2b477a;
+    --paper:#F1EEE4;
+    --paper-2:#E7E2D2;
+    --seal:#B4382C;
+    --gold:#B4924C;
+    --text:#12233f;
+    --muted:#5c6a80;
+    --paper-muted:#7d7663;
+    --font-display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+    --font-body:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--font-body);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #22406f 0%, rgba(34,64,111,0) 55%),
+      radial-gradient(900px 500px at -5% 110%, #1c2f52 0%, rgba(28,47,82,0) 60%),
+      var(--ink);
+    color:#eaf0fb;
+    min-height:100vh;
+    line-height:1.6;
+    padding:32px 20px 64px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+
+  /* ---- masthead ---- */
+  .masthead{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+  .seal{
+    width:58px;height:58px;flex:0 0 58px;border-radius:50%;
+    background:var(--seal);color:#fff;
+    display:grid;place-items:center;
+    font-family:var(--font-display);font-weight:800;font-size:30px;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.28), 0 6px 20px rgba(180,56,44,.35);
+    letter-spacing:0;
+  }
+  .masthead h1{font-family:var(--font-display);font-weight:700;font-size:26px;letter-spacing:.06em;line-height:1.2}
+  .masthead .en{font-size:11px;letter-spacing:.34em;color:#9fb2d4;text-transform:uppercase;margin-top:4px}
+  .lede{color:#b9c6de;font-size:14.5px;max-width:760px;margin:18px 0 26px;line-height:1.75}
+  .lede b{color:#fff;font-weight:700}
+
+  /* ---- pattern toggle ---- */
+  .toggle{display:flex;gap:0;background:rgba(255,255,255,.04);border:1px solid var(--indigo-line);border-radius:14px;padding:6px;max-width:640px;margin-bottom:26px}
+  .toggle button{
+    flex:1;background:transparent;border:0;cursor:pointer;color:#c7d3e8;
+    font-family:var(--font-body);font-size:14px;font-weight:700;
+    padding:12px 14px;border-radius:9px;transition:background .18s ease,color .18s ease;text-align:left;line-height:1.35
+  }
+  .toggle button .k{display:block;font-size:11.5px;font-weight:500;color:#8fa2c4;margin-top:3px}
+  .toggle button[aria-selected="true"]{background:var(--paper);color:var(--ink)}
+  .toggle button[aria-selected="true"] .k{color:var(--seal)}
+
+  /* ---- stage grid ---- */
+  .stage{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start}
+
+  /* ---- phone ---- */
+  .phone-col{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .phone{
+    width:340px;height:710px;border-radius:44px;background:#05101f;
+    padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 2px #2b3f60;
+    position:relative
+  }
+  .screen{
+    position:absolute;inset:12px;border-radius:34px;overflow:hidden;
+    background:var(--paper);color:var(--text);display:flex;flex-direction:column
+  }
+  .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#05101f;border-radius:0 0 16px 16px;z-index:20}
+
+  .s-top{padding:26px 22px 14px;background:var(--ink);color:#eaf0fb;position:relative}
+  .s-top .brand{display:flex;align-items:center;gap:9px}
+  .s-top .brand .sm-seal{width:26px;height:26px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:14px}
+  .s-top .brand span{font-family:var(--font-display);letter-spacing:.14em;font-size:14px}
+  .s-top .step{font-size:11px;color:#93a6c8;margin-top:14px;letter-spacing:.08em}
+  .s-top h2{font-family:var(--font-display);font-weight:600;font-size:20px;margin-top:5px;letter-spacing:.02em}
+
+  .s-body{flex:1;overflow-y:auto;padding:20px 22px 16px}
+  .s-body::-webkit-scrollbar{width:0}
+
+  .weather{display:flex;align-items:center;gap:10px;background:var(--paper-2);border-radius:12px;padding:10px 13px;font-size:12.5px;color:var(--paper-muted);margin-bottom:16px}
+  .weather .ic{font-size:18px}
+  .weather b{color:var(--text);font-weight:700}
+
+  .slot{border:1px solid #d9d3c2;background:#fbf9f2;border-radius:13px;padding:13px 15px;margin-bottom:11px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .slot:hover{border-color:var(--gold)}
+  .slot.sel{border-color:var(--seal);box-shadow:0 0 0 2px rgba(180,56,44,.16)}
+  .slot .t{font-weight:700;font-size:14.5px}
+  .slot .sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .slot .price{font-family:var(--font-display);font-weight:700;font-size:16px;text-align:right}
+  .slot .price .lock{font-size:10px;color:var(--seal);display:block;font-family:var(--font-body);font-weight:700;letter-spacing:.04em}
+  .slot .price.tbd{color:var(--paper-muted);font-size:22px}
+  .slot .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;background:var(--gold);color:#fff;border-radius:20px;padding:1px 8px;margin-top:4px}
+  .slot .badge.early{background:#3f7a54}
+
+  .card-lg{background:#fbf9f2;border:1px solid #d9d3c2;border-radius:15px;padding:18px;margin-bottom:14px}
+  .price-hero{text-align:center;padding:8px 0 4px}
+  .price-hero .amt{font-family:var(--font-display);font-weight:800;font-size:44px;letter-spacing:.01em;color:var(--ink)}
+  .price-hero .amt .yen{font-size:22px;vertical-align:2px;margin-right:1px}
+  .price-hero .cap{font-size:12px;color:var(--muted);margin-top:2px}
+  .price-hero .qmark{font-family:var(--font-display);font-weight:800;font-size:52px;color:var(--gold)}
+  .lockchip{display:inline-flex;align-items:center;gap:5px;background:rgba(180,56,44,.1);color:var(--seal);font-size:11px;font-weight:700;border-radius:20px;padding:4px 11px;margin-top:8px}
+
+  .rows{margin-top:6px}
+  .row{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-top:1px dashed #d9d3c2;color:var(--muted)}
+  .row:first-child{border-top:0}
+  .row b{color:var(--text);font-weight:700}
+  .row .up{color:var(--seal)}
+  .row .down{color:#3f7a54}
+
+  .neta{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #e6e0cf;font-size:13px}
+  .neta:last-child{border-bottom:0}
+  .neta .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 7px}
+  .neta .nm{font-weight:700}
+  .neta .og{font-size:11px;color:var(--muted)}
+  .neta .tag{margin-left:auto;font-size:10px;font-weight:700;color:var(--seal);background:rgba(180,56,44,.1);border-radius:20px;padding:1px 8px}
+
+  .note{font-size:12px;color:var(--muted);background:var(--paper-2);border-left:3px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0;margin-top:4px;line-height:1.65}
+
+  .pay-field{background:#fbf9f2;border:1px solid #d9d3c2;border-radius:11px;padding:12px 14px;margin-bottom:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+  .pay-field b{color:var(--text)}
+
+  .stamp-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px}
+  .stamp{width:118px;height:118px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:56px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.32);margin-bottom:22px;transform:rotate(-8deg)}
+  .stamp-wrap h3{font-family:var(--font-display);font-size:21px;font-weight:700;margin-bottom:8px}
+  .stamp-wrap p{font-size:13px;color:var(--muted);line-height:1.7}
+
+  .s-foot{padding:14px 20px 20px;background:var(--paper);border-top:1px solid var(--paper-2)}
+  .btn{display:block;width:100%;border:0;cursor:pointer;border-radius:12px;padding:15px;font-family:var(--font-body);font-weight:700;font-size:14.5px;letter-spacing:.02em;transition:transform .12s,filter .15s}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{filter:brightness(1.15)}
+  .btn-seal{background:var(--seal);color:#fff}
+  .btn-seal:hover{filter:brightness(1.08)}
+  .btn-ghost{background:transparent;color:var(--muted);font-size:12.5px;padding:9px;font-weight:500}
+
+  .dots{display:flex;gap:6px;justify-content:center}
+  .dots i{width:6px;height:6px;border-radius:50%;background:#3a527d;transition:background .2s,width .2s}
+  .dots i.on{background:var(--paper);width:16px;border-radius:6px}
+
+  .fade{animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---- discussion panel ---- */
+  .panel{background:rgba(255,255,255,.035);border:1px solid var(--indigo-line);border-radius:20px;padding:28px 30px}
+  .panel .eyebrow{font-size:11px;letter-spacing:.28em;color:var(--seal);text-transform:uppercase;font-weight:700}
+  .panel h3{font-family:var(--font-display);font-size:22px;font-weight:700;margin:8px 0 4px;letter-spacing:.02em}
+  .panel .concept{color:#c7d3e8;font-size:14px;line-height:1.75;margin-bottom:22px}
+  .panel .concept b{color:#fff}
+
+  .col2{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;margin-bottom:8px}
+  .block h4{font-size:12.5px;letter-spacing:.06em;color:#8fa2c4;font-weight:700;margin-bottom:11px;padding-bottom:8px;border-bottom:1px solid var(--indigo-line)}
+  .block ul{list-style:none}
+  .block li{position:relative;padding-left:18px;font-size:13.5px;color:#dbe4f3;margin-bottom:9px;line-height:1.6}
+  .block li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .block li.warn::before{background:var(--seal)}
+  .block li b{color:#fff}
+  .block li .mini{display:block;font-size:11.5px;color:#8fa2c4;margin-top:1px}
+
+  .win{margin-top:22px;padding:16px 18px;background:rgba(180,146,76,.1);border:1px solid rgba(180,146,76,.35);border-radius:14px}
+  .win .lbl{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700;text-transform:uppercase}
+  .win p{font-size:14px;color:#f0e9d6;margin-top:6px;line-height:1.7}
+
+  .shared{margin-top:34px;padding-top:26px;border-top:1px solid var(--indigo-line)}
+  .shared h3{font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:16px}
+  .shared .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tile{background:rgba(255,255,255,.04);border:1px solid var(--indigo-line);border-radius:14px;padding:15px 16px}
+  .tile .n{font-family:var(--font-display);color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.1em}
+  .tile h5{font-size:14px;margin:6px 0 5px;color:#fff}
+  .tile p{font-size:12.5px;color:#a9b8d4;line-height:1.6}
+
+  .questions{margin-top:30px;padding:24px 26px;background:linear-gradient(180deg,rgba(180,56,44,.14),rgba(180,56,44,.05));border:1px solid rgba(180,56,44,.4);border-radius:18px}
+  .questions .lbl{font-size:11px;letter-spacing:.2em;color:#f0b3aa;font-weight:700;text-transform:uppercase}
+  .questions h3{font-family:var(--font-display);font-size:19px;font-weight:700;margin:8px 0 14px;color:#fff}
+  .questions ol{list-style:none;counter-reset:q}
+  .questions li{counter-increment:q;position:relative;padding-left:34px;font-size:14px;color:#f3e6e2;margin-bottom:13px;line-height:1.65}
+  .questions li::before{content:counter(q);position:absolute;left:0;top:-1px;width:23px;height:23px;border-radius:50%;background:var(--seal);color:#fff;font-family:var(--font-display);font-weight:700;font-size:12px;display:grid;place-items:center}
+  .questions li b{color:#fff}
+
+  .footnote{margin-top:26px;font-size:12px;color:#7286a8;line-height:1.7}
+
+  @media(max-width:920px){
+    .stage{grid-template-columns:1fr;gap:32px}
+    .phone-col{order:-1}
+    .col2{grid-template-columns:1fr}
+    .shared .grid{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .fade{animation:none}
+    .btn:active{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="seal">伍</div>
+    <div>
+      <h1>伍り寿し ｜ 予約・決済モック</h1>
+      <div class="en">Gori Sushi · Reservation & Payment · Concept Mock</div>
+    </div>
+  </div>
+
+  <p class="lede">
+    ダイナミックプライシングの「価格を動かす変数」は、確定するタイミングがバラバラ。<b>予約状況と天気は事前に読める／仕入れは当日にしか分からない</b>。この差が決済の形を決めます。決め打ちせず、<b>2つの世界観</b>を並べて触って、かっちゃんと発散するための叩き台です。上のタブで切り替えてください。
+  </p>
+
+  <div class="toggle" role="tablist" aria-label="価格パターン">
+    <button role="tab" id="tabA" aria-selected="true" onclick="setPattern('A')">
+      A｜価格ロック・前払い型
+      <span class="k">予測型DP（予約状況 × 天気で事前確定）</span>
+    </button>
+    <button role="tab" id="tabB" aria-selected="false" onclick="setPattern('B')">
+      B｜当日精算・相場型
+      <span class="k">相場型DP（その日の海で価格が決まる）</span>
+    </button>
+  </div>
+
+  <div class="stage">
+    <!-- PHONE -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen" id="screen"></div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <!-- DISCUSSION PANEL -->
+    <div class="panel" id="panel"></div>
+  </div>
+
+  <!-- SHARED + QUESTIONS (static) -->
+  <div class="wrap" style="margin-top:36px">
+    <div class="shared">
+      <h3>両パターン共通で要りそうな土台</h3>
+      <div class="grid">
+        <div class="tile"><div class="n">壱</div><h5>枠・席・人数管理</h5><p>時間帯 × カウンター席数。立ち食いなので回転前提。ここはどちらでも必須。</p></div>
+        <div class="tile"><div class="n">弐</div><h5>多言語・インバウンド</h5><p>UI英語対応と海外カード。一見の外国人が"URLで予約"できる導線。</p></div>
+        <div class="tile"><div class="n">参</div><h5>ゴリさんの当日ビュー</h5><p>今日の予約リストと組数が一目で分かる。握りに集中できる状態をつくる。</p></div>
+      </div>
+    </div>
+
+    <div class="questions">
+      <div class="lbl">かっちゃんと詰めたい問い</div>
+      <h3>この2つのどこで揉むか</h3>
+      <ol>
+        <li><b>「価格が動く」を体験の主役にするか、裏方にするか。</b> Aは価格を確定させて安心を売る／Bは価格の揺らぎそのものを"一期一会"として売る。ブランドのどっちが伍らしいか。</li>
+        <li><b>前払いのハードルを誰に課すか。</b> インバウンドは前払い歓迎、国内一見は重い。初回/海外はA・常連はB、のハイブリッドはアリか。</li>
+        <li><b>仕入れの不確実性を、価格・中身・在庫のどれで吸収するか。</b> Bは当日入荷入力の運用が回るかが肝。ゴリさんの手が止まらないか。</li>
+        <li><b>マリンテック（11月）で"見せる"のはどっちか。</b> 技術デモとして映えるのは相場型B、実運用に落ちるのは前払いA。出展台本と実装計画を分けて考える。</li>
+      </ol>
+    </div>
+
+    <p class="footnote">
+      ※ これは仕様確定物ではなく、発散・議論用のモックです。数字・ネタ・コピーは全て仮。触った上で「この体験なら、この要件が要る／要らない」を洗い出し、要求定義に落としていく前提。PM：正輝／初期の価格判断：ゴリさん手動 → 将来AI。
+    </p>
+  </div>
+
+</div>
+
+<script>
+const DATA = {
+  A: {
+    screens: [
+      {
+        step:"STEP 1 / 4 ・ 日時をえらぶ",
+        title:"席をえらぶ",
+        body:`
+          <div class="weather"><span class="ic">☀️</span><div>5/28（水）<b>晴れ予報・入荷good</b>。早い時間ほどお得です。</div></div>
+          <div class="slot" onclick="pick(this)"><div><div class="t">17:30 アーリー</div><div class="sub">残り3席 <span class="badge early">早割</span></div></div><div class="price">¥7,800<span class="lock">🔒 確定価格</span></div></div>
+          <div class="slot sel" onclick="pick(this)"><div><div class="t">19:00 ピーク</div><div class="sub">残り2席 <span class="badge">人気</span></div></div><div class="price">¥9,800<span class="lock">🔒 確定価格</span></div></div>
+          <div class="slot" onclick="pick(this)"><div><div class="t">20:30 レイト</div><div class="sub">残り5席</div></div><div class="price">¥8,600<span class="lock">🔒 確定価格</span></div></div>
+          <p class="note">価格は<b>予約状況と天気予報</b>から先に確定。当日は動きません。早く・空いてる枠ほど安い、航空券に近い考え方。</p>
+        `,
+        cta:"この席で進む（19:00 ¥9,800）"
+      },
+      {
+        step:"STEP 2 / 4 ・ 内容と価格",
+        title:"本日のおまかせ",
+        body:`
+          <div class="card-lg">
+            <div class="price-hero">
+              <div class="amt"><span class="yen">¥</span>9,800</div>
+              <div class="cap">おまかせ 15貫 ・ 5/28 19:00</div>
+              <div class="lockchip">🔒 予約時点で価格ロック</div>
+            </div>
+            <div class="rows">
+              <div class="row"><span>ベース価格</span><b>¥8,500</b></div>
+              <div class="row"><span>ピーク時間帯</span><b class="up">+¥800</b></div>
+              <div class="row"><span>残席わずか</span><b class="up">+¥500</b></div>
+            </div>
+          </div>
+          <p class="note">仕入れの当たり外れは<b>価格ではなく"その日の握りの中身"</b>で表現。「今日は何が出るかはお楽しみ」を体験価値にする。</p>
+        `,
+        cta:"この内容で予約する"
+      },
+      {
+        step:"STEP 3 / 4 ・ お支払い",
+        title:"事前にお支払い",
+        body:`
+          <div class="pay-field"><span>お支払い金額</span><b>¥9,800</b></div>
+          <div class="pay-field"><span>カード</span><b>•••• 4242</b></div>
+          <div class="pay-field"><span>言語 / 通貨</span><b>日本語 / JPY</b></div>
+          <p class="note"><b>キャンセルポリシー：</b>前日まで全額返金・当日50%・無連絡不来店100%。前払いなので当日は"握るだけ"、無断キャンセルの取りこぼしを防げる。</p>
+        `,
+        cta:"¥9,800 を支払って予約を確定"
+      },
+      {
+        step:"STEP 4 / 4",
+        title:"",
+        stamp:true,
+        h3:"予約が確定しました",
+        p:"5/28（水）19:00 ・ おまかせ ¥9,800（お支払い済）。当日は手ぶらでお越しください。<br>予約確認とアクセスをメールにお送りしました。",
+        cta:"最初にもどる"
+      }
+    ],
+    panel:{
+      eyebrow:"Pattern A",
+      title:"価格ロック・前払い型",
+      concept:"<b>読める変数（予約状況・天気）だけで事前に価格を確定</b>し、予約時に前払い。当日は価格が動かない。安心と予測可能性を売る、Tock / Omakase 系に近い王道。",
+      need:[
+        {t:"価格ロック算定ロジック",m:"時間帯ベース × 残席 × 天気予報。初期はゴリさんが朝に区分価格をセット＋残席ルールだけ半自動"},
+        {t:"前払い決済 + 返金/キャンセル規定",m:"海外カード対応。返金条件の明示が必須"},
+        {t:"天気予報API連携",m:"予報を価格の入力に。数日前から精度が上がる前提の設計"},
+        {t:"ノーショー管理",m:"前払いで実質防げる。取りこぼし最小化"}
+      ],
+      warn:[
+        {t:"前払いの心理的ハードル",m:"国内の一見・リピーターには重い。ハイブリッド検討の余地"},
+        {t:"仕入れ変動を価格に出せない",m:"良いネタが入っても即「値上げ」はできない設計"}
+      ],
+      win:"当日オペが「握るだけ」に。DP＝オペレーション解放ツール、という当初の狙いと完全に一致。"
+    }
+  },
+  B: {
+    screens: [
+      {
+        step:"STEP 1 / 4 ・ 日時をえらぶ",
+        title:"席をおさえる",
+        body:`
+          <div class="weather"><span class="ic">🌊</span><div>価格は<b>当日の入荷しだい</b>。まずは席だけおさえます。</div></div>
+          <div class="slot" onclick="pick(this)"><div><div class="t">17:30 アーリー</div><div class="sub">残り3席</div></div><div class="price tbd">?</div></div>
+          <div class="slot sel" onclick="pick(this)"><div><div class="t">19:00 ピーク</div><div class="sub">残り2席</div></div><div class="price tbd">?</div></div>
+          <div class="slot" onclick="pick(this)"><div><div class="t">20:30 レイト</div><div class="sub">残り5席</div></div><div class="price tbd">?</div></div>
+          <p class="note">その日の海で獲れたもので握るから、<b>価格は前もって決まりません</b>。目安 ¥8,000〜¥12,000。相場が主役の"一期一会"型。</p>
+        `,
+        cta:"この席をおさえる（19:00）"
+      },
+      {
+        step:"STEP 2 / 4 ・ 席の確保",
+        title:"席をキープ",
+        body:`
+          <div class="card-lg">
+            <div class="price-hero">
+              <div class="qmark">?</div>
+              <div class="cap">価格は当日確定 ・ 目安 ¥8,000〜¥12,000</div>
+            </div>
+          </div>
+          <div class="pay-field"><span>お席の確保</span><b>デポジット ¥1,000</b></div>
+          <div class="pay-field"><span>カード（当日精算用に登録）</span><b>•••• 4242</b></div>
+          <p class="note">デポジットで枠を確保（当日の会計に充当）。<b>「いくらになるか分からない不安」をどうケアするか</b>が、この型のいちばんの論点。目安レンジの見せ方が肝。</p>
+        `,
+        cta:"¥1,000 で席をおさえる"
+      },
+      {
+        step:"当日 ・ 本日の入荷が公開",
+        title:"本日の海",
+        body:`
+          <div class="weather"><span class="ic">🎣</span><div><b>5/28 朝・糸島直送</b>。ゴリさんが今朝えらんだネタです。</div></div>
+          <div class="neta"><span class="dot"></span><div><span class="nm">クエ</span> <span class="og">糸島・一本釣り</span></div><span class="tag">本日の主役</span></div>
+          <div class="neta"><span class="dot"></span><div><span class="nm">ケンサキイカ</span> <span class="og">呼子</span></div></div>
+          <div class="neta"><span class="dot"></span><div><span class="nm">アカムツ</span> <span class="og">長崎・壱岐</span></div><span class="tag">希少</span></div>
+          <div class="neta"><span class="dot"></span><div><span class="nm">未利用魚（本日）</span> <span class="og">定置網</span></div><span class="tag">伍の一手</span></div>
+          <div class="card-lg" style="margin-top:16px">
+            <div class="price-hero" style="padding-bottom:0">
+              <div class="amt"><span class="yen">¥</span>10,400</div>
+              <div class="cap">本日のおまかせ ・ 確定</div>
+            </div>
+          </div>
+          <p class="note">当日の入荷をゴリさんが入力 → 価格が確定。良いネタが入った日は正直に価格へ反映。<b>相場のライブ感がそのまま商品</b>。</p>
+        `,
+        cta:"内容を確認して来店へ"
+      },
+      {
+        step:"来店 ・ お会計",
+        title:"",
+        stamp:true,
+        h3:"ごちそうさまでした",
+        p:"本日のおまかせ ¥10,400（デポジット ¥1,000 充当・残 ¥9,400 決済済）。<br>今日のクエ、いい一本でした。次は何が入るか、それもまた。",
+        cta:"最初にもどる"
+      }
+    ],
+    panel:{
+      eyebrow:"Pattern B",
+      title:"当日精算・相場型",
+      concept:"席だけ先におさえ、<b>当日の入荷で価格と中身が決まる</b>。仕入れの不確実性を「一期一会」の魅力に転換する。相場の揺らぎそのものを商品にする挑戦型。",
+      need:[
+        {t:"当日入荷 入力UI（ゴリさん）",m:"朝の仕入れをサッと入力→価格確定。ここの運用が回るかが生命線"},
+        {t:"当日価格の提示・通知",m:"確定価格を予約者へプッシュ。来店前に納得を取る導線"},
+        {t:"席のみ予約 → 当日決済",m:"価格未確定でも席を取れる導線。事前カード登録 or 店頭決済"},
+        {t:"期待値コントロール",m:"目安レンジ表示・過去実績の見せ方で「不安」を「わくわく」に変える"}
+      ],
+      warn:[
+        {t:"価格が読めない不安",m:"予算重視層・接待利用は取りこぼしやすい"},
+        {t:"当日オペ負荷",m:"入荷入力と価格判断が握りの時間を削るリスク"}
+      ],
+      win:"漁師直買い＝伍の勝ち筋そのものを、そのまま体験に。マリンテック/スシテックの技術デモとして最も映える。"
+    }
+  }
+};
+
+let state = { pattern:'A', step:0 };
+
+function render(){
+  const p = DATA[state.pattern];
+  const sc = p.screens[state.step];
+  const scr = document.getElementById('screen');
+
+  let bodyHtml;
+  if(sc.stamp){
+    bodyHtml = `
+      <div class="s-top"><div class="brand"><div class="sm-seal">伍</div><span>GORI</span></div><div class="step">${sc.step}</div></div>
+      <div class="s-body"><div class="stamp-wrap"><div class="stamp">伍</div><h3>${sc.h3}</h3><p>${sc.p}</p></div></div>
+      <div class="s-foot"><button class="btn btn-ghost" onclick="reset()">${sc.cta}</button></div>`;
+  } else {
+    const isLast = state.step === p.screens.length-1;
+    const btnClass = state.pattern==='B' ? 'btn-seal' : 'btn-primary';
+    bodyHtml = `
+      <div class="s-top"><div class="brand"><div class="sm-seal">伍</div><span>GORI</span></div><div class="step">${sc.step}</div><h2>${sc.title}</h2></div>
+      <div class="s-body">${sc.body}</div>
+      <div class="s-foot"><button class="btn ${btnClass}" onclick="next()">${sc.cta}</button>${state.step>0?'<button class="btn btn-ghost" onclick="prev()">もどる</button>':''}</div>`;
+  }
+  scr.className = 'screen fade';
+  scr.innerHTML = bodyHtml;
+  // force reflow to replay animation
+  void scr.offsetWidth;
+
+  // dots
+  const dots = document.getElementById('dots');
+  dots.innerHTML = p.screens.map((_,i)=>`<i class="${i===state.step?'on':''}"></i>`).join('');
+
+  // panel
+  const pn = p.panel;
+  document.getElementById('panel').innerHTML = `
+    <div class="eyebrow">${pn.eyebrow}</div>
+    <h3>${pn.title}</h3>
+    <p class="concept">${pn.concept}</p>
+    <div class="col2">
+      <div class="block"><h4>この体験だと要る要件</h4><ul>${pn.need.map(x=>`<li><b>${x.t}</b><span class="mini">${x.m}</span></li>`).join('')}</ul></div>
+      <div class="block"><h4>ひっかかる点・論点</h4><ul>${pn.warn.map(x=>`<li class="warn"><b>${x.t}</b><span class="mini">${x.m}</span></li>`).join('')}</ul></div>
+    </div>
+    <div class="win"><div class="lbl">伍の勝ち筋との接続</div><p>${pn.win}</p></div>`;
+}
+
+function setPattern(pt){
+  state.pattern = pt; state.step = 0;
+  document.getElementById('tabA').setAttribute('aria-selected', pt==='A');
+  document.getElementById('tabB').setAttribute('aria-selected', pt==='B');
+  render();
+}
+function next(){ const max=DATA[state.pattern].screens.length-1; if(state.step<max){state.step++;render();} }
+function prev(){ if(state.step>0){state.step--;render();} }
+function reset(){ state.step=0; render(); }
+function pick(el){ el.parentNode.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel')); el.classList.add('sel'); }
+
+render();
+</script>
+</body>
+</html>

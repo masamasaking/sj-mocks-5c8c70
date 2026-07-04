@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案6 相場｜伍り寿し 方向性パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F0EA;--ink:#191611;--enji:#8E1F2F;--line:#D4CFC2;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);background-image:var(--grain);color:var(--ink);
+  font-family:"IBM Plex Mono","Apple SD Gothic Neo","Noto Sans KR",monospace;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:60px 18px 80px}
+.lsw{position:fixed;top:12px;right:12px;z-index:40;display:flex;border:1px solid var(--ink);background:var(--paper)}
+.lsw button{background:transparent;border:0;cursor:pointer;color:var(--ink);
+  font-family:inherit;font-size:11.5px;letter-spacing:.06em;padding:8px 13px;min-width:44px}
+.lsw button.on{background:var(--ink);color:var(--paper)}
+
+.ticker{display:flex;gap:14px 22px;flex-wrap:wrap;border-top:2.5px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:10px 2px;font-size:10.5px;letter-spacing:.08em}
+.ticker span b{color:var(--enji)}
+
+.head{margin:36px 0 8px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.head h1{font-family:"Helvetica Neue",Helvetica,sans-serif;font-weight:400;font-size:clamp(34px,8.6vw,74px);letter-spacing:-0.01em;line-height:1}
+.head .jp{font-family:"Shippori Mincho","Apple SD Gothic Neo","Noto Sans KR",serif;font-size:12px;letter-spacing:.32em;margin-bottom:8px}
+.stamp{font-family:"Shippori Mincho","Apple SD Gothic Neo","Noto Sans KR",serif;font-size:11px;color:var(--enji);border:1.5px solid var(--enji);
+  border-radius:50%;width:68px;height:68px;flex:0 0 68px;display:grid;place-items:center;text-align:center;line-height:1.5;transform:rotate(7deg)}
+
+.tscroll{overflow-x:auto;margin-top:26px;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:520px;border-collapse:collapse;font-size:12.5px}
+th{font-size:9.5px;letter-spacing:.18em;text-align:left;color:#7d776a;border-bottom:1.5px solid var(--ink);padding:8px 10px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:12px 10px;letter-spacing:.02em;white-space:nowrap}
+td.jp{font-family:"Shippori Mincho","Apple SD Gothic Neo","Noto Sans KR",serif;font-size:14px;font-weight:600;letter-spacing:.08em}
+td .bar{display:inline-block;height:9px;background:var(--ink);vertical-align:middle}
+td.up{color:var(--enji);font-weight:600}
+tr.star td{background:rgba(142,31,47,.05)}
+
+.idx{margin-top:34px;display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:720px){.idx{grid-template-columns:1.5fr 1fr;gap:30px}}
+.idx .box{border:1.5px solid var(--ink);padding:20px 18px 16px}
+.idx .k{font-size:9.5px;letter-spacing:.2em;color:#7d776a}
+.idx .v{font-family:"Shippori Mincho",serif;font-size:clamp(32px,9vw,46px);font-weight:700;margin-top:8px;letter-spacing:.02em}
+.idx .v small{font-size:13px;color:#7d776a;letter-spacing:.12em}
+.idx .note{font-size:11px;color:#7d776a;margin-top:10px;line-height:1.9;letter-spacing:.02em}
+.slots{display:flex;gap:0;margin-top:14px;border:1.5px solid var(--ink)}
+.slot{flex:1;padding:13px 4px;text-align:center;cursor:pointer;border-right:1px solid var(--line);font-size:11.5px;min-height:58px}
+.slot:last-child{border-right:0}
+.slot b{display:block;font-size:15px;letter-spacing:.04em}
+.slot small{color:#7d776a;font-size:9.5px;letter-spacing:.08em}
+.slot.sel{background:var(--ink);color:var(--paper)}
+.slot.sel small{color:#b9b2a2}
+.cta{margin-top:16px;display:block;width:100%;background:var(--enji);color:#F2F0EA;border:0;cursor:pointer;
+  font-family:"Shippori Mincho","Apple SD Gothic Neo","Noto Sans KR",serif;font-size:14px;letter-spacing:.22em;padding:17px 8px}
+.cta:hover{filter:brightness(1.12)}
+.foot{margin-top:30px;font-size:10px;color:#7d776a;letter-spacing:.08em;line-height:2}
+.concept{position:fixed;left:12px;bottom:12px;background:var(--ink);color:var(--paper);
+  font-size:10px;letter-spacing:.12em;padding:6px 11px;font-family:"Shippori Mincho",serif;z-index:30;max-width:70vw}
+</style>
+</head>
+<body>
+<nav class="lsw">
+  <button data-l="ja" class="on" onclick="setL('ja')">日</button>
+  <button data-l="en" onclick="setL('en')">EN</button>
+  <button data-l="ko" onclick="setL('ko')">한</button>
+</nav>
+
+<div class="wrap">
+  <div class="ticker">
+    <span data-i="tk1">玄界灘 <b>中潮</b></span><span data-i="tk2">気温 <b>31.2°</b></span><span data-i="tk3">水温 <b>24.8°</b></span>
+    <span data-i="tk4">風 <b>北北西 3m</b></span><span data-i="tk5">小呂島発 <b>05:40</b></span><span data-i="tk6">柳橋着 <b>07:15</b></span>
+  </div>
+
+  <div class="head">
+    <div>
+      <div class="jp" data-i="jp">本日の水揚げ・相場表</div>
+      <h1>THE CATCH INDEX</h1>
+    </div>
+    <div class="stamp" data-i="stamp">相場<br>公開</div>
+  </div>
+
+  <div class="tscroll">
+  <table>
+    <thead><tr><th data-i="h1">銘柄</th><th data-i="h2">産地</th><th data-i="h3">水揚げ</th><th data-i="h4">肥え</th><th data-i="h5">評価</th></tr></thead>
+    <tbody>
+      <tr class="star">
+        <td class="jp" data-i="r1">クエ</td><td data-i="r1f">糸島・一本釣り</td><td>4.2kg</td>
+        <td><span class="bar" style="width:86px"></span></td><td class="up" data-i="r1e">▲ 主役</td>
+      </tr>
+      <tr>
+        <td class="jp" data-i="r2">ケンサキイカ</td><td data-i="r2f">呼子</td><td data-i="r2v">18杯</td>
+        <td><span class="bar" style="width:64px"></span></td><td data-i="r2e">― 安定</td>
+      </tr>
+      <tr>
+        <td class="jp" data-i="r3">煮穴子</td><td data-i="r3f">対馬</td><td data-i="r3v">22本</td>
+        <td><span class="bar" style="width:72px"></span></td><td data-i="r3e">― 看板</td>
+      </tr>
+      <tr class="star">
+        <td class="jp" data-i="r4">アカムツ</td><td data-i="r4f">壱岐</td><td data-i="r4v">3尾</td>
+        <td><span class="bar" style="width:92px"></span></td><td class="up" data-i="r4e">▲ 希少</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="idx">
+    <div class="box">
+      <div class="k" data-i="idxK">TONIGHT'S OMAKASE INDEX ｜ 本日のおまかせ指数</div>
+      <div class="v">¥8,800 <small data-i="idxT">確定 16:00</small></div>
+      <p class="note" data-i="idxNote">今夜の値は、水揚げ・肥え・残席から算出。数字の根拠はこの表のとおり全部見せます。良い魚が入った日は正直に上がり、そうでない日は正直に下がります。</p>
+    </div>
+    <div class="box">
+      <div class="k" data-i="seatK">SEATS ｜ 席</div>
+      <div class="slots">
+        <div class="slot" onclick="pick(this)"><b>18:00</b><small data-i="s1z">残8</small></div>
+        <div class="slot sel" onclick="pick(this)"><b>19:00</b><small data-i="s2z">残4</small></div>
+        <div class="slot" onclick="pick(this)"><b>20:00</b><small data-i="s3z">残12</small></div>
+      </div>
+      <button class="cta" data-i="cta">この指数で席を取る</button>
+    </div>
+  </div>
+
+  <p class="foot" data-i="foot">※ 相場は毎夕16:00に確定し、以後は動きません。予約後の値上がりはありません。<br>GORIZUSHI CATCH INDEX — HONEST PRICE, STRAIGHT FROM THE GENKAI SEA.</p>
+</div>
+<div class="concept">案6 相場｜値決めの根拠を全部見せる市場データの世界（B型と相性）</div>
+<script>
+const DICT = {
+  ja: {
+    tk1: '玄界灘 <b>中潮</b>', tk2: '気温 <b>31.2°</b>', tk3: '水温 <b>24.8°</b>', tk4: '風 <b>北北西 3m</b>', tk5: '小呂島発 <b>05:40</b>', tk6: '柳橋着 <b>07:15</b>',
+    jp: '本日の水揚げ・相場表', stamp: '相場<br>公開',
+    h1: '銘柄', h2: '産地', h3: '水揚げ', h4: '肥え', h5: '評価',
+    r1: 'クエ', r1f: '糸島・一本釣り', r1e: '▲ 主役',
+    r2: 'ケンサキイカ', r2f: '呼子', r2v: '18杯', r2e: '― 安定',
+    r3: '煮穴子', r3f: '対馬', r3v: '22本', r3e: '― 看板',
+    r4: 'アカムツ', r4f: '壱岐', r4v: '3尾', r4e: '▲ 希少',
+    idxK: "TONIGHT'S OMAKASE INDEX ｜ 本日のおまかせ指数", idxT: '確定 16:00',
+    idxNote: '今夜の値は、水揚げ・肥え・残席から算出。数字の根拠はこの表のとおり全部見せます。良い魚が入った日は正直に上がり、そうでない日は正直に下がります。',
+    seatK: 'SEATS ｜ 席', s1z: '残8', s2z: '残4', s3z: '残12',
+    cta: 'この指数で席を取る',
+    foot: '※ 相場は毎夕16:00に確定し、以後は動きません。予約後の値上がりはありません。<br>GORIZUSHI CATCH INDEX — HONEST PRICE, STRAIGHT FROM THE GENKAI SEA.'
+  },
+  en: {
+    tk1: 'GENKAI SEA <b>MID TIDE</b>', tk2: 'AIR <b>31.2°</b>', tk3: 'WATER <b>24.8°</b>', tk4: 'WIND <b>NNW 3m</b>', tk5: 'KORO IS. DEP <b>05:40</b>', tk6: 'YANAGIBASHI ARR <b>07:15</b>',
+    jp: "TODAY'S LANDING & MARKET RATES", stamp: 'OPEN<br>BOOK',
+    h1: 'FISH', h2: 'ORIGIN', h3: 'LANDED', h4: 'CONDITION', h5: 'CALL',
+    r1: 'Kue grouper', r1f: 'Itoshima, line-caught', r1e: '▲ STAR',
+    r2: 'Swordtip squid', r2f: 'Yobuko', r2v: '18 pcs', r2e: '― steady',
+    r3: 'Simmered anago', r3f: 'Tsushima', r3v: '22 pcs', r3e: '― signature',
+    r4: 'Rosy seabass', r4f: 'Iki', r4v: '3 pcs', r4e: '▲ RARE',
+    idxK: "TONIGHT'S OMAKASE INDEX", idxT: 'fixed 16:00',
+    idxNote: "Tonight's price is computed from the landing, condition and remaining seats — the full basis is the table above. Good fish honestly raises it; a slow day honestly lowers it.",
+    seatK: 'SEATS', s1z: '8 left', s2z: '4 left', s3z: '12 left',
+    cta: 'BOOK AT THIS INDEX',
+    foot: '* The rate is fixed at 16:00 daily and never moves after. No increase after booking.<br>GORIZUSHI CATCH INDEX — HONEST PRICE, STRAIGHT FROM THE GENKAI SEA.'
+  },
+  ko: {
+    tk1: '겐카이나다 <b>중조</b>', tk2: '기온 <b>31.2°</b>', tk3: '수온 <b>24.8°</b>', tk4: '바람 <b>북북서 3m</b>', tk5: '코로섬 출발 <b>05:40</b>', tk6: '야나기바시 도착 <b>07:15</b>',
+    jp: '오늘의 수확 · 시세표', stamp: '시세<br>공개',
+    h1: '어종', h2: '산지', h3: '어획', h4: '상태', h5: '평가',
+    r1: '자바리', r1f: '이토시마 · 외줄낚시', r1e: '▲ 주역',
+    r2: '한치', r2f: '요부코', r2v: '18마리', r2e: '― 안정',
+    r3: '아나고 조림', r3f: '쓰시마', r3v: '22마리', r3e: '― 간판',
+    r4: '금태', r4f: '이키', r4v: '3마리', r4e: '▲ 희소',
+    idxK: '오늘 밤 오마카세 지수', idxT: '16:00 확정',
+    idxNote: '오늘 밤 가격은 어획량 · 상태 · 잔여석으로 산출합니다. 근거는 위 표 그대로 전부 공개. 좋은 생선이 들어온 날은 정직하게 오르고, 아닌 날은 정직하게 내립니다.',
+    seatK: '좌석', s1z: '8석', s2z: '4석', s3z: '12석',
+    cta: '이 지수로 예약하기',
+    foot: '* 시세는 매일 16:00에 확정되며 이후 변동 없음. 예약 후 인상 없음.<br>GORIZUSHI CATCH INDEX — HONEST PRICE, STRAIGHT FROM THE GENKAI SEA.'
+  }
+};
+let L = localStorage.getItem('gz_lang') || 'ja';
+function setL(l){ localStorage.setItem('gz_lang', l); L = l; applyL(); }
+function applyL(){
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const v = DICT[L][el.dataset.i];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('.lsw button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+}
+function pick(el){
+  el.parentNode.querySelectorAll('.slot').forEach(s => s.classList.remove('sel'));
+  el.classList.add('sel');
+}
+applyL();
+</script>
+</body>
+</html>

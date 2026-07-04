@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>伍り寿し｜ジャーニー 一本の映画 — シネマティック</title>
+<meta name="theme-color" content="#0A0A0A">
+<link rel="stylesheet" href="../v3_nothotel/style.css">
+<style>
+/* 映画ジャーニー専用 */
+.slate{font-size:9px;letter-spacing:.4em;color:var(--dim);border:1px solid var(--hair);display:inline-block;padding:5px 12px;margin-bottom:14px}
+.endroll-wrap{height:380px;overflow:hidden;position:relative;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-top:16px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+.endroll{position:absolute;left:0;right:0;text-align:center;animation:roll 26s linear infinite}
+@keyframes roll{from{transform:translateY(380px)}to{transform:translateY(-100%)}}
+.endroll .rk{font-size:8.5px;letter-spacing:.44em;color:var(--dim);margin-top:26px}
+.endroll .rv{font-size:15px;font-weight:400;letter-spacing:.14em;margin-top:6px}
+.endroll .rv small{display:block;font-size:9px;color:var(--dim);letter-spacing:.24em;margin-top:2px}
+.endroll .fin{font-size:20px;font-weight:200;letter-spacing:.6em;margin:40px 0 60px}
+.premiere{border:1px solid var(--fg);padding:16px;text-align:center;margin-top:14px}
+.premiere .pk{font-size:8.5px;letter-spacing:.44em;color:var(--dim)}
+.premiere .pv{font-size:19px;font-weight:300;letter-spacing:.14em;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="lsw" id="lsw">
+    <button data-l="ja" onclick="setL('ja')">JA</button>
+    <button data-l="en" onclick="setL('en')">EN</button>
+    <button data-l="ko" onclick="setL('ko')">KO</button>
+  </nav>
+  <div id="app"></div>
+</div>
+<script>
+window.GZ_THEME = {
+  img: {
+    introSea: '../img/sea-dark.jpg',
+    introBoat: '../img/boat-fog.jpg',
+    introHero: '../img/hero-anago.jpg',
+    reserve: '../img/hero-anago.jpg',
+    chBoat: '../img/sea-film.jpg',
+    chMorning: '../img/market-ice.jpg',
+    chPrep: '../img/kitchen-steam.jpg'
+  },
+  views: {
+    log: function(){
+      const name = esc(state.guest.name || 'YOU');
+      const cast = t('pieces').map(pp => `<div class="rk">${esc(pp[1])}</div><div class="rv">${esc(pp[0])}</div>`).join('');
+      return `
+      <div class="page">
+        <div class="log-head">${monSVG('currentColor','mon-s')}
+          <h1 class="log-t">${t('lgT')}</h1>
+          <div class="sub-h" style="margin-bottom:0">${t('lsub')}</div></div>
+        <div class="endroll-wrap"><div class="endroll">
+          <div class="rk">${t('rCast')}</div>
+          ${cast}
+          <div class="rk">${t('rDirector')}</div><div class="rv">伍藤 新平<small>SHIMPEI GOTO</small></div>
+          <div class="rk">${t('rLocation')}</div><div class="rv">玄界灘<small>GENKAI SEA ・ MID TIDE ・ 31.2°/24.8°</small></div>
+          <div class="rk">${t('rThanks')}</div><div class="rv">${name}<small>${t('rSeat')} ${esc(state.booking ? state.booking.code : '')}</small></div>
+          <div class="fin">FIN</div>
+        </div></div>
+        <p class="note" style="text-align:center;margin-top:14px">${t('lgb')}</p>
+        <div class="passport"><h3>${t('ppT')}</h3><p class="note">${t('ppb')}</p>
+          <div class="pp-grid">
+            <div class="pp stamped">${monSVG('var(--stamp-c)','')}<div class="nm">${t('pp1')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp2')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp3')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp4')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp5')}</div></div>
+            <div class="pp ghost">${monSVG('currentColor','')}<div class="nm">${t('pp6')}</div></div>
+          </div></div>
+        <div class="foot-fix"><button class="btn" onclick="resetAll()">${t('again')}</button></div>
+      </div>`;
+    },
+    entry: function(){
+      return `
+      <div class="page entry-page">
+        <div class="sub-h" style="margin-bottom:6px">${t('ew')}</div>
+        <h1 class="entry-h">${t('eh')}</h1>
+        <div class="premiere"><div class="pk">NOW SHOWING</div><div class="pv">${t('filmTitle')}</div></div>
+        <p class="note" style="margin:14px 0 4px">${t('eb')}</p>
+        ${tagCard()}
+      </div>`;
+    }
+  },
+  dict: {
+    ja: {
+      b1k: 'COMING SOON — A GORIZUSHI PICTURE',
+      b1h: 'その映画は、<em>海から始まる。</em>',
+      b1b: '主演は玄界灘の魚。監督は、島育ちの鮨職人。上映時間は二十分、客席は十六、すべて立見席。',
+      b2k: 'FROM THE PRODUCERS OF THE GENKAI SEA',
+      b2h: '撮影は毎晩。<em>編集は毎朝。</em>',
+      b2b: '夜の海で獲れたものが、朝の柳橋で選ばれ、昼の仕込みで磨かれる。あなたが観るのは、その日一度きりの最終カット。',
+      b3k: 'NOW BOOKING',
+      b3h: 'チケットを、<em>どうぞ。</em>',
+      b3b: '予約した瞬間から上映準備が始まります。撮影（船）、ロケ（市場）、編集（仕込み）——メイキングをあなたの画面に配信します。',
+      b3c: 'チ ケ ッ ト を 買 う',
+      rcaps: 'SCREENINGS', rsub: '上映回をえらぶ ｜ 全席立見',
+      s1z: '昼の回・一巡目', s2z: '夜の回・一巡目／残り三席', s3z: '夜の回・三巡目',
+      gcaps: 'AUDIENCE', gsub: '観客名簿 ｜ エンドロールに載ります',
+      pcaps: 'BOX OFFICE', psub: 'チケット購入 ｜ これで上映が確定します',
+      pay: '購 入 し て 上 映 確 定',
+      cm1: 'TICKET ISSUED', cm2: '上映が確定しました。<br>チケットをどうぞ。', cmbtn: 'チ ケ ッ ト を 受 け 取 る',
+      tcaps: 'ADMIT ONE', tagT: 'SCREENING TICKET', tagnote: '当日はこのチケットを見せるだけ。もぎりは暖簾の前で。',
+      toJourney: 'メ イ キ ン グ を 観 る',
+      cdK: 'PREMIERE IN ｜ 上映まで', cdS: 'それまで、メイキング映像ならぬメイキング便り',
+      c0h: '製作、始まりました',
+      c0b: 'ここからはメイキングです。<b>撮影（船）→ロケ（市場）→編集（仕込み）</b>、そしてプレミア上映（あなたの回）。',
+      c1w: 'MAKING #1 ・ 撮影', c1h: '撮影開始——夜の海',
+      c1b: 'カメラは回っていませんが、船は出ています。<b>主演たちは、いま玄界灘。</b>',
+      c2w: 'MAKING #2 ・ キャスティング', c2h: '本日のキャスト発表',
+      c2b: '柳橋にてオーディション終了。監督が選んだ顔ぶれ。',
+      c3w: 'MAKING #3 ・ 編集', c3h: '編集室より',
+      c3b: '穴子が炊きあがり、玉子が焼けました。カットは決まった。あとは上映を待つだけ。',
+      c4w: 'PREMIERE ・ 開場', c4h: '開場しました',
+      c4b: '<b>本日のプレミア、まもなく上映。</b>チケットを持って、暖簾へ。',
+      c4btn: '劇 場 へ 向 か う',
+      ew: 'PREMIERE', eh: 'ようこそ、プレミアへ',
+      eb: 'もぎりは店主が兼任しています。チケットをどうぞ。',
+      filmTitle: '今夜の十五貫',
+      lgT: 'END ROLL', lsub: '上映終了',
+      rCast: 'CAST ｜ 出演', rDirector: 'DIRECTED BY ｜ 監督', rLocation: 'FILMED AT ｜ ロケ地', rThanks: 'SPECIAL THANKS ｜ 特別出演', rSeat: 'SEAT',
+      lgb: 'エンドロールに、あなたの名前が載っています。',
+      ppT: 'FILMOGRAPHY ｜ 通い帳', ppb: '一店で一作。伍りの上映館は、世界の港と空港へ。',
+      again: 'もう一本、最初から',
+      demo0: 'デモ：撮影開始（前夜）', demo1: 'デモ：キャスト発表（朝）', demo2: 'デモ：編集室（昼）', demo3: 'デモ：開場へ', demo4: 'デモ：劇場に着いた', demo5: 'デモ：エンドロールへ', demoR: 'デモ：最初から'
+    },
+    en: {
+      b1k: 'COMING SOON — A GORIZUSHI PICTURE',
+      b1h: 'The film begins <em>at sea.</em>',
+      b1b: 'Starring the fish of the Genkai Sea. Directed by an island-born sushi chef. Running time: 20 minutes. Sixteen seats, all standing.',
+      b2k: 'FROM THE PRODUCERS OF THE GENKAI SEA',
+      b2h: 'Shot nightly. <em>Edited every morning.</em>',
+      b2b: 'Caught in the night sea, cast at the morning market, polished in the afternoon prep. What you watch is the final cut — screened once, that day only.',
+      b3k: 'NOW BOOKING',
+      b3h: 'Your ticket, <em>please.</em>',
+      b3b: 'Production starts the moment you book. The shoot (the boat), the location (the market), the edit (the prep) — the making-of streams to this screen.',
+      b3c: 'BUY A TICKET',
+      rcaps: 'SCREENINGS', rsub: 'PICK YOUR SCREENING ・ STANDING ONLY',
+      s1z: 'Matinee, 1st', s2z: 'Evening, 1st / 3 left', s3z: 'Evening, 3rd',
+      gcaps: 'AUDIENCE', gsub: 'THE GUEST LIST ・ YOU WILL BE IN THE CREDITS',
+      pcaps: 'BOX OFFICE', psub: 'PURCHASE CONFIRMS THE SCREENING',
+      pay: 'BUY & CONFIRM',
+      cm1: 'TICKET ISSUED', cm2: 'The screening is confirmed.<br>Here is your ticket.', cmbtn: 'TAKE THE TICKET',
+      tcaps: 'ADMIT ONE', tagT: 'SCREENING TICKET', tagnote: 'Just show this on the day. The curtain is the ticket gate.',
+      toJourney: 'WATCH THE MAKING-OF',
+      cdK: 'PREMIERE IN', cdS: 'Until then: the making-of, in letters',
+      c0h: 'Production has begun',
+      c0b: 'From here, the making-of: <b>the shoot (boat) → casting (market) → the edit (prep)</b> → your premiere.',
+      c1w: 'MAKING #1 ・ THE SHOOT', c1h: 'Rolling — the night sea',
+      c1b: 'No cameras, but the boat is out. <b>The leads are on the Genkai Sea right now.</b>',
+      c2w: 'MAKING #2 ・ CASTING', c2h: 'Today’s cast, announced',
+      c2b: 'Auditions closed at Yanagibashi. The director’s picks:',
+      c3w: 'MAKING #3 ・ THE EDIT', c3h: 'From the cutting room',
+      c3b: 'The anago is simmered, the tamago is done. The cut is locked. All that remains is the screening.',
+      c4w: 'PREMIERE ・ DOORS', c4h: 'Doors are open',
+      c4b: '<b>Tonight’s premiere is about to begin.</b> Ticket in hand, to the curtain.',
+      c4btn: 'TO THE THEATER',
+      ew: 'PREMIERE', eh: 'Welcome to the premiere',
+      eb: 'The chef doubles as the usher. Your ticket, please.',
+      filmTitle: 'FIFTEEN PIECES TONIGHT',
+      lgT: 'END ROLL', lsub: 'The screening has ended',
+      rCast: 'CAST', rDirector: 'DIRECTED BY', rLocation: 'FILMED AT', rThanks: 'SPECIAL THANKS', rSeat: 'SEAT',
+      lgb: 'Your name is in the credits.',
+      ppT: 'FILMOGRAPHY', ppb: 'One film per house. Gorizushi theaters are headed for the world’s ports and airports.',
+      again: 'One more feature',
+      demo0: 'DEMO: the shoot (eve)', demo1: 'DEMO: casting (morning)', demo2: 'DEMO: the edit (noon)', demo3: 'DEMO: doors open', demo4: 'DEMO: at the theater', demo5: 'DEMO: end roll', demoR: 'DEMO: reset'
+    },
+    ko: {
+      b1k: 'COMING SOON — A GORIZUSHI PICTURE',
+      b1h: '이 영화는 <em>바다에서 시작됩니다.</em>',
+      b1b: '주연은 겐카이나다의 생선. 감독은 섬에서 자란 스시 장인. 상영시간 20분, 객석 16석, 전석 입석.',
+      b2k: 'FROM THE PRODUCERS OF THE GENKAI SEA',
+      b2h: '촬영은 매일 밤. <em>편집은 매일 아침.</em>',
+      b2b: '밤바다에서 잡히고, 아침 시장에서 캐스팅되고, 낮의 준비로 다듬어집니다. 당신이 보는 것은 그날 단 한 번 상영되는 최종 컷.',
+      b3k: 'NOW BOOKING',
+      b3h: '티켓을 <em>준비하세요.</em>',
+      b3b: '예약한 순간 제작이 시작됩니다. 촬영(배), 로케(시장), 편집(준비) — 메이킹이 이 화면으로 전송됩니다.',
+      b3c: '티켓 구매',
+      rcaps: 'SCREENINGS', rsub: '상영 회차 선택 ・ 전석 입석',
+      s1z: '낮 회차 · 1회', s2z: '저녁 회차 · 1회 / 3석', s3z: '저녁 회차 · 3회',
+      gcaps: 'AUDIENCE', gsub: '관객 명단 ・ 엔딩크레딧에 실립니다',
+      pcaps: 'BOX OFFICE', psub: '구매하면 상영이 확정됩니다',
+      pay: '구매하고 확정',
+      cm1: 'TICKET ISSUED', cm2: '상영이 확정되었습니다.<br>티켓입니다.', cmbtn: '티켓 받기',
+      tcaps: 'ADMIT ONE', tagT: 'SCREENING TICKET', tagnote: '당일엔 이 티켓만. 노렌이 개찰구입니다.',
+      toJourney: '메이킹 보러 가기',
+      cdK: 'PREMIERE IN ｜ 상영까지', cdS: '그때까지, 메이킹 소식',
+      c0h: '제작이 시작되었습니다',
+      c0b: '여기서부터는 메이킹입니다. <b>촬영(배) → 캐스팅(시장) → 편집(준비)</b>, 그리고 당신의 프리미어.',
+      c1w: 'MAKING #1 ・ 촬영', c1h: '촬영 시작 — 밤바다',
+      c1b: '카메라는 없지만 배는 떠났습니다. <b>주연들은 지금 겐카이나다에.</b>',
+      c2w: 'MAKING #2 ・ 캐스팅', c2h: '오늘의 캐스트 발표',
+      c2b: '야나기바시 오디션 종료. 감독의 선택:',
+      c3w: 'MAKING #3 ・ 편집', c3h: '편집실에서',
+      c3b: '아나고가 익고 계란이 구워졌습니다. 컷은 확정. 이제 상영만 남았습니다.',
+      c4w: 'PREMIERE ・ 개장', c4h: '개장했습니다',
+      c4b: '<b>오늘의 프리미어, 곧 상영.</b> 티켓을 들고 노렌으로.',
+      c4btn: '극장으로',
+      ew: 'PREMIERE', eh: '프리미어에 오신 것을 환영합니다',
+      eb: '검표는 셰프가 겸합니다. 티켓을 보여주세요.',
+      filmTitle: '오늘 밤의 15칸',
+      lgT: 'END ROLL', lsub: '상영 종료',
+      rCast: 'CAST ｜ 출연', rDirector: 'DIRECTED BY ｜ 감독', rLocation: 'FILMED AT ｜ 촬영지', rThanks: 'SPECIAL THANKS ｜ 특별출연', rSeat: 'SEAT',
+      lgb: '엔딩크레딧에 당신의 이름이 있습니다.',
+      ppT: 'FILMOGRAPHY ｜ 통행 장부', ppb: '한 집에 한 편. 고리즈시의 극장은 세계의 항구와 공항으로.',
+      again: '한 편 더, 처음부터',
+      demo0: '데모: 촬영 시작 (전날)', demo1: '데모: 캐스팅 (아침)', demo2: '데모: 편집실 (낮)', demo3: '데모: 개장', demo4: '데모: 극장 도착', demo5: '데모: 엔딩크레딧', demoR: '데모: 처음부터'
+    }
+  }
+};
+</script>
+<script src="../core.js"></script>
+</body>
+</html>
