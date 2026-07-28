@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案D お得な日時を探す｜MVP入口五案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="../abc_20260704/abc.css">
+<link rel="stylesheet" href="mvp.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 入口五案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="../abc_20260704/jc.js"></script>
+<script src="mvp.js"></script>
+<script>
+const state = { v: 'home', tier: 'take', date: 0, slot: null, sheet: false, paid: false };
+function pickTier(k){ state.tier = k; state.slot = null; render(); }
+function pickDate(i){ state.date = i; state.slot = null; render(); }
+function pickSlot(i){ state.slot = i; render(); }
+const VIEWS = {
+  home(){
+    const t = TIERS[state.tier];
+    const sel = state.slot;
+    return `${sbar()}<div class="page" style="padding-top:10px">
+      <div class="routepill">案D ・ お得な日時を探す</div>
+      <div class="caps-h">HIDORI<br>SAGASHI</div>
+      <div class="sub-h">日と時間で、値が違う</div>
+
+      <div class="chips" style="margin-bottom:14px">
+        <label><input type="radio" name="tier" ${state.tier === 'take' ? 'checked' : ''} onchange="pickTier('take')">竹 ・ 額面 ${yen(TIERS.take.face)}</label>
+        <label><input type="radio" name="tier" ${state.tier === 'matsu' ? 'checked' : ''} onchange="pickTier('matsu')">松 ・ 額面 ${yen(TIERS.matsu.face)}</label>
+      </div>
+
+      <div class="dates">${DATES.map((d, i) => `
+        <div class="dchip ${i === state.date ? 'sel' : ''}" onclick="pickDate(${i})">
+          <div class="w">${d.w}</div><div class="d">${d.md}</div>
+        </div>`).join('')}</div>
+
+      ${dayNightHtml(state.tier, state.date)}
+      ${slotGridHtml(state.tier, state.date, sel, 'pickSlot')}
+
+      <p class="note">「この日の最安」は、いま表示している日付・${t.nm}の枠のなかでの比較です。残席・価格はすべて検証用ダミー。実際の空き状況ではありません。価格は${UPDATED_AT}更新・次回更新まで あと${NEXT_MIN}分（進んだ先で10分間キープできます）。</p>
+
+      ${sel !== null ? `<div class="tier"><span>${DATES[state.date].md}（${DATES[state.date].w}）${SLOT_TIMES[sel]} ・ ${t.nm}</span><span class="mono">${yen(slotPrice(state.tier, sel))} ・ 額面比 ${slotOff(state.tier, sel)}%オフ</span></div>` : ''}
+
+      ${mockNote()}
+      ${legalNote()}
+      <div class="foot-fix">
+        <button class="btn accent" ${sel === null ? 'disabled' : ''} onclick="goFlow({from:'d',tier:state.tier,date:state.date,slot:state.slot})">
+          ${sel === null ? '時間枠を選んでください' : 'この枠で予約に進む'}
+        </button>
+      </div>
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

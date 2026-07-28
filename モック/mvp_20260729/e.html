@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案E 海からの実況｜MVP入口五案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="../abc_20260704/abc.css">
+<link rel="stylesheet" href="mvp.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 入口五案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="../abc_20260704/jc.js"></script>
+<script src="mvp.js"></script>
+<script>
+const state = { v: 'home', sheet: false, paid: false };
+const VIEWS = {
+  home(){
+    return `${sbar(true)}
+    ${heroBlock(IMG.boat, '今日の海が、<br>今日の予約価格になる。',
+      '玄界灘のようすと市場の仕入れを、そのまま席の値に映す寿司屋。今日のぶんを、店から便りにして届けます。')}
+    <div class="page" style="padding-top:18px;min-height:auto">
+      <div class="routepill">案E ・ 海からの実況（サンプル表示）</div>
+
+      <div class="seanow">
+        <div class="snhead"><span>GENKAI-NADA ・ 今日の玄界灘</span><span>朝の便り ・ サンプル</span></div>
+        <div class="snrow"><span>波</span><b>0.8m ・ 穏やか</b></div>
+        <div class="snrow"><span>風</span><b>北西 2m ・ 弱い</b></div>
+        <div class="snrow"><span>空</span><b>晴れ ・ 視界良し</b></div>
+        <div class="snrow"><span>柳橋の市場</span><b>平常どおり ・ 活気あり</b></div>
+      </div>
+
+      <div class="chapter open">
+        <div class="when">ASA ・ 朝の市場から</div>
+        <h3>海が穏やかで、船がよく出た</h3>
+        <div class="body">波が低い朝は、魚が揃います。今日は白身の入りがよく、仕入れは強気に張れました。<b>こういう日は、席の値が下がります。</b></div>
+        <div class="ch-ph ph" style="background-image:url('${IMG.market}')"></div>
+      </div>
+
+      <div class="chapter open">
+        <div class="when">KAWASE ・ 前回の便りから変わったこと</div>
+        <h3>円が、すこし高くなった</h3>
+        <div class="body">円高の日は、同じ金でいい魚が競れます。原油は横ばいで、船の燃料代は変わらず。<b>あわせて割引方向。</b>竹も松も、前回より値が下がりました。</div>
+        <div class="ch-ph ph" style="background-image:url('${IMG.fisher}')"></div>
+      </div>
+
+      <div class="idx">
+        <div class="ihead"><span>きょうの席の値 ・ ${UPDATED_AT} 更新</span><span>次回更新まで あと${NEXT_MIN}分</span></div>
+        <div class="ibreak" style="margin-top:0;border-top:0">
+          <div class="ibrow"><span>竹 ・ 額面 ${yen(TIERS.take.face)}</span><span class="mono">${yen(TIERS.take.now)}（額面比 ${TIERS.take.off}%オフ）</span></div>
+          <div class="ibrow"><span>松 ・ 額面 ${yen(TIERS.matsu.face)}</span><span class="mono">${yen(TIERS.matsu.now)}（額面比 ${TIERS.matsu.off}%オフ）</span></div>
+        </div>
+        <div class="irange"><span>${updateRule()}</span></div>
+      </div>
+
+      <div class="saying">海の便りは、店の人間が仕込みの合間に書きます。漁船との自動連携や通知の配信ではありません。今日の海を、今日のうちに読んでもらうための紙面です。</div>
+
+      <div style="margin-top:18px">
+        <button class="btn accent" onclick="goFlow({from:'e',tier:'take'})">竹 ${yen(TIERS.take.now)} で予約に進む</button>
+        <button class="btn ghost bordered" onclick="goFlow({from:'e',tier:'matsu'})">松 ${yen(TIERS.matsu.now)} で予約に進む</button>
+      </div>
+      ${mockNote()}
+      ${legalNote('この実況・写真は検証用サンプルで、実際の海況・市場とは無関係です。')}
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

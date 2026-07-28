@@ -1,0 +1,106 @@
+/* MVP入口5パターン 追加スタイル
+   ベース = ../journeys_20260704/v2_washi/style.css + ../abc_20260704/abc.css
+   データの層（.mono / .idx / .spark / .ibrow / .irange / .tier）は案D競り舟の表現を移植。
+   競り・入札・持ち分などの事業体験は流用しない（デザイン言語のみ）。 */
+
+/* ---- 案D由来のデータ表現（移植） ---- */
+.mono{font-family:"IBM Plex Mono",monospace}
+.idx{border:1.5px solid var(--ink);background:#F7F5EE;margin:14px 0;overflow:hidden}
+.idx .ihead{background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;
+  font-size:9px;letter-spacing:.22em;padding:6px 12px;display:flex;justify-content:space-between}
+.idx .ibody{display:flex;align-items:center;gap:16px;padding:12px 14px}
+.idx .iv{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:600}
+.idx .iv small{font-size:12px;color:#3f7a54;font-weight:600}
+.idx .iv small.up{color:var(--enji)}
+.idx .why{font-size:10.5px;color:var(--mute);letter-spacing:.06em;line-height:1.8;flex:1}
+.spark{display:flex;align-items:flex-end;gap:3px;height:34px}
+.spark i{width:7px;background:#D8D2C2;display:block}
+.spark i.hi{background:var(--enji)}
+.ibreak{border-top:1px solid var(--line);margin-top:4px}
+.ibrow{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--ink-soft);
+  padding:7px 14px;border-bottom:1px dashed var(--line);letter-spacing:.04em}
+.ibrow:last-child{border-bottom:0}
+.ibrow .mono{font-weight:600}
+.ibrow .up{color:var(--enji)}.ibrow .dn{color:#3f7a54}
+.irange{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.14em;color:var(--mute);
+  padding:6px 14px 10px;display:flex;justify-content:space-between}
+.tier{border:1px dashed var(--enji);background:rgba(142,31,47,.05);padding:9px 13px;font-size:11px;
+  letter-spacing:.06em;color:var(--enji);margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tier .mono{font-weight:600}
+
+/* ---- 本シリーズ最小追加 ---- */
+/* backlinkがsbarの時刻と重なるため、空いている中央へ寄せる（本シリーズのみ） */
+.backlink{left:50%;transform:translateX(-50%);top:11px;white-space:nowrap}
+
+/* 法務仮表示（全ページ共通） */
+.legal{border:1px dashed var(--line);background:var(--paper-2);padding:10px 13px;margin:18px 0 0;
+  font-size:10px;color:var(--mute);letter-spacing:.06em;line-height:1.9}
+.legal b{color:var(--ink-soft);font-weight:600}
+
+/* 竹松の並列比較（C） */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tiercard{border:1.5px solid var(--ink);background:#F7F5EE;padding:0 0 12px;text-align:center;cursor:pointer;position:relative}
+.tiercard .thead{background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.4em;padding:8px 0 7px;text-indent:.4em}
+.tiercard.matsu .thead{background:var(--enji)}
+.tiercard .face{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--mute);letter-spacing:.1em;margin-top:10px}
+.tiercard .face s{text-decoration:none;border-bottom:1px solid var(--mute)}
+.tiercard .nowp{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600;margin-top:2px}
+.tiercard.matsu .nowp{color:var(--enji)}
+.tiercard .offp{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;color:#3f7a54;
+  border:1px solid rgba(63,122,84,.45);padding:1px 8px;margin-top:6px;letter-spacing:.1em}
+.tiercard .trows{border-top:1px solid var(--line);margin-top:10px;text-align:left}
+.tiercard .trw{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--ink-soft);
+  padding:6px 11px;border-bottom:1px dashed var(--line);letter-spacing:.02em}
+.tiercard .trw:last-child{border-bottom:0}
+.tiercard .trw span:first-child{white-space:nowrap}
+.tiercard .trw b{font-weight:600;text-align:right}
+.tiercard.sel{outline:2px solid var(--enji);outline-offset:-2px}
+
+/* 枠比較（D） */
+.slotgrid{border:1.5px solid var(--ink);background:#F7F5EE;margin:12px 0}
+.slothead{background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:9px;
+  letter-spacing:.22em;padding:6px 12px;display:flex;justify-content:space-between}
+.slotrow{display:flex;align-items:baseline;gap:10px;padding:11px 13px;border-bottom:1px dashed var(--line);cursor:pointer}
+.slotrow:last-child{border-bottom:0}
+.slotrow .st{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600;min-width:3.4em}
+.slotrow .sz{font-size:10px;color:var(--mute);letter-spacing:.06em}
+.slotrow .sp{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600}
+.slotrow .sp small{display:block;text-align:right;font-size:9px;color:var(--mute);font-weight:400;letter-spacing:.08em}
+.slotrow.best{background:rgba(142,31,47,.06)}
+.slotrow.best .sp{color:var(--enji)}
+.slotrow.sel{box-shadow:inset 3px 0 0 var(--enji)}
+.slotrow.soldout{opacity:.4;cursor:default}
+.daynight{display:flex;gap:10px;margin:12px 0}
+.dn-card{flex:1;border:1px solid var(--line);background:#F7F5EE;padding:10px 12px;text-align:center}
+.dn-card .k{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.26em;color:var(--mute)}
+.dn-card .v{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600;margin-top:3px}
+.dn-card .s{font-size:10px;color:var(--mute);letter-spacing:.06em;margin-top:2px}
+
+/* 進行ステップ（共通フロー） */
+.steps{display:flex;gap:6px;margin:4px 0 18px}
+.steps i{flex:1;height:2px;background:var(--line)}
+.steps i.on{background:var(--enji)}
+
+/* 10分ロック帯 */
+.lockband{border:1.5px solid var(--enji);background:rgba(142,31,47,.05);padding:11px 14px;margin:12px 0;
+  display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lockband .lk{font-size:11px;color:var(--enji);letter-spacing:.08em;line-height:1.8}
+.lockband .lv{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--enji);white-space:nowrap}
+
+/* ダミーQR */
+.qrbox{border:1.5px solid var(--ink);background:#fff;width:150px;height:150px;margin:16px auto 6px;padding:10px;position:relative}
+.qrbox svg{display:block;width:100%;height:100%}
+.qrbox .qcap{position:absolute;left:50%;transform:translateX(-50%);bottom:-22px;text-align:center;white-space:nowrap;
+  font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.14em;color:var(--mute)}
+
+/* 実況（E）の海況表 */
+.seanow{border:1.5px solid var(--ink);background:#F7F5EE;margin:14px 0}
+.seanow .snhead{background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:9px;
+  letter-spacing:.22em;padding:6px 12px;display:flex;justify-content:space-between}
+.seanow .snrow{display:flex;justify-content:space-between;font-size:12px;padding:9px 14px;
+  border-bottom:1px dashed var(--line);color:var(--ink-soft);letter-spacing:.04em}
+.seanow .snrow:last-child{border-bottom:0}
+.seanow .snrow b{color:var(--ink)}
+.seanow .snrow .mono{font-weight:600}
+
+@media(max-width:340px){.cmp{grid-template-columns:1fr}}
