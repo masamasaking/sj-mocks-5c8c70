@@ -104,3 +104,18 @@
 .seanow .snrow .mono{font-weight:600}
 
 @media(max-width:340px){.cmp{grid-template-columns:1fr}}
+
+/* ---- キーボード操作対応（本シリーズのみ・見た目は既存トンマナ維持） ---- */
+a.gate{text-decoration:none}
+button.tiercard,button.dchip,button.slotrow{appearance:none;-webkit-appearance:none;font-family:inherit;color:var(--ink)}
+button.tiercard{width:100%;padding:0 0 12px}
+button.dchip{font-size:inherit;line-height:inherit}
+button.slotrow{width:100%;background:transparent;border:0;border-bottom:1px dashed var(--line);font-size:inherit;line-height:inherit}
+button.slotrow.best{background:rgba(142,31,47,.06)}
+button.slotrow:disabled{opacity:.4;cursor:default}
+.gate:focus-visible,.tiercard:focus-visible,.dchip:focus-visible,.slotrow:focus-visible,
+.btn:focus-visible,.party button:focus-visible,.chips input:focus-visible{outline:2px solid var(--enji);outline-offset:2px}
+
+/* 320〜360pxでCTA文字が2行に崩れないよう字間・級数を絞る */
+@media(max-width:374px){.btn{letter-spacing:.12em;font-size:13px;padding:17px 8px}}
+

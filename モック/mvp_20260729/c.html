@@ -23,7 +23,7 @@ const state = { v: 'home', tier: 'take', sheet: false, paid: false };
 function pickTier(k){ state.tier = k; render(); }
 function tierCard(k){
   const t = TIERS[k];
-  return `<div class="tiercard ${k} ${state.tier === k ? 'sel' : ''}" onclick="pickTier('${k}')" role="button" aria-pressed="${state.tier === k}">
+  return `<button type="button" class="tiercard ${k} ${state.tier === k ? 'sel' : ''}" onclick="pickTier('${k}')" aria-pressed="${state.tier === k}">
     <div class="thead">${t.nm}</div>
     <div class="face">額面 <s class="mono">${yen(t.face)}</s></div>
     <div class="nowp">${yen(t.now)}</div>
@@ -34,18 +34,18 @@ function tierCard(k){
       <div class="trw"><span>額面に満たない分</span><b>差額返金なし</b></div>
       <div class="trw"><span>最大割引率</span><b>${t.maxOff}%（仮置き）</b></div>
     </div>
-  </div>`;
+  </button>`;
 }
 const VIEWS = {
   home(){
     const t = TIERS[state.tier];
-    return `${sbar()}<div class="page" style="padding-top:10px">
+    return `${sbarNow()}<div class="page" style="padding-top:10px">
       <div class="routepill">案C ・ 竹と松</div>
       <div class="caps-h">TAKE<br>MATSU</div>
       <div class="sub-h">ふたつの札、どちらで立つか</div>
 
       <div class="cmp">${tierCard('take')}${tierCard('matsu')}</div>
-      <p class="note" style="text-align:center;margin-top:-4px">札に触れると選べます ・ どちらも同じカウンター、同じ握りです<br>価格は ${UPDATED_AT} 更新 ・ 次回更新まで あと${NEXT_MIN}分（ダミー）</p>
+      <p class="note" style="text-align:center;margin-top:-4px">札に触れると選べます ・ どちらも同じカウンター、同じ握りです<br>価格は ${CLOCK.lastUpdate} 更新 ・ ${CLOCK.nextLabel}（価格値はダミー）</p>
 
       <div class="menu-head" style="margin-top:26px"><h2>なぜ、松のほうが割引が深いのか</h2><span>WHY MATSU</span></div>
       <div class="chapter open" style="margin-top:14px">

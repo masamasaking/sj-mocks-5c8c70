@@ -27,32 +27,34 @@ const VIEWS = {
   home(){
     const t = TIERS[state.tier];
     const sel = state.slot;
-    return `${sbar()}<div class="page" style="padding-top:10px">
-      <div class="routepill">案D ・ お得な日時を探す</div>
+    return `${sbarNow()}<div class="page" style="padding-top:10px">
+      <div class="routepill">案D ・ お得な日時を探す ・ 枠別価格実験</div>
       <div class="caps-h">HIDORI<br>SAGASHI</div>
       <div class="sub-h">日と時間で、値が違う</div>
 
-      <div class="chips" style="margin-bottom:14px">
+      ${expNote()}
+
+      <div class="chips" style="margin:14px 0">
         <label><input type="radio" name="tier" ${state.tier === 'take' ? 'checked' : ''} onchange="pickTier('take')">竹 ・ 額面 ${yen(TIERS.take.face)}</label>
         <label><input type="radio" name="tier" ${state.tier === 'matsu' ? 'checked' : ''} onchange="pickTier('matsu')">松 ・ 額面 ${yen(TIERS.matsu.face)}</label>
       </div>
 
       <div class="dates">${DATES.map((d, i) => `
-        <div class="dchip ${i === state.date ? 'sel' : ''}" onclick="pickDate(${i})">
+        <button type="button" class="dchip ${i === state.date ? 'sel' : ''}" onclick="pickDate(${i})" aria-pressed="${i === state.date}">
           <div class="w">${d.w}</div><div class="d">${d.md}</div>
-        </div>`).join('')}</div>
+        </button>`).join('')}</div>
 
       ${dayNightHtml(state.tier, state.date)}
-      ${slotGridHtml(state.tier, state.date, sel, 'pickSlot')}
+      ${slotGridHtml(state.tier, state.date, sel, 'pickSlot', 1, true)}
 
-      <p class="note">「この日の最安」は、いま表示している日付・${t.nm}の枠のなかでの比較です。残席・価格はすべて検証用ダミー。実際の空き状況ではありません。価格は${UPDATED_AT}更新・次回更新まで あと${NEXT_MIN}分（進んだ先で10分間キープできます）。</p>
+      <p class="note">「この日の最安」は、いま表示している日付・${t.nm}の枠のなかでの比較です。枠ごとの価格差は<b>未決の検証仮説</b>で、残席・価格はすべて検証用ダミー。実際の空き状況ではありません。価格は${CLOCK.lastUpdate}更新・${CLOCK.nextLabel}（進んだ先で10分間キープできます）。</p>
 
-      ${sel !== null ? `<div class="tier"><span>${DATES[state.date].md}（${DATES[state.date].w}）${SLOT_TIMES[sel]} ・ ${t.nm}</span><span class="mono">${yen(slotPrice(state.tier, sel))} ・ 額面比 ${slotOff(state.tier, sel)}%オフ</span></div>` : ''}
+      ${sel !== null ? `<div class="tier"><span>${DATES[state.date].md}（${DATES[state.date].w}）${SLOT_TIMES[sel]} ・ ${t.nm}</span><span class="mono">${yen(slotPrice(state.tier, sel, true))} ・ 額面比 ${slotOff(state.tier, sel, true)}%オフ</span></div>` : ''}
 
       ${mockNote()}
       ${legalNote()}
       <div class="foot-fix">
-        <button class="btn accent" ${sel === null ? 'disabled' : ''} onclick="goFlow({from:'d',tier:state.tier,date:state.date,slot:state.slot})">
+        <button class="btn accent" ${sel === null ? 'disabled' : ''} onclick="goFlow({from:'d',exp:1,tier:state.tier,date:state.date,slot:state.slot})">
           ${sel === null ? '時間枠を選んでください' : 'この枠で予約に進む'}
         </button>
       </div>

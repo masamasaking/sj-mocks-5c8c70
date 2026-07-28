@@ -28,11 +28,14 @@ let qSlot = numQ('slot', SLOT_TIMES.length - 1);
 if (qSlot !== null && (qDate === null || SEATS[qDate][qSlot] === 0)) qSlot = null; // 満席・日付なしの直リンクは枠選択からやり直し
 const state = {
   v: 'flow', from: Q.get('from') || '', tier: qTier, date: qDate, slot: qSlot,
+  // 枠別価格実験（slot-price-experiment）は案Dから exp=1 で入ったときだけ有効。
+  // それ以外（A/B/C/E・直接アクセス）は全枠＝基準価格（ブリーフの基本モデル）。
+  exp: Q.get('exp') === '1' && Q.get('from') === 'd',
   party: qSlot !== null ? Math.min(2, SEATS[qDate][qSlot]) : 2,
   step: qTier === null ? 0 : (qDate === null ? 1 : (qSlot === null ? 2 : 3)),
   locked: false, lockLeft: 600, expired: false, sheet: false, paid: false, amount: 0, code: 'GORI-MV29'
 };
-function price(){ return slotPrice(state.tier, state.slot); }
+function price(){ return slotPrice(state.tier, state.slot, state.exp); }
 function pickTier(k){ state.tier = k; state.step = 1; render(); }
 function pickDate(i){ state.date = i; state.slot = null; state.step = 2; render(); }
 function pickSlot(i){ state.slot = i; state.party = Math.min(state.party, Math.min(4, SEATS[state.date][i])); state.step = 3; render(); }
@@ -55,14 +58,15 @@ function stepsBar(){
 }
 function head(title, sub){
   const fromTxt = FROM_LABEL[state.from] ? FROM_LABEL[state.from] + ' から' : '入口五案 共通';
-  return `<div class="routepill">共通予約フロー ・ ${fromTxt}</div>
+  return `<div class="routepill">共通予約フロー ・ ${fromTxt}${state.exp ? ' ・ 枠別価格実験' : ''}</div>
+  ${state.exp ? expNote() : ''}
   ${stepsBar()}
   <div style="font-size:20px;font-weight:700;letter-spacing:.14em">${title}</div>
   <div class="note" style="margin-bottom:14px">${sub}</div>`;
 }
 function tierCard(k){
   const t = TIERS[k];
-  return `<div class="tiercard ${k}" onclick="pickTier('${k}')" role="button">
+  return `<button type="button" class="tiercard ${k}" onclick="pickTier('${k}')">
     <div class="thead">${t.nm}</div>
     <div class="face">額面 <s class="mono">${yen(t.face)}</s></div>
     <div class="nowp">${yen(t.now)}</div>
@@ -71,7 +75,7 @@ function tierCard(k){
       <div class="trw"><span>当日の注文</span><b>額面分まで</b></div>
       <div class="trw"><span>超えた分</span><b>店内で追加決済</b></div>
     </div>
-  </div>`;
+  </button>`;
 }
 const STEP_VIEWS = [
   function stepTier(){
@@ -83,16 +87,18 @@ const STEP_VIEWS = [
     return `${head('日を選ぶ', '日によって値と残席が変わります（表示はすべて検証用ダミー）')}
       <div class="tier"><span>選んだ札</span><span class="mono">${TIERS[state.tier].nm} ・ 額面 ${yen(TIERS[state.tier].face)}</span></div>
       <div class="dates" style="flex-wrap:wrap">${DATES.map((d, i) => `
-        <div class="dchip ${i === state.date ? 'sel' : ''}" onclick="pickDate(${i})">
+        <button type="button" class="dchip ${i === state.date ? 'sel' : ''}" onclick="pickDate(${i})" aria-pressed="${i === state.date}">
           <div class="w">${d.w}</div><div class="d">${d.md}</div>
-        </div>`).join('')}</div>
+        </button>`).join('')}</div>
       <button class="btn ghost" onclick="backTo(0)">← 札を選び直す</button>`;
   },
   function stepSlot(){
     return `${head('刻を選ぶ', DATES[state.date].md + '（' + DATES[state.date].w + '）・ 1枠1時間 ・ 各16席 ・ 席番指定なし')}
-      ${dayNightHtml(state.tier, state.date)}
-      ${slotGridHtml(state.tier, state.date, state.slot, 'pickSlot')}
-      <p class="note">提示価格は枠ごとに異なります（検証用ダミー・全案共通の値）。入口で見た価格は現在の基準枠（18:00）のものです。</p>
+      ${state.exp ? dayNightHtml(state.tier, state.date) : ''}
+      ${slotGridHtml(state.tier, state.date, state.slot, 'pickSlot', 1, state.exp)}
+      ${state.exp
+        ? `<p class="note">枠ごとの価格差は案Dの検証仮説です（未決・検証用ダミー）。実際の価格モデルでは全枠共通になる可能性があります。</p>`
+        : `<p class="note">価格は時間帯によらず全枠共通です（いまの${TIERS[state.tier].nm}：${yen(TIERS[state.tier].now)}・額面比 ${TIERS[state.tier].off}%オフ）。${CLOCK.nextLabel}。</p>`}
       <button class="btn ghost" onclick="backTo(1)">← 日を選び直す</button>`;
   },
   function stepParty(){
@@ -100,8 +106,9 @@ const STEP_VIEWS = [
     const total = price() * state.party;
     return `${head('人数を選ぶ', DATES[state.date].md + '（' + DATES[state.date].w + '）' + SLOT_TIMES[state.slot] + ' ・ 残り' + left + '席 ・ 5名以上は店へ相談（想定）')}
       ${partyHtml(state.party, Math.min(4, left))}
+      <p class="note" style="text-align:center">チケットは<b>1名につき1枚</b>として計算します（検証用の仮定・購入単位は未決）。</p>
       <div class="breakdown">
-        <div class="brow"><span>${TIERS[state.tier].nm}チケット（額面 ${yen(TIERS[state.tier].face)}）× ${state.party}名</span><b class="mono">${yen(price())} × ${state.party}</b></div>
+        <div class="brow"><span>${TIERS[state.tier].nm}チケット（額面 ${yen(TIERS[state.tier].face)}）× ${state.party}枚</span><b class="mono">${yen(price())} × ${state.party}</b></div>
         <div class="brow total"><span>お支払い（税・サ込）</span><b class="mono">${yen(total)}</b></div>
       </div>
       <p class="note" style="margin-top:10px">次へ進むと、この価格を<b>10分間キープ</b>します。キープ中に毎正時の価格更新をまたいでも、この価格のままです。</p>
@@ -121,8 +128,9 @@ const STEP_VIEWS = [
       <div class="breakdown">
         <div class="brow"><span>札</span><b>${TIERS[state.tier].nm} ・ 額面 ${yen(TIERS[state.tier].face)}</b></div>
         <div class="brow"><span>日時</span><b>${DATES[state.date].md}（${DATES[state.date].w}）${SLOT_TIMES[state.slot]}〜（1時間）</b></div>
-        <div class="brow"><span>人数</span><b>${state.party}名 ・ カウンター16席・席番指定なし</b></div>
-        <div class="brow"><span>単価</span><b class="mono">${yen(price())}（額面比 ${slotOff(state.tier, state.slot)}%オフ）</b></div>
+        <div class="brow"><span>人数・枚数</span><b>${state.party}名 ・ チケット${state.party}枚（1名1枚＝検証用仮定）</b></div>
+        <div class="brow"><span>席</span><b>カウンター16席 ・ 席番指定なし</b></div>
+        <div class="brow"><span>単価</span><b class="mono">${yen(price())}（額面比 ${slotOff(state.tier, state.slot, state.exp)}%オフ）</b></div>
         <div class="brow total"><span>お支払い（税・サ込）</span><b class="mono">${yen(total)}</b></div>
       </div>
       <div class="rules-k" style="margin-top:20px">OYAKUSOKU ・ ご確認ください（仮表示）</div>
@@ -142,19 +150,19 @@ const STEP_VIEWS = [
 ];
 const VIEWS = {
   flow(){
-    return `${sbar()}<div class="page" style="padding-top:10px">${STEP_VIEWS[state.step]()}</div>`;
+    return `${sbarNow()}<div class="page" style="padding-top:10px">${STEP_VIEWS[state.step]()}</div>`;
   },
   ceremony(){
     return ceremonyHtml('この値は、もう動きません。<br>あとは当日、暖簾をくぐるだけ。', '札 を 受 け 取 る', "state.v='done';render()");
   },
   done(){
-    return `${sbar()}<div class="page" style="padding-top:10px">
+    return `${sbarNow()}<div class="page" style="padding-top:10px">
       <div class="routepill">予約完了 ・ ダミー</div>
       ${tagWood(state.code, [
         ['札', TIERS[state.tier].nm + '（額面 ' + yen(TIERS[state.tier].face) + '）'],
         ['日', DATES[state.date].md + '（' + DATES[state.date].w + '）'],
         ['刻', SLOT_TIMES[state.slot] + '〜'],
-        ['人', state.party + '名'],
+        ['人', state.party + '名 ・ ' + state.party + '枚（1名1枚・仮）'],
         ['価', yen(state.amount) + '（確定）']
       ])}
       ${qrDummy(state.code)}
@@ -162,7 +170,7 @@ const VIEWS = {
       ${legalNote()}
       <div style="margin-top:16px">
         <a class="btn" href="index.html">入 口 五 案 へ も ど る</a>
-        <button class="btn ghost" onclick="location.href='flow.html' + (state.from ? '?from=' + state.from : '')">もう一度最初から</button>
+        <button class="btn ghost" onclick="location.href='flow.html' + (state.from ? '?from=' + state.from + (state.exp ? '&exp=1' : '') : '')">もう一度最初から</button>
       </div>
     </div>`;
   }

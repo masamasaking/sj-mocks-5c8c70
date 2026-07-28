@@ -22,13 +22,13 @@
 const state = { v: 'home', sheet: false, paid: false };
 const VIEWS = {
   home(){
-    return `${sbar()}<div class="page" style="padding-top:10px">
+    return `${sbarNow()}<div class="page" style="padding-top:10px">
       <div class="routepill">案B ・ 値のわけ</div>
       <div class="caps-h">NE NO<br>WAKE</div>
       <div class="sub-h">安いのには、わけがある</div>
 
       <div class="idx">
-        <div class="ihead"><span>いまの購入価格 ・ ${UPDATED_AT} 更新</span><span>次回更新まで あと${NEXT_MIN}分</span></div>
+        <div class="ihead"><span>いまの購入価格 ・ ${CLOCK.lastUpdate} 更新</span><span>${CLOCK.nextLabel}</span></div>
         <div class="ibreak" style="margin-top:0;border-top:0">
           <div class="ibrow"><span>竹 ・ 額面 ${yen(TIERS.take.face)}</span><span class="mono">${yen(TIERS.take.now)}（額面比 ${TIERS.take.off}%オフ）</span></div>
           <div class="ibrow"><span>松 ・ 額面 ${yen(TIERS.matsu.face)}</span><span class="mono">${yen(TIERS.matsu.now)}（額面比 ${TIERS.matsu.off}%オフ）</span></div>

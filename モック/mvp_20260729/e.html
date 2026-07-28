@@ -22,7 +22,7 @@
 const state = { v: 'home', sheet: false, paid: false };
 const VIEWS = {
   home(){
-    return `${sbar(true)}
+    return `${sbarNow(true)}
     ${heroBlock(IMG.boat, '今日の海が、<br>今日の予約価格になる。',
       '玄界灘のようすと市場の仕入れを、そのまま席の値に映す寿司屋。今日のぶんを、店から便りにして届けます。')}
     <div class="page" style="padding-top:18px;min-height:auto">
@@ -51,7 +51,7 @@ const VIEWS = {
       </div>
 
       <div class="idx">
-        <div class="ihead"><span>きょうの席の値 ・ ${UPDATED_AT} 更新</span><span>次回更新まで あと${NEXT_MIN}分</span></div>
+        <div class="ihead"><span>きょうの席の値 ・ ${CLOCK.lastUpdate} 更新</span><span>${CLOCK.nextLabel}</span></div>
         <div class="ibreak" style="margin-top:0;border-top:0">
           <div class="ibrow"><span>竹 ・ 額面 ${yen(TIERS.take.face)}</span><span class="mono">${yen(TIERS.take.now)}（額面比 ${TIERS.take.off}%オフ）</span></div>
           <div class="ibrow"><span>松 ・ 額面 ${yen(TIERS.matsu.face)}</span><span class="mono">${yen(TIERS.matsu.now)}（額面比 ${TIERS.matsu.off}%オフ）</span></div>

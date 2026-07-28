@@ -19,23 +19,29 @@
 <script src="mvp.js"></script>
 <script>
 const state = { v: 'home', sheet: false, paid: false };
+// jc.jsのgateCard（div onclick）と同じ見た目のまま、キーボード操作できるアンカーで出す
+function gateLink(k, title, desc, img, href){
+  return `<a class="gate" href="${href}">
+    ${img ? `<div class="gph" style="background-image:url('${img}')"></div>` : ''}
+    <div class="gk">${k}</div><h3>${title}</h3><p>${desc}</p><span class="arr">→</span></a>`;
+}
 const VIEWS = {
   home(){
-    return `${sbar(true)}
+    return `${sbarNow(true)}
     ${heroBlock(IMG.seaFog, '入口を、<br>五とおり試す。',
-      '変動価格バウチャーの「見せ方」だけを変えた5案。中身の予約フロー・価格・条件はすべて同じです。どの入口がいちばん予約したくなるか、比べてください。')}
+      '変動価格バウチャーの「見せ方」だけを変えた5案。中身の予約フロー・基準価格・条件は同じです（Dだけ枠別価格の実験つき）。どの入口がいちばん予約したくなるか、比べてください。')}
     <div class="gates">
-      ${gateCard('A ・ 時価ボード', '値動きを見せる', '価格の動きそのものを主役に。また見に来たくなるか', IMG.seaDark, "location.href='a.html'")}
-      ${gateCard('B ・ 値のわけ', '理由を見せる', 'なぜ今この値段か。納得できるか', IMG.market, "location.href='b.html'")}
-      ${gateCard('C ・ 竹と松', '二枚の札を見せる', '竹6,000と松10,000。上の札を選びたくなるか', IMG.fish1, "location.href='c.html'")}
-      ${gateCard('D ・ お得な日時', '枠の値差を見せる', '日と時間で値が違う。選びやすくなるか', IMG.kitchen, "location.href='d.html'")}
-      ${gateCard('E ・ 海からの実況', '海の便りを見せる', '今日の海が今日の値になる。ブランドになるか', IMG.boat, "location.href='e.html'")}
+      ${gateLink('A ・ 時価ボード', '値動きを見せる', '価格の動きそのものを主役に。また見に来たくなるか', IMG.seaDark, 'a.html')}
+      ${gateLink('B ・ 値のわけ', '理由を見せる', 'なぜ今この値段か。納得できるか', IMG.market, 'b.html')}
+      ${gateLink('C ・ 竹と松', '二枚の札を見せる', '竹6,000と松10,000。上の札を選びたくなるか', IMG.fish1, 'c.html')}
+      ${gateLink('D ・ お得な日時', '枠の値差を見せる', '日と時間で値が違うとしたら選びやすいか（枠別価格は未決の検証仮説）', IMG.kitchen, 'd.html')}
+      ${gateLink('E ・ 海からの実況', '海の便りを見せる', '今日の海が今日の値になる。ブランドになるか', IMG.boat, 'e.html')}
     </div>
     <div class="page" style="padding-top:0;min-height:auto">
       <div class="menu-head"><h2>共通の条件</h2><span>FIXED ・ ALL PATTERNS</span></div>
       <ul class="rules">
         <li><i>壱</i>竹＝額面6,000円（いま5,640円・額面比6%オフ）／松＝額面10,000円（いま8,900円・額面比11%オフ）。</li>
-        <li><i>弐</i>どの案から入っても、同じ予約フロー（札→日→刻→人数→10分キープ→確認→ダミー決済→札の受け取り）に合流します。</li>
+        <li><i>弐</i>どの案から入っても、同じ予約フロー（札→日→刻→人数→10分キープ→確認→ダミー決済→札の受け取り）に合流します。Dから入ったときだけ、枠別価格の実験（未決の検証仮説）がフローに引き継がれます。</li>
         <li><i>参</i>価格・残席・海況・写真は全案共通の検証用ダミーです。</li>
       </ul>
       <div style="margin-top:14px"><a class="btn ghost bordered" href="flow.html">共通予約フローだけを直接見る →</a></div>

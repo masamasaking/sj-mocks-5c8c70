@@ -20,11 +20,15 @@
 <script src="mvp.js"></script>
 <script>
 const state = { v: 'home', sheet: false, paid: false };
-let leftSec = NEXT_MIN * 60;
+// 次の正時までの残り＝CLOCK（全ページ共通の時計）から算出。夜間（21:00〜翌8:00）は据え置き表示。
+let leftSec = CLOCK.frozen ? 0 : CLOCK.secToNext;
+function fmtCd(s){ return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
 function tickCountdown(){
-  leftSec = Math.max(0, leftSec - 1);
+  if (CLOCK.frozen) return;
+  leftSec -= 1;
+  if (leftSec <= 0) leftSec = 3600; // 正時到達→次の正時へ（価格値はダミーのため据え置き）
   const el = document.getElementById('cdv');
-  if (el) el.textContent = String(Math.floor(leftSec / 60)).padStart(2, '0') + ':' + String(leftSec % 60).padStart(2, '0');
+  if (el) el.textContent = fmtCd(leftSec);
 }
 setInterval(tickCountdown, 1000);
 function boardBlock(tierKey){
@@ -33,7 +37,7 @@ function boardBlock(tierKey){
   const st = DAY_STATS[tierKey];
   const monPct = ((MONTH_AVG[tierKey] - t.now) / MONTH_AVG[tierKey] * 100).toFixed(1);
   return `<div class="idx">
-    <div class="ihead"><span>${tierKey === 'take' ? 'TAKE ・ 竹' : 'MATSU ・ 松'} ・ 額面 ${yen(t.face)}</span><span>${UPDATED_AT} 更新</span></div>
+    <div class="ihead"><span>${tierKey === 'take' ? 'TAKE ・ 竹' : 'MATSU ・ 松'} ・ 額面 ${yen(t.face)}</span><span>${CLOCK.lastUpdate} 更新</span></div>
     <div class="ibody">
       <div>
         <div class="iv mono">${yen(t.now)}<small class="${diff > 0 ? 'up' : ''}">${diff > 0 ? ' ▲+' + diff : ' ▼' + Math.abs(diff)}</small></div>
@@ -52,18 +56,22 @@ function boardBlock(tierKey){
 }
 const VIEWS = {
   home(){
-    return `${sbar()}<div class="page" style="padding-top:10px">
+    return `${sbarNow()}<div class="page" style="padding-top:10px">
       <div class="routepill">案A ・ 時価ボード</div>
       <div class="caps-h">ITTEKI<br>BOARD</div>
       <div class="sub-h">今日の席の値、出ています</div>
       <div class="count">
-        <div class="k">NEXT UPDATE IN ・ 次の値動きまで</div>
-        <div class="v mono" id="cdv">${String(NEXT_MIN).padStart(2, '0')}:00</div>
-        <div class="s">${updateRule()}</div>
+        ${CLOCK.frozen
+          ? `<div class="k">OVERNIGHT ・ 夜間据え置き</div>
+             <div class="v">据え置き中</div>
+             <div class="s">21:00の最終価格を翌8:00まで維持しています。${updateRule()}</div>`
+          : `<div class="k">NEXT UPDATE IN ・ 次の値動きまで</div>
+             <div class="v mono" id="cdv">${fmtCd(leftSec)}</div>
+             <div class="s">${updateRule()}</div>`}
       </div>
       ${boardBlock('take')}
       ${boardBlock('matsu')}
-      <div class="tier"><span>前回 ${UPDATED_AT} の更新で</span><span class="mono">竹 ▼60円 ・ 松 ▼100円</span></div>
+      <div class="tier"><span>前回 ${CLOCK.lastUpdate} の更新で</span><span class="mono">竹 ▼60円 ・ 松 ▼100円</span></div>
       <p class="note">値は上下しますが、購入価格が額面（竹6,000円・松10,000円）を超えることはありません。買った瞬間の価格で確定し、以降の変動は影響しません。</p>
       <div style="margin-top:18px">
         <button class="btn accent" onclick="goFlow({from:'a',tier:'take'})">竹 ${yen(TIERS.take.now)} で予約に進む</button>
