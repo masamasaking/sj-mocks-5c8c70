@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案A 時価ボード｜MVP入口五案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="../abc_20260704/abc.css">
+<link rel="stylesheet" href="mvp.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 入口五案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="../abc_20260704/jc.js"></script>
+<script src="mvp.js"></script>
+<script>
+const state = { v: 'home', sheet: false, paid: false };
+// カウントダウンは変数を持ち回らず、毎秒CLOCK（実時刻）から残りを再算出する。
+// タブのバックグラウンド化・タイマー遅延・正時越え（20:59→21:00、7:59→8:00含む）でも実時刻とずれない。
+function fmtCd(s){ return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function tickCountdown(){
+  const crossed = refreshClock(); // 実時刻から再算出（mvp.js）。正時・21:00・8:00越えはtrue
+  if (crossed) { render(); return; } // 更新時刻表示・据え置き表示ごと描き直す
+  const el = document.getElementById('cdv');
+  if (el) el.textContent = fmtCd(CLOCK.secToNext);
+}
+setInterval(tickCountdown, 1000);
+function boardBlock(tierKey){
+  const t = TIERS[tierKey];
+  const diff = t.now - PREV[tierKey];
+  const st = DAY_STATS[tierKey];
+  const monPct = ((MONTH_AVG[tierKey] - t.now) / MONTH_AVG[tierKey] * 100).toFixed(1);
+  return `<div class="idx">
+    <div class="ihead"><span>${tierKey === 'take' ? 'TAKE ・ 竹' : 'MATSU ・ 松'} ・ 額面 ${yen(t.face)}</span><span>${CLOCK.lastUpdate} 更新</span></div>
+    <div class="ibody">
+      <div>
+        <div class="iv mono">${yen(t.now)}<small class="${diff > 0 ? 'up' : ''}">${diff > 0 ? ' ▲+' + diff : ' ▼' + Math.abs(diff)}</small></div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#3f7a54;font-weight:600;letter-spacing:.08em;margin-top:2px">額面比 ${t.off}%オフ</div>
+      </div>
+      ${sparkArr(HIST7[tierKey])}
+    </div>
+    <div class="ibreak">
+      <div class="ibrow"><span>本日の高値</span><span class="mono">${yen(st.hi)}</span></div>
+      <div class="ibrow"><span>本日の安値</span><span class="mono">${yen(st.lo)}</span></div>
+      <div class="ibrow"><span>本日の平均</span><span class="mono">${yen(st.avg)}</span></div>
+      <div class="ibrow"><span>今月の平均提示より</span><span class="mono dn">${monPct}% お得</span></div>
+    </div>
+    <div class="irange"><span>直近7日の推移 ＝ 上の棒グラフ</span><span>平均＝今月の全提示価格の単純平均（モック内ダミー）</span></div>
+  </div>`;
+}
+const VIEWS = {
+  home(){
+    return `${sbarNow()}<div class="page" style="padding-top:10px">
+      <div class="routepill">案A ・ 時価ボード</div>
+      <div class="caps-h">ITTEKI<br>BOARD</div>
+      <div class="sub-h">今日の席の値、出ています</div>
+      <div class="count">
+        ${CLOCK.frozen
+          ? `<div class="k">OVERNIGHT ・ 夜間据え置き</div>
+             <div class="v">据え置き中</div>
+             <div class="s">21:00の最終価格を翌8:00まで維持しています。${updateRule()}</div>`
+          : `<div class="k">NEXT UPDATE IN ・ 次の値動きまで</div>
+             <div class="v mono" id="cdv">${fmtCd(CLOCK.secToNext)}</div>
+             <div class="s">${updateRule()}</div>`}
+      </div>
+      ${boardBlock('take')}
+      ${boardBlock('matsu')}
+      <div class="tier"><span>前回 ${CLOCK.lastUpdate} の更新で</span><span class="mono">竹 ▼60円 ・ 松 ▼100円</span></div>
+      <p class="note">値は上下しますが、購入価格が額面（竹6,000円・松10,000円）を超えることはありません。買った瞬間の価格で確定し、以降の変動は影響しません。</p>
+      <div style="margin-top:18px">
+        <button class="btn accent" onclick="goFlow({from:'a',tier:'take'})">竹 ${yen(TIERS.take.now)} で予約に進む</button>
+        <button class="btn ghost bordered" onclick="goFlow({from:'a',tier:'matsu'})">松 ${yen(TIERS.matsu.now)} で予約に進む</button>
+      </div>
+      ${mockNote()}
+      ${legalNote()}
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

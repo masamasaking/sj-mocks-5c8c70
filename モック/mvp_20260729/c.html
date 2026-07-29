@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案C 竹と松｜MVP入口五案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="../abc_20260704/abc.css">
+<link rel="stylesheet" href="mvp.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 入口五案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="../abc_20260704/jc.js"></script>
+<script src="mvp.js"></script>
+<script>
+const state = { v: 'home', tier: 'take', sheet: false, paid: false };
+function pickTier(k){ state.tier = k; render(); }
+function tierCard(k){
+  const t = TIERS[k];
+  return `<button type="button" class="tiercard ${k} ${state.tier === k ? 'sel' : ''}" onclick="pickTier('${k}')" aria-pressed="${state.tier === k}">
+    <div class="thead">${t.nm}</div>
+    <div class="face">額面 <s class="mono">${yen(t.face)}</s></div>
+    <div class="nowp">${yen(t.now)}</div>
+    <span class="offp">額面比 ${t.off}%オフ ・ −${yen(t.offYen).slice(1)}円</span>
+    <div class="trows">
+      <div class="trw"><span>当日の注文</span><b>額面 ${yen(t.face)} 分まで</b></div>
+      <div class="trw"><span>額面を超えた分</span><b>店内で追加決済</b></div>
+      <div class="trw"><span>額面に満たない分</span><b>差額返金なし</b></div>
+      <div class="trw"><span>最大割引率</span><b>${t.maxOff}%（仮置き）</b></div>
+    </div>
+  </button>`;
+}
+const VIEWS = {
+  home(){
+    const t = TIERS[state.tier];
+    return `${sbarNow()}<div class="page" style="padding-top:10px">
+      <div class="routepill">案C ・ 竹と松</div>
+      <div class="caps-h">TAKE<br>MATSU</div>
+      <div class="sub-h">ふたつの札、どちらで立つか</div>
+
+      <div class="cmp">${tierCard('take')}${tierCard('matsu')}</div>
+      <p class="note" style="text-align:center;margin-top:-4px">札に触れると選べます ・ どちらも同じカウンター、同じ握りです<br>価格は ${CLOCK.lastUpdate} 更新 ・ ${CLOCK.nextLabel}（価格値はダミー）</p>
+
+      <div class="menu-head" style="margin-top:26px"><h2>なぜ、松のほうが割引が深いのか</h2><span>WHY MATSU</span></div>
+      <div class="chapter open" style="margin-top:14px">
+        <div class="when">SEKKEI ・ 設計のはなし</div>
+        <h3>大きい札ほど、深く下げられるように作る</h3>
+        <div class="body">額面が大きいチケットほど<b>最大割引率を高く</b>設計しています（仮置き：竹8%・松12%。確定値は検討中）。先に大きく預けてもらえるほど、店は翌朝の仕入れに厚く張れる。その分を割引で返す、という考え方です。</div>
+      </div>
+      <div class="chapter open">
+        <div class="when">ERABIKATA ・ 選び方</div>
+        <h3>どちらが得かは、その日の使い方次第</h3>
+        <div class="body">軽くつまんで帰る日なら<b>竹</b>。おまかせを通しで、酒も合わせるなら<b>松</b>。額面に満たない分は返金されないので、<b>食べる額に近い札</b>を選ぶのがいちばん損がありません。</div>
+      </div>
+
+      <div class="tier"><span>いま選んでいる札</span><span class="mono">${t.nm} ・ ${yen(t.now)}（額面 ${yen(t.face)}）</span></div>
+
+      <div style="margin-top:14px">
+        <button class="btn accent" onclick="goFlow({from:'c',tier:state.tier})">${t.nm} ${yen(t.now)} で予約に進む</button>
+      </div>
+      ${mockNote()}
+      ${legalNote()}
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

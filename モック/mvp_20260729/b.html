@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>案B 値のわけ｜MVP入口五案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="../abc_20260704/abc.css">
+<link rel="stylesheet" href="mvp.css">
+</head>
+<body>
+<a class="backlink" href="index.html">← 入口五案</a>
+<div class="shell"><div id="app"></div></div>
+<script src="../abc_20260704/jc.js"></script>
+<script src="mvp.js"></script>
+<script>
+const state = { v: 'home', sheet: false, paid: false };
+const VIEWS = {
+  home(){
+    return `${sbarNow()}<div class="page" style="padding-top:10px">
+      <div class="routepill">案B ・ 値のわけ</div>
+      <div class="caps-h">NE NO<br>WAKE</div>
+      <div class="sub-h">安いのには、わけがある</div>
+
+      <div class="idx">
+        <div class="ihead"><span>いまの購入価格 ・ ${CLOCK.lastUpdate} 更新</span><span>${CLOCK.nextLabel}</span></div>
+        <div class="ibreak" style="margin-top:0;border-top:0">
+          <div class="ibrow"><span>竹 ・ 額面 ${yen(TIERS.take.face)}</span><span class="mono">${yen(TIERS.take.now)}（額面比 ${TIERS.take.off}%オフ）</span></div>
+          <div class="ibrow"><span>松 ・ 額面 ${yen(TIERS.matsu.face)}</span><span class="mono">${yen(TIERS.matsu.now)}（額面比 ${TIERS.matsu.off}%オフ）</span></div>
+        </div>
+      </div>
+
+      <div class="menu-head" style="margin-top:26px"><h2>今日、値が下がっている理由</h2><span>WHY ・ SAMPLE</span></div>
+      <div class="idx" style="margin-top:12px">
+        ${FACTORS.map(f => `
+        <div class="ibrow" style="padding:10px 14px">
+          <span><b style="color:var(--ink)">${f.nm}</b> ── ${f.now}<br>
+          <span style="font-size:10px;color:var(--mute)">${f.why}</span></span>
+          <span class="mono ${f.dir === 'dn' ? 'dn' : ''}">${f.d}</span>
+        </div>`).join('')}
+        <div class="irange"><span>−＝割引方向 ・ ±0＝影響小</span><span>合成して割引率を決める想定</span></div>
+      </div>
+
+      <div class="saying">波が穏やかな日は、船が出る。魚が揃う。円が高い日は、同じ金でいい魚が競れる。だから、席の値が下がる。──それだけの話です。</div>
+
+      <div class="rules-k" style="margin-top:26px">SAN-KAJO ・ 三つの約束</div>
+      <ul class="rules">
+        <li><i>壱</i>どんなに条件が悪い日でも、購入価格が額面（竹6,000円・松10,000円）を超えることはありません。悪い日は「割引が浅くなる」だけです。</li>
+        <li><i>弐</i>値の見直しは1時間にいちど。${updateRule()}</li>
+        <li><i>参</i>この値付けは、原価の厳密な連動ではありません。仕入れの実利と、海を感じてもらう演出を組み合わせた価格です。</li>
+      </ul>
+
+      <p class="note" style="margin-top:14px">※ 上の要因表示は、価格を理解してもらうための<b>説明例</b>です。実際の算定ロジックは検討中で、この画面は実データと連動していません。</p>
+
+      <div style="margin-top:18px">
+        <button class="btn accent" onclick="goFlow({from:'b',tier:'take'})">竹 ${yen(TIERS.take.now)} で予約に進む</button>
+        <button class="btn ghost bordered" onclick="goFlow({from:'b',tier:'matsu'})">松 ${yen(TIERS.matsu.now)} で予約に進む</button>
+      </div>
+      ${mockNote()}
+      ${legalNote()}
+    </div>`;
+  }
+};
+render();
+</script>
+</body>
+</html>

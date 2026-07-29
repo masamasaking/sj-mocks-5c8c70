@@ -1,0 +1,58 @@
+/* 対面MTG版 統合体験 追加スタイル
+   ベース= v2_washi/style.css + abc_20260704/abc.css + mvp_20260729/mvp.css
+   新テーマは作らない。段階表示・通しナビ・進行役の比較パネルの最小追加のみ。 */
+
+/* 段階ヘッダ（A3と同じ番号・名称） */
+.stghead{display:flex;align-items:baseline;gap:12px;margin-bottom:2px}
+.stghead .stgno{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.18em;
+  color:var(--enji);border:1px solid var(--enji);padding:3px 9px;white-space:nowrap}
+.stghead h2{font-size:21px;font-weight:700;letter-spacing:.18em}
+.story{font-size:11.5px;color:var(--mute);letter-spacing:.06em;line-height:2;margin:6px 0 16px}
+.story b{color:var(--ink-soft)}
+
+/* 通しナビ（前へ・現在地・次へ） */
+.walkpage{padding-bottom:150px}
+.walknav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:78;
+  display:flex;align-items:stretch;gap:1px;background:#3b382f;border-top:1px solid #3b382f;
+  padding-bottom:env(safe-area-inset-bottom)}
+.walknav button{flex:1;border:0;cursor:pointer;background:var(--ink);color:var(--paper);
+  font-family:var(--serif);font-size:12px;letter-spacing:.22em;padding:16px 4px}
+.walknav button:hover{background:var(--enji)}
+.walknav button:disabled{opacity:.35;cursor:default}
+.walknav button:disabled:hover{background:var(--ink)}
+.walknav .loc{flex:1.4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--ink);color:var(--paper);gap:1px}
+.walknav .loc .n{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;color:#E7C9A0}
+.walknav .loc .t{font-size:12px;letter-spacing:.2em;font-weight:600}
+
+/* 進行役用の控えめな比較ボタン */
+.cmpbtn{position:fixed;right:max(10px, calc(50% - 230px));bottom:calc(64px + env(safe-area-inset-bottom));z-index:79;
+  background:transparent;border:1px solid var(--line);color:var(--mute);cursor:pointer;
+  font-family:var(--serif);font-size:9.5px;letter-spacing:.2em;padding:6px 10px}
+.cmpbtn:hover{border-color:var(--enji);color:var(--enji)}
+
+/* 比較パネル（進行役用・元の段階に戻れる） */
+.cmpwrap{position:fixed;inset:0;z-index:90;background:rgba(13,12,10,.55);display:flex;align-items:flex-end;justify-content:center}
+.cmppanel{width:100%;max-width:480px;background:var(--paper);background-image:var(--grain);
+  border-top:1.5px solid var(--ink);padding:18px 20px calc(22px + env(safe-area-inset-bottom))}
+.cmppanel .ck{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.26em;color:var(--mute);
+  display:flex;justify-content:space-between;margin-bottom:10px}
+.cmppanel h3{font-size:15px;font-weight:700;letter-spacing:.16em;margin-bottom:4px}
+.cmppanel .cnote{font-size:10.5px;color:var(--mute);letter-spacing:.05em;line-height:1.9;margin-bottom:12px}
+.cmplinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cmplinks a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#F7F5EE;
+  padding:10px 12px;font-size:11.5px;letter-spacing:.08em}
+.cmplinks a:hover{border-color:var(--enji)}
+.cmplinks a small{display:block;font-family:"IBM Plex Mono",monospace;font-size:8.5px;color:var(--mute);letter-spacing:.14em;margin-top:2px}
+.cmptoggle{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  border:1px dashed var(--enji);background:rgba(142,31,47,.05);padding:10px 13px;margin-bottom:12px}
+.cmptoggle .tl{font-size:11px;color:var(--enji);letter-spacing:.06em;line-height:1.8}
+.cmptoggle button{border:1px solid var(--enji);background:transparent;color:var(--enji);cursor:pointer;
+  font-family:var(--serif);font-size:11px;letter-spacing:.14em;padding:7px 12px;white-space:nowrap}
+.cmptoggle button.on{background:var(--enji);color:#fff}
+
+/* 便り（06）の写真は既存 ch-ph を利用。ここでは高さ違いだけ */
+.ph-s{height:110px}
+
+.cmpbtn:focus-visible,.walknav button:focus-visible,.cmplinks a:focus-visible,.cmptoggle button:focus-visible{
+  outline:2px solid var(--enji);outline-offset:2px}
