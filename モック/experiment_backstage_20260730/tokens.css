@@ -1,0 +1,26 @@
+/* BACKSTAGE デザイントークン
+   表（客側）= journeys_20260704/v2_washi/style.css の和紙・墨・臙脂・木札を継承した値。
+   裏（店側）= 板場の帳場。同じ墨の世界の中で、速さと押しやすさに振った面。
+   値の出どころ: 表の色は v2_washi、木札は同 .tagcard、緑は mvp_20260729 の額面比表示色。 */
+:root{
+  /* 表：和紙の世界（v2_washi 由来） */
+  --paper:#F0EEE8; --paper-2:#E7E4DA; --ink:#1A1714; --ink-soft:#4c463c;
+  --enji:#8E1F2F; --gold:#A98D55; --line:#CFC9BB; --mute:#8b8577;
+  --night:#0D0C0A; --night-text:#EDE8DC; --night-sub:#cfc7b8; --night-dim:#8a8172;
+  --ok:#3f7a54;
+  /* 木札（v2_washi .tagcard 由来） */
+  --wood-1:#C89B62; --wood-2:#A87B45; --wood-ink:#3A2415;
+  --tag-clip:polygon(50% 0,90% 4%,100% 12%,100% 100%,0 100%,0 12%,10% 4%);
+  /* 裏：板場の帳場（本実験の新設。墨と煤の面） */
+  --ita-bg:#17140F; --ita-panel:#211D15; --ita-panel-2:#2A251B;
+  --ita-line:#3D372A; --ita-text:#E8E2D4; --ita-sub:#A79E8B; --ita-dim:#6E6654;
+  --ita-sel:#F2EFE7;            /* 選択チップの面（色だけに頼らず✓と太枠も併用する） */
+  --ita-sel-ink:#17140F;
+  /* 書体（既存モックと共通） */
+  --serif:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  --mono:"IBM Plex Mono",monospace;
+  --caps:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  /* 寸法 */
+  --tap:52px;                   /* 濡れた手でも押せる最小タップ高 */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>裏と表｜BACKSTAGE実験 20260730</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="backstage.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="tb-title">裏の30秒が、表の一日になる<span class="tb-sub">BACKSTAGE ・ 検証用ダミー</span></div>
+    <button class="reset" id="reset" type="button">はじめから</button>
+  </header>
+
+  <!-- 表裏の切替（札を裏返す）。公開時は自動で表へ返る -->
+  <div class="faceswitch">
+    <button type="button" id="fs-ura" aria-pressed="true" aria-controls="face-ura">裏 ・ 板場</button>
+    <button type="button" id="fs-omote" aria-pressed="false" aria-controls="face-omote">表 ・ 席札</button>
+  </div>
+
+  <div class="stagebox" id="stagebox">
+
+    <!-- ============ 裏：板場の帳場（店側・30秒運用） ============ -->
+    <section class="face face-ura" id="face-ura" aria-label="裏 板場の帳場（店側）">
+      <div class="u-head">
+        <h2 tabindex="-1" id="ura-h">板場の帳場</h2>
+        <div class="u-meter mono" id="meter">経過 --:-- ・ 操作 0</div>
+      </div>
+      <div class="u-last" id="lastpub">前回の便りから ─</div>
+
+      <div class="u-step">
+        <div class="u-k"><span class="mono">1</span>出来事</div>
+        <div class="u-chips ev4" id="evrow"></div>
+      </div>
+
+      <div class="u-step" id="factstep" hidden>
+        <div class="u-k"><span class="mono">2</span>事実 <small>3個まで ・ 分からないことは「不明」「確認中」を選ぶ ・ 選ばなければ書かれません</small></div>
+        <div class="u-chips" id="factrow"></div>
+      </div>
+
+      <div class="u-step" id="photostep" hidden>
+        <div class="u-k"><span class="mono">3</span>写真 <small>撮る時間がなければ「写真なし」のまま</small></div>
+        <div class="u-photos" id="photorow"></div>
+      </div>
+
+      <div class="u-step" id="memostep" hidden>
+        <div class="u-k"><span class="mono">4</span>ひとこと <small>必要なときだけ ・ 40字まで</small></div>
+        <textarea id="memo" maxlength="40" rows="2" placeholder="（空欄のままでかまいません）"></textarea>
+        <div class="u-count mono"><span id="memocount">0</span>/40</div>
+      </div>
+
+      <div class="u-step" id="prevstep" hidden>
+        <div class="u-k"><span class="mono">5</span>客側の見え方 <small>この下書きのまま届きます。勝手に書き足しません</small></div>
+        <div class="u-preview" id="preview"></div>
+      </div>
+
+      <button class="u-publish" id="publish" type="button" disabled>公開する</button>
+      <p class="u-note" id="pubnote">出来事を選ぶと、下書きができます</p>
+
+      <div class="u-aux">
+        <button class="u-auxbtn" type="button" id="henkou">予約変更を反映（刻限 19時→20時・検証用）</button>
+      </div>
+
+      <div class="u-log" id="logbox" hidden>
+        <div class="u-k">更新の記録 <small>実測＝最初の入力タップから公開ボタンまで ・ 数えるのは選択と入力の操作（表裏の切替・スクロールは含まない）</small></div>
+        <div id="loglist"></div>
+      </div>
+    </section>
+
+    <!-- ============ 表：席札（客側・Living Ticketの世界） ============ -->
+    <section class="face face-omote" id="face-omote" aria-label="表 席札（客側）" hidden>
+      <div class="o-sky" aria-hidden="true"><div class="o-veil"></div></div>
+      <div class="o-inner">
+        <h2 tabindex="-1" id="omote-h" class="o-brand"></h2>
+
+        <div class="o-tag">
+          <div class="o-mon" id="o-mon"></div>
+          <div class="o-ttl">席 札</div>
+          <div class="o-code mono">NO. 0731-19</div>
+          <div class="o-row"><span>日付</span><b>七月三一日（金）</b></div>
+          <div class="o-row"><span>刻限</span><b id="o-slot">一九時 ・ 二巡目</b></div>
+          <div class="o-row"><span>値</span><b>¥5,640 ・ 竹 ・ 固定</b></div>
+          <div class="o-row o-dyn" id="o-shuyaku" hidden><span>主役</span><b></b></div>
+          <div class="o-row o-dyn" id="o-shitaku" hidden><span>支度</span><b></b></div>
+        </div>
+
+        <div class="o-journey">
+          <div class="o-dots" id="o-dots"></div>
+          <div class="o-where" id="o-where"></div>
+        </div>
+
+        <div class="o-letters" id="o-letters"></div>
+        <p class="o-note">便り・写真・時刻は検証用ダミー。実送信はありません。</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 公開直後の取り消し（10秒） -->
+  <button class="undopill" id="undopill" type="button" hidden>取り消す ・ <span class="mono" id="undoleft">10</span></button>
+
+  <div class="visually-hidden" role="status" id="alive"></div>
+
+  <p class="legal">価格・便り・写真・時刻・残席は、すべて検証用ダミーです。実データ・実送信・実決済とは連動していません。</p>
+</div>
+
+<script src="../abc_20260704/jc.js"></script>
+<script src="backstage.js"></script>
+</body>
+</html>
