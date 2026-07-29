@@ -1,0 +1,225 @@
+/* 生きている席札 — 実験専用CSS
+   ベース = ../journeys_20260704/v2_washi/style.css（トークン・.btn・書体）
+   主役 .hero は1枚の要素のまま、data-form で 白紙→値幅→時価→席札 へ姿を変える。
+   木札の色・形は v2_washi の .tagcard（既存の席札表現）を継承。 */
+
+.lt-shell{background:#0D0C0A;color:#EDE8DC}
+.stage{position:relative;min-height:100dvh;display:flex;flex-direction:column}
+
+/* ---- 情景 ---- */
+.skywrap{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1.1s ease;filter:saturate(.68) contrast(1.03)}
+.sky.on{opacity:1}
+.veil{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(13,12,10,.74),rgba(13,12,10,.42) 42%,rgba(13,12,10,.88) 82%)}
+/* 水面のゆらぎ。1層だけ・ごく淡く */
+.swell{position:absolute;inset:0;opacity:.16;mix-blend-mode:screen;
+  background:radial-gradient(60% 30% at 30% 46%,rgba(237,232,220,.5),transparent 70%);
+  animation:swell 26s ease-in-out infinite alternate}
+@keyframes swell{from{transform:translateX(-6%) scaleY(1)}to{transform:translateX(7%) scaleY(1.14)}}
+
+/* ---- 上部 ---- */
+.reset{position:absolute;top:14px;right:16px;z-index:5;background:none;border:0;cursor:pointer;
+  font-family:var(--serif);font-size:10px;letter-spacing:.22em;color:#7d7565;padding:8px 0}
+.head{position:relative;z-index:2;padding:52px 24px 0}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px;color:#EDE8DC}
+.brand svg{width:20px;height:20px;flex:0 0 auto}
+.brand span{font-size:12px;letter-spacing:.3em;font-weight:600}
+.brand span .en{font-family:var(--caps);font-size:8px;letter-spacing:.3em;color:#8d8672;display:block;margin-top:2px;font-weight:400}
+.phase-k{font-family:var(--caps);font-size:9px;letter-spacing:.42em;color:#b6ad9c}
+.phase-t{font-size:clamp(20px,5.8vw,24px);font-weight:600;letter-spacing:.12em;line-height:1.8;margin-top:8px;
+  color:#EDE8DC;text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.phase-s{font-size:12px;color:#cfc7b8;letter-spacing:.1em;line-height:2.1;margin-top:8px;max-width:24em}
+.head .fx{animation:fin .6s ease both}
+
+/* ---- 主役の札 ---- */
+.heroWrap{position:relative;z-index:2;padding:20px 24px 132px;flex:1}
+.hero{max-width:340px;margin:0 auto;position:relative;background:var(--paper);background-image:var(--grain);
+  border:1.5px solid rgba(26,23,20,.9);box-shadow:0 26px 60px rgba(0,0,0,.55);color:var(--ink);
+  clip-path:polygon(50% 0,90% 0,100% 0,100% 100%,0 100%,0 0,10% 0);
+  transition:clip-path 1.2s cubic-bezier(.6,0,.2,1),border-color 1.2s ease}
+/* 木札の層。確定の瞬間に浮かび上がる（グラデはtransition不可のためopacityで） */
+.hero::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;
+  background:repeating-linear-gradient(94deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px),
+  linear-gradient(168deg,#C89B62,#A87B45 75%)}
+.hero.as-tag{clip-path:polygon(50% 0,90% 4%,100% 12%,100% 100%,0 100%,0 12%,10% 4%);border-color:transparent}
+.hero.as-tag::before{opacity:1}
+.hv{position:relative;display:none}
+.hero[data-form="blank"] #hv-blank,.hero[data-form="range"] #hv-range,
+.hero[data-form="board"] #hv-board,.hero[data-form="tag"] #hv-tag{display:block;animation:fin .5s ease both}
+
+.h-head{position:relative;display:flex;justify-content:space-between;background:var(--ink);color:var(--paper);
+  font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.2em;padding:6px 12px;
+  transition:opacity .6s ease}
+.hero.as-tag .h-head{opacity:0;height:0;padding:0;overflow:hidden}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* 前夜：白紙の札 */
+.h-blank{padding:22px 18px 16px;text-align:center}
+.bigdash{font-family:"IBM Plex Mono",monospace;font-size:34px;color:var(--mute);letter-spacing:.2em}
+.bigcap{font-size:11px;letter-spacing:.3em;color:var(--ink-soft);margin:6px 0 14px}
+.hrows{text-align:left;border-top:1px solid var(--line)}
+.hrow{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft);
+  padding:8px 2px;border-bottom:1px dashed var(--line);letter-spacing:.05em}
+.hrow b{font-weight:600;color:var(--ink)}
+
+/* 今朝：値の幅 */
+.h-range{padding:14px 18px 16px}
+.rngk{font-family:var(--caps);font-size:8.5px;letter-spacing:.3em;color:var(--mute);margin:14px 0 8px;text-align:center}
+.rng{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px}
+.rng span{font-weight:700;letter-spacing:.1em}
+.rng i{flex:1;height:2px;background:var(--line);position:relative}
+.rng i em{position:absolute;top:-2px;height:6px;background:var(--enji);opacity:.75;left:34%;right:22%}
+.rng b{font-size:11.5px;font-weight:600;white-space:nowrap}
+
+/* いま：時価 */
+.h-board{padding:6px 0 12px}
+.trow{display:flex;align-items:baseline;gap:10px;width:100%;padding:13px 16px;cursor:pointer;
+  background:transparent;border:0;border-bottom:1px dashed var(--line);
+  font-family:var(--serif);color:var(--ink);text-align:left}
+.trow .tn{font-size:17px;font-weight:700;letter-spacing:.1em}
+.trow .tn small{display:block;font-family:var(--caps);font-size:8px;letter-spacing:.2em;color:var(--mute);font-weight:400;margin-top:2px}
+.trow .tp{margin-left:auto;font-size:21px;font-weight:600}
+.trow .to{font-size:9.5px;color:#3f7a54;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.trow[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--enji)}
+.trow[aria-pressed="true"] .tp{color:var(--enji)}
+.brow2{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:12px 16px 0}
+.spark{display:flex;align-items:flex-end;gap:3px;height:30px}
+.spark i{width:7px;background:#D8D2C2;display:block}
+.spark i.hi{background:var(--enji)}
+.cd{text-align:right}
+.cdk{display:block;font-family:var(--caps);font-size:8px;letter-spacing:.24em;color:var(--mute);margin-bottom:2px}
+.cd b{font-size:15px;font-weight:600}
+.bnote{font-size:10px;color:var(--mute);letter-spacing:.06em;padding:10px 16px 0;line-height:1.9}
+
+/* 確定の静止：数字が止まり、選ばなかった行が引いていく */
+.hero.freeze .spark,.hero.freeze .cd,.hero.freeze .bnote{opacity:.18;transition:opacity .7s ease}
+.hero.freeze .trow{transition:opacity .7s ease}
+.hero.freeze .trow[aria-pressed="false"]{opacity:.14}
+
+/* 席札：刻印が一行ずつ完成する */
+.h-tag{padding:20px 20px 18px;color:#3A2415;text-align:center}
+.erow{opacity:0;transform:translateY(4px);transition:opacity .5s ease,transform .5s ease}
+.erow.on{opacity:1;transform:none}
+.e-mon svg{width:38px;height:38px;margin:0 auto 6px;display:block}
+.e-ttl{font-size:15px;letter-spacing:.4em;font-weight:700;text-indent:.4em}
+.e-code{font-size:16px;letter-spacing:.22em;margin:6px 0 10px}
+.e-line{display:flex;justify-content:space-between;font-size:12.5px;letter-spacing:.08em;
+  border-top:1px solid rgba(58,36,21,.3);padding:8px 2px;text-align:left}
+.e-line b{font-weight:700}
+.e-price b{font-size:14px}
+.e-fix{font-family:var(--caps);font-size:8px;letter-spacing:.3em;color:rgba(58,36,21,.75);margin-top:10px}
+.e-qr{display:none;margin-top:14px;border-top:1px solid rgba(58,36,21,.3);padding-top:14px}
+.e-qr.on{display:block;animation:fin .6s ease both}
+.qrbox{width:132px;height:132px;background:#fff;border:1px solid rgba(58,36,21,.4);padding:9px;margin:0 auto}
+.qrbox svg{display:block;width:100%;height:100%}
+.qcap{font-size:8px;letter-spacing:.16em;color:rgba(58,36,21,.7);margin-top:6px}
+.qsay{font-size:12px;letter-spacing:.14em;margin-top:8px;font-weight:600}
+
+/* ---- CTA ---- */
+.cta{max-width:340px;margin:16px auto 0;display:none}
+.cta.on{display:block;animation:fin .6s ease both}
+.cta .btn{box-shadow:0 14px 34px rgba(0,0,0,.4)}
+
+/* ---- 便り ---- */
+.letters{max-width:340px;margin:0 auto}
+.letter{display:none;background:rgba(240,238,232,.95);background-image:var(--grain);border:1px solid var(--line);
+  padding:12px 14px;margin-top:12px;color:var(--ink);gap:12px;align-items:flex-start;
+  box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.letter.on{display:flex;animation:fin .7s ease both}
+.letter>div:first-child{flex:1}
+.lk{font-size:8.5px;letter-spacing:.2em;color:var(--mute)}
+.lt{font-size:13.5px;font-weight:700;letter-spacing:.1em;margin-top:3px}
+.lb{font-size:11.5px;color:var(--ink-soft);letter-spacing:.05em;line-height:1.95;margin-top:4px}
+.lph{flex:0 0 auto;width:52px;height:52px;background-size:cover;background-position:center;
+  border:1px solid var(--line);filter:saturate(.8) sepia(.08)}
+
+.legal-l{max-width:340px;margin:18px auto 0;font-size:9px;color:#5c574c;letter-spacing:.08em;line-height:1.9;text-align:center}
+
+/* ---- 確定のことば ---- */
+.mline{position:fixed;left:0;right:0;bottom:150px;z-index:6;text-align:center;pointer-events:none;
+  font-size:15px;letter-spacing:.3em;color:#EDE8DC;text-shadow:0 1px 22px rgba(0,0,0,.7);
+  opacity:0;transition:opacity 1.2s ease}
+.mline.on{opacity:1}
+
+/* 確定の瞬間：情景としつらえが静かに引く */
+.stage.mmt .head,.stage.mmt .band,.stage.mmt .legal-l,.stage.mmt .reset{opacity:.12;transition:opacity .8s ease;pointer-events:none}
+.stage.mmt .veil{background:linear-gradient(180deg,rgba(13,12,10,.86),rgba(13,12,10,.66) 42%,rgba(13,12,10,.94) 82%)}
+.stage .veil{transition:background 1s ease}
+
+/* ---- 時の帯 ---- */
+.band{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:4;
+  background:linear-gradient(180deg,transparent,rgba(13,12,10,.94) 34%);
+  padding:26px 20px calc(12px + env(safe-area-inset-bottom))}
+.stops{display:flex;justify-content:space-between;margin-bottom:6px}
+.stop{background:none;border:0;cursor:pointer;font-family:var(--serif);font-size:10px;letter-spacing:.14em;
+  color:#8a8172;padding:10px 2px;min-width:2.4em;text-align:center}
+.stop.on{color:#EDE8DC;font-weight:600}
+.stop.fut{display:none}
+.band.wide .stop.fut{display:block;animation:fin .8s ease both}
+.scrub{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer;display:block}
+.scrub::-webkit-slider-runnable-track{height:2px;background:#3b382f}
+.scrub::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;
+  background:#EDE8DC;border:2px solid #0D0C0A;box-shadow:0 0 0 1px #6d6557,0 4px 12px rgba(0,0,0,.5);margin-top:-7px}
+.scrub::-moz-range-track{height:2px;background:#3b382f}
+.scrub::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#EDE8DC;border:2px solid #0D0C0A;
+  box-shadow:0 0 0 1px #6d6557,0 4px 12px rgba(0,0,0,.5)}
+.bandhint{font-size:9.5px;letter-spacing:.2em;color:#7d7565;text-align:center;margin-top:5px}
+
+/* ---- 予約シート ---- */
+.lt-sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(13,12,10,.58);animation:fin .3s ease both}
+.lt-sheet[hidden]{display:none}
+.lt-sheet .sheet{width:100%;max-width:480px;background:#101010;color:#F5F4F1;border-radius:18px 18px 0 0;
+  padding:16px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+.lt-sheet .sheet{position:relative}
+.lt-sheet .grab{width:38px;height:4px;border-radius:3px;background:#3a3a3a;margin:0 auto 14px}
+.s-close{position:absolute;top:12px;right:16px;background:none;border:0;cursor:pointer;
+  font-family:var(--serif);font-size:10.5px;letter-spacing:.18em;color:#8a8884;padding:8px 0}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.s-title{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#b8b6b1;
+  border-bottom:1px solid #262626;padding-bottom:10px}
+.s-title b{color:#F5F4F1;font-size:16px;font-weight:600}
+.s-k{font-family:var(--caps);font-size:8.5px;letter-spacing:.3em;color:#8a8884;margin:14px 0 7px}
+.s-chips{display:flex;gap:8px}
+.schip{flex:1;background:#1a1a1a;border:1px solid #2e2e2e;color:#d8d6d1;cursor:pointer;
+  font-family:var(--serif);font-size:12.5px;letter-spacing:.06em;padding:10px 4px;text-align:center}
+.schip small{display:block;font-size:9px;color:#8a8884;margin-top:2px;letter-spacing:.08em}
+.schip[aria-pressed="true"]{border-color:var(--enji);color:#fff;background:rgba(142,31,47,.16)}
+.schip[aria-pressed="true"] small{color:#d9a3ab}
+.s-note{font-size:10.5px;color:#8a8884;letter-spacing:.08em;margin-top:12px}
+.s-lock{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;
+  border:1px solid rgba(200,106,84,.55);padding:11px 13px;color:#C86A54;font-size:11.5px;letter-spacing:.06em}
+.s-lock b{font-size:17px;font-weight:600;white-space:nowrap}
+.lt-sheet .apay{font-family:var(--serif);display:block;width:100%;background:#F5F4F1;color:#0D0C0A;border:0;
+  border-radius:8px;font-size:14px;font-weight:600;letter-spacing:.2em;padding:15px 8px;margin-top:14px;cursor:pointer}
+.lt-sheet .apay:disabled{opacity:.5}
+.s-hint{text-align:center;font-size:10px;color:#8a8884;margin-top:10px;letter-spacing:.06em;line-height:1.9}
+
+/* ---- 操作の可視・寸法 ---- */
+.trow:focus-visible,.stop:focus-visible,.schip:focus-visible,.reset:focus-visible,
+.apay:focus-visible,.btn:focus-visible{outline:2px solid var(--enji);outline-offset:2px}
+.scrub:focus-visible{outline:2px solid var(--enji);outline-offset:4px}
+@media(max-width:355px){
+  .stop{font-size:9px;letter-spacing:.06em;min-width:2em}
+  .btn{letter-spacing:.16em;font-size:13px;padding:17px 8px}
+  .trow{flex-wrap:wrap;row-gap:2px}
+  .trow .tp{font-size:18px}
+}
+
+/* ---- アニメーション停止（OS設定 と ?rm=1（body.rm）で同じ範囲を止める） ---- */
+@media(prefers-reduced-motion:reduce){
+  .swell{animation:none}
+  .sky,.hero,.hero::before,.h-head,.erow,.mline,.stage .veil,
+  .stage.mmt .head,.stage.mmt .band,.stage.mmt .legal-l{transition:none}
+  .cta.on,.letter.on,.e-qr.on,.band.wide .stop.fut,.head .fx,.lt-sheet,
+  .hero[data-form="blank"] #hv-blank,.hero[data-form="range"] #hv-range,
+  .hero[data-form="board"] #hv-board,.hero[data-form="tag"] #hv-tag{animation:none}
+}
+body.rm .swell{animation:none}
+body.rm .sky,body.rm .hero,body.rm .hero::before,body.rm .h-head,body.rm .erow,body.rm .mline,
+body.rm .stage .veil,body.rm .stage.mmt .head,body.rm .stage.mmt .band,body.rm .stage.mmt .legal-l{transition:none}
+body.rm .cta.on,body.rm .letter.on,body.rm .e-qr.on,body.rm .band.wide .stop.fut,body.rm .head .fx,body.rm .lt-sheet,
+body.rm .hero[data-form="blank"] #hv-blank,body.rm .hero[data-form="range"] #hv-range,
+body.rm .hero[data-form="board"] #hv-board,body.rm .hero[data-form="tag"] #hv-tag{animation:none}

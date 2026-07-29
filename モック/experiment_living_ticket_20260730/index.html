@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>生きている席札｜実験 20260730</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journeys_20260704/v2_washi/style.css">
+<link rel="stylesheet" href="living.css">
+</head>
+<body>
+<div class="shell lt-shell">
+  <div class="stage" id="stage">
+
+    <!-- 情景（写真は既存モックの素材を再利用。すべて検証用ダミー） -->
+    <div class="skywrap" aria-hidden="true">
+      <div class="sky" id="sky-boat"></div>
+      <div class="sky" id="sky-market"></div>
+      <div class="sky" id="sky-sea"></div>
+      <div class="sky" id="sky-kitchen"></div>
+      <div class="sky" id="sky-anago"></div>
+      <div class="veil"></div>
+      <div class="swell"></div>
+    </div>
+
+    <button class="reset" id="reset" type="button">はじめから</button>
+
+    <header class="head">
+      <div class="brand" id="brandrow"></div>
+      <div class="phase-k" id="pk">NOW ・ いま</div>
+      <h1 class="phase-t" id="ph1">今日の値、出ています</h1>
+      <p class="phase-s" id="psub">海と市場から生まれた値です。選んだ瞬間に、止まります。</p>
+    </header>
+
+    <main class="heroWrap">
+      <!-- 主役。この1枚が 白紙 → 値幅 → 時価 → 席札 → 来店証 へ姿を変える -->
+      <div class="hero" id="hero" data-form="board">
+
+        <div class="h-head" id="hhead"><span id="hhk">GORI SUSHI ・ 今日の値</span><span id="hhr"></span></div>
+
+        <!-- 前夜：まだ値のない札 -->
+        <div class="h-blank hv" id="hv-blank">
+          <div class="bigdash">──</div>
+          <div class="bigcap">値は、まだ海の上</div>
+          <div class="hrows">
+            <div class="hrow"><span>玄界灘</span><b>波 1.0m ・ 穏やか</b></div>
+            <div class="hrow"><span>北西の風</span><b>3 m/s</b></div>
+            <div class="hrow"><span>出港</span><b>三隻</b></div>
+          </div>
+        </div>
+
+        <!-- 今朝：仕入れが決まり、値の幅が生まれる -->
+        <div class="h-range hv" id="hv-range">
+          <div class="hrows">
+            <div class="hrow"><span>クエ ・ 糸島</span><b>一本釣り 4.2kg</b></div>
+            <div class="hrow"><span>煮穴子 ・ 対馬</span><b>看板</b></div>
+            <div class="hrow"><span>ほか</span><b>十二種</b></div>
+          </div>
+          <div class="rngk">今日はこの幅で動きます</div>
+          <div class="rng"><span>竹</span><i><em id="rng-take"></em></i><b class="mono">¥5,520 – ¥5,880</b></div>
+          <div class="rng"><span>松</span><i><em id="rng-matsu"></em></i><b class="mono">¥8,800 – ¥9,300</b></div>
+        </div>
+
+        <!-- いま：時価。選んだ瞬間の値で止まる -->
+        <div class="h-board hv" id="hv-board">
+          <button class="trow" type="button" id="tr-take" aria-pressed="true" aria-label="竹 5,640円 額面比6%オフ を選ぶ">
+            <span class="tn">竹<small>TAKE ・ 額面 ¥6,000</small></span>
+            <span class="tp mono">¥5,640</span>
+            <span class="to">額面比 6%オフ</span>
+          </button>
+          <button class="trow" type="button" id="tr-matsu" aria-pressed="false" aria-label="松 8,900円 額面比11%オフ を選ぶ">
+            <span class="tn">松<small>MATSU ・ 額面 ¥10,000</small></span>
+            <span class="tp mono">¥8,900</span>
+            <span class="to">額面比 11%オフ</span>
+          </button>
+          <div class="brow2">
+            <div class="spark" id="spark" role="img" aria-label="直近7日の価格推移（検証用ダミー）"></div>
+            <div class="cd"><span class="cdk" id="cdk">次の値動きまで</span><b class="mono" id="cdv">--:--</b></div>
+          </div>
+          <p class="bnote">値は上下しますが、額面を超えることはありません。</p>
+        </div>
+
+        <!-- 席札：予約が確定すると、上の札がこの姿へ変わる -->
+        <div class="h-tag hv" id="hv-tag">
+          <div class="erow e-mon" id="e-mon"></div>
+          <div class="erow e-ttl">席 札</div>
+          <div class="erow e-code mono" id="e-code">NO. ----</div>
+          <div class="erow e-line"><span>日付</span><b id="e-date">─</b></div>
+          <div class="erow e-line"><span>刻限</span><b id="e-slot">─</b></div>
+          <div class="erow e-line"><span>人数</span><b>一名</b></div>
+          <div class="erow e-line e-price"><span>値</span><b id="e-price">─</b></div>
+          <div class="erow e-fix" id="e-fix">この値で固定 ・ もう動きません</div>
+          <div class="e-qr" id="e-qr">
+            <div class="qrbox" id="qrbox"></div>
+            <div class="qcap mono">DUMMY QR ・ 読み取り不可</div>
+            <div class="qsay">この札を、そのまま見せてください</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 予約への入口（「いま」でだけ現れる） -->
+      <div class="cta" id="cta">
+        <button class="btn accent" type="button" id="go">この値で席を取る</button>
+      </div>
+
+      <!-- 便り（予約後、席札の下に積もる） -->
+      <div class="letters" id="letters">
+        <div class="letter" id="lt-0">
+          <div><div class="lk mono">21:40 ・ 船</div><div class="lt">玄界灘へ、出ました</div>
+          <div class="lb">あなたの寿司は、まだ海の上です。波は穏やか。良い夜です。</div></div>
+        </div>
+        <div class="letter" id="lt-1">
+          <div><div class="lk mono">06:15 ・ 市場</div><div class="lt">競り、勝ちました</div>
+          <div class="lb">クエ 4.2kg・糸島の一本釣り。あなたの一貫になります。</div></div>
+          <div class="lph" id="lph-1"></div>
+        </div>
+        <div class="letter" id="lt-2">
+          <div><div class="lk mono">15:30 ・ 板場</div><div class="lt">たき始めました</div>
+          <div class="lb">煮穴子、対馬。柳橋に、湯気が立っています。</div></div>
+          <div class="lph" id="lph-2"></div>
+        </div>
+      </div>
+
+      <p class="legal-l" id="legal">価格・残席・海況・写真・便りは、すべて検証用ダミーです。実データ・実運用とは連動していません。</p>
+    </main>
+
+    <!-- 確定の瞬間のことば -->
+    <div class="mline" id="mline">ここからは、あなたの寿司です</div>
+    <div class="visually-hidden" role="status" id="alive"></div>
+
+    <!-- 時の帯 -->
+    <footer class="band" id="band">
+      <div class="stops" id="stops"></div>
+      <input class="scrub" id="scrub" type="range" min="0" max="2" step="1" value="2" aria-label="時の帯">
+      <div class="bandhint" id="bandhint">帯を右へ送ると、時が進みます</div>
+    </footer>
+  </div>
+
+  <!-- 予約シート：10分ロック → 確定 -->
+  <div class="sheet-wrap lt-sheet" id="sheetwrap" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="予約の確定">
+      <div class="grab"></div>
+      <button class="s-close" type="button" id="s-close">閉じる</button>
+      <div class="s-title"><span>伍り寿し 柳橋</span><b id="s-price" class="mono">竹 ¥5,640</b></div>
+      <div class="s-k">日付</div>
+      <div class="s-chips" id="s-dates"></div>
+      <div class="s-k">刻限 ・ 1枠1時間</div>
+      <div class="s-chips" id="s-slots"></div>
+      <div class="s-note">一名 ・ 1枚＝1名（検証用の仮定です）</div>
+      <div class="s-lock" id="s-lock"><span id="s-lockmsg">この値を、お預かりしています</span><b class="mono" id="s-lockv">10:00</b></div>
+      <button class="apay" type="button" id="s-confirm">この値で確定する</button>
+      <div class="s-hint">ダミー決済です。カードへの請求はありません。確定後、値は二度と動きません。</div>
+    </div>
+  </div>
+</div>
+
+<script src="../abc_20260704/jc.js"></script>
+<script src="living.js"></script>
+</body>
+</html>
