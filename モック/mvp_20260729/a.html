@@ -20,15 +20,14 @@
 <script src="mvp.js"></script>
 <script>
 const state = { v: 'home', sheet: false, paid: false };
-// 次の正時までの残り＝CLOCK（全ページ共通の時計）から算出。夜間（21:00〜翌8:00）は据え置き表示。
-let leftSec = CLOCK.frozen ? 0 : CLOCK.secToNext;
+// カウントダウンは変数を持ち回らず、毎秒CLOCK（実時刻）から残りを再算出する。
+// タブのバックグラウンド化・タイマー遅延・正時越え（20:59→21:00、7:59→8:00含む）でも実時刻とずれない。
 function fmtCd(s){ return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
 function tickCountdown(){
-  if (CLOCK.frozen) return;
-  leftSec -= 1;
-  if (leftSec <= 0) leftSec = 3600; // 正時到達→次の正時へ（価格値はダミーのため据え置き）
+  const crossed = refreshClock(); // 実時刻から再算出（mvp.js）。正時・21:00・8:00越えはtrue
+  if (crossed) { render(); return; } // 更新時刻表示・据え置き表示ごと描き直す
   const el = document.getElementById('cdv');
-  if (el) el.textContent = fmtCd(leftSec);
+  if (el) el.textContent = fmtCd(CLOCK.secToNext);
 }
 setInterval(tickCountdown, 1000);
 function boardBlock(tierKey){
@@ -66,7 +65,7 @@ const VIEWS = {
              <div class="v">据え置き中</div>
              <div class="s">21:00の最終価格を翌8:00まで維持しています。${updateRule()}</div>`
           : `<div class="k">NEXT UPDATE IN ・ 次の値動きまで</div>
-             <div class="v mono" id="cdv">${fmtCd(leftSec)}</div>
+             <div class="v mono" id="cdv">${fmtCd(CLOCK.secToNext)}</div>
              <div class="s">${updateRule()}</div>`}
       </div>
       ${boardBlock('take')}
