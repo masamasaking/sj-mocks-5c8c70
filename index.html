@@ -17,6 +17,31 @@ body{background:var(--paper);background-image:var(--grain);color:var(--ink);
   font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;line-height:1.9;-webkit-text-size-adjust:100%}
 .page{max-width:680px;margin:0 auto;padding:56px 24px 90px}
 .mon{width:42px;height:42px}
+/* ---- 隠し扉：既存の家紋を700ms長押し。通常表示・サイズ・位置は変えない ---- */
+.mon{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;
+  transform-box:fill-box;transform-origin:center;
+  transition:transform .18s ease}
+.mon circle,.mon polygon,.mon rect{transition:stroke .3s ease,fill .3s ease}
+.mon.gz-press{transform:scale(.97)}
+/* 長押しの進行は、家紋の三本の刻みが下から順に入っていく形で見せる */
+.mon.gz-1 rect:nth-of-type(3),
+.mon.gz-2 rect:nth-of-type(3),.mon.gz-2 rect:nth-of-type(2),
+.mon.gz-3 rect:nth-of-type(3),.mon.gz-3 rect:nth-of-type(2),.mon.gz-3 rect:nth-of-type(1){fill:var(--enji)}
+/* 成立＝家紋が完成する */
+.mon.gz-done circle{stroke:var(--enji)}
+.mon.gz-done polygon{fill:var(--enji)}
+.mon.gz-done rect{fill:var(--enji)}
+.mon:focus-visible{outline:2px solid var(--enji);outline-offset:4px}
+/* 成立後の暗転。gate.js のオーバーレイ（z-index:99999）より必ず下 */
+.gzfade{position:fixed;inset:0;z-index:9000;background:#0D0C0A;opacity:0;pointer-events:none;
+  transition:opacity 180ms ease}
+.gzfade.on{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  /* 拡大縮小は使わず、刻みと輪郭の色だけで成立を示す */
+  .mon{transition:none}
+  .mon.gz-press{transform:none}
+  .gzfade{transition:opacity 60ms linear}
+}
 h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:clamp(34px,9vw,62px);letter-spacing:-0.01em;line-height:1;margin:16px 0 6px}
 .sub{font-size:12.5px;letter-spacing:.3em;margin-bottom:14px}
 .lede{font-size:12.5px;color:#4c463c;max-width:36em;margin-bottom:36px}
@@ -37,7 +62,7 @@ h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-
 </head>
 <body>
 <div class="page">
-  <svg class="mon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#1A1714" stroke-width="7"/><polygon points="50,16 63,30 37,30" fill="#1A1714"/><polygon points="20,50 34,37 34,63" fill="#1A1714"/><polygon points="80,50 66,37 66,63" fill="#1A1714"/><polygon points="50,84 37,70 63,70" fill="#1A1714"/><rect x="41" y="38" width="18" height="5.5" fill="#1A1714"/><rect x="41" y="48" width="18" height="5.5" fill="#1A1714"/><rect x="41" y="58" width="18" height="5.5" fill="#1A1714"/></svg>
+  <svg class="mon" id="gzdoor" tabindex="0" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#1A1714" stroke-width="7"/><polygon points="50,16 63,30 37,30" fill="#1A1714"/><polygon points="20,50 34,37 34,63" fill="#1A1714"/><polygon points="80,50 66,37 66,63" fill="#1A1714"/><polygon points="50,84 37,70 63,70" fill="#1A1714"/><rect x="41" y="38" width="18" height="5.5" fill="#1A1714"/><rect x="41" y="48" width="18" height="5.5" fill="#1A1714"/><rect x="41" y="58" width="18" height="5.5" fill="#1A1714"/></svg>
   <h1>GORI SUSHI</h1>
   <div class="sub">伍り寿し ・ 予約決済アプリ モック集</div>
   <p class="lede">スマホで開くのがおすすめです。明日のチーム確認は「TEAM REVIEW」から始めてください。数字・写真・価格は全部仮です。</p>
@@ -70,5 +95,139 @@ h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-
     <span style="font-size:10.5px">このページはURLを知っている人＋合言葉のみ。検索には載せていません。写真＝Pexels（商用可）・GORIZUSHI MOCKS ・ 2026.07</span>
   </p>
 </div>
+
+<script>
+// ---- 隠し扉：家紋を700ms長押しすると Living Ticket が開く ----
+// 通常タップ・通常スクロールでは開かない。知っている人が意図的に開く入口。
+// 700msで家紋が完成し（成立表示）、指（マウス・キー）を離したときに遷移する。
+// 700msちょうどで遷移させないのは、家紋に指を置いたまま読んでいて後からスクロールした人を
+// 誤って連れて行かないため。
+(function hiddenDoor(){
+  var HOLD = 700;        // 成立までの長押し時間
+  var MOVE = 10;         // これ以上動いたら取り消し（px）
+  var INK_FROM = 200;    // 刻みが入り始めるまで
+  var FADE = 180;        // 暗転の長さ
+  var DEST = 'モック/experiment_living_ticket_20260730/index.html?from=root&door=1';
+  var door = document.getElementById('gzdoor');
+  if (!door) return;
+
+  var hold = null;       // 進行中の長押し
+  var guardUntil = 0;    // 成立直後のclickを食い止める期限
+  var leaving = false;   // 遷移は一度だけ
+  function rm(){ return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  // SVG要素の className は代入できない（SVGAnimatedString）ので属性で書く
+  function setCls(v){ door.setAttribute('class', v); }
+  function clear(){ setCls('mon'); }
+  function stop(){
+    if (!hold) return;
+    clearTimeout(hold.timer);
+    clearInterval(hold.tick);
+    clear();
+    if (hold.kind === 'p' && door.releasePointerCapture) {
+      try { door.releasePointerCapture(hold.id); } catch (e) { /* 解放済みなら何もしない */ }
+    }
+    hold = null;
+  }
+  // 刻みが下から順に入る。setIntervalで進めるので、描画が止まる環境でも判定はずれない
+  function step(){
+    if (!hold || hold.armed) return;
+    var dt = Date.now() - hold.t0;
+    if (dt < INK_FROM) return;
+    var n = Math.min(3, Math.floor((dt - INK_FROM) / ((HOLD - INK_FROM) / 3)) + 1);
+    setCls('mon gz-press gz-' + n);
+  }
+  function arm(){
+    if (!hold) return;
+    hold.armed = true;
+    clearInterval(hold.tick);
+    setCls('mon gz-press gz-3 gz-done');            // 家紋が完成する
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { /* 非対応環境は無視 */ }
+  }
+  function begin(kind, id, x, y, key){
+    if (leaving || hold) return;
+    hold = { kind: kind, id: id, x: x, y: y, key: key, armed: false, t0: Date.now(), timer: 0, tick: 0 };
+    setCls('mon gz-press');                         // 押した瞬間に反応する
+    if (kind === 'p' && door.setPointerCapture) {
+      try { door.setPointerCapture(id); } catch (e) { /* 取れなくてもwindow側で拾う */ }
+    }
+    hold.timer = setTimeout(arm, HOLD);
+    hold.tick = setInterval(step, 50);
+  }
+  // 成立したまま離されたときだけ通り抜ける
+  function settle(){
+    if (!hold) return;
+    // 離した時点の実経過で判定する。タイマーが遅れる環境でも押した時間そのもので決まる
+    if (!hold.armed && Date.now() - hold.t0 >= HOLD) arm();
+    if (!hold.armed) { stop(); return; }
+    guardUntil = Date.now() + 500;                  // 直後のclickを一度だけ食い止める
+    clearTimeout(hold.timer);
+    clearInterval(hold.tick);
+    hold = null;
+    leaving = true;
+    setCls('mon gz-done');
+    var veil = document.createElement('div');
+    veil.className = 'gzfade';
+    document.body.appendChild(veil);
+    void veil.offsetWidth;                          // 描画が止まる環境でも確実に始める
+    veil.className = 'gzfade on';
+    setTimeout(function(){ location.href = DEST; }, rm() ? 60 : FADE);
+  }
+
+  // --- 押し始めは家紋の上だけ ---
+  door.addEventListener('pointerdown', function(e){
+    if (!e.isPrimary) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;   // 左ボタンだけ
+    begin('p', e.pointerId, e.clientX, e.clientY, null);
+  });
+  // --- 動く・離す・中断は永続ノードで受ける ---
+  window.addEventListener('pointermove', function(e){
+    if (!hold || hold.kind !== 'p' || e.pointerId !== hold.id) return;
+    var dx = e.clientX - hold.x, dy = e.clientY - hold.y;
+    if (Math.sqrt(dx * dx + dy * dy) >= MOVE) stop();   // 斜めの動きも合わせて見る
+  }, { passive: true });
+  window.addEventListener('pointerup', function(e){
+    if (!hold || hold.kind !== 'p' || e.pointerId !== hold.id) return;
+    settle();
+  });
+  window.addEventListener('pointercancel', function(e){
+    if (hold && hold.kind === 'p' && e.pointerId === hold.id) stop();   // UAがスクロールを始めた
+  });
+  window.addEventListener('lostpointercapture', function(e){
+    if (hold && hold.kind === 'p' && e.pointerId === hold.id) stop();
+  });
+  window.addEventListener('scroll', function(){ stop(); }, { passive: true });
+  window.addEventListener('wheel', function(){ stop(); }, { passive: true });
+  window.addEventListener('blur', function(){ stop(); });
+  window.addEventListener('pagehide', function(){ stop(); });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); });
+  // --- キーボード（家紋にフォーカスして Enter / Space を押し続ける） ---
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { stop(); return; }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target !== door) return;
+    e.preventDefault();                             // Spaceのページスクロールを止める（repeat中も毎回）
+    if (e.repeat || hold) return;                   // 長押し中のrepeatでは開始し直さない
+    begin('k', null, 0, 0, e.key);
+  });
+  window.addEventListener('keyup', function(e){
+    if (!hold || hold.kind !== 'k') return;
+    if (e.key === hold.key) settle();               // 押し始めたキーが離されたときだけ
+  });
+  window.addEventListener('focusout', function(){ stop(); });
+  // --- 成立直後のclickだけを食い止める（他のclickは通す） ---
+  document.addEventListener('click', function(e){
+    if (Date.now() > guardUntil) return;
+    if (e.target !== door && !(door.contains && door.contains(e.target))) return;
+    guardUntil = 0;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+  // --- iOSの長押しメニューは家紋の上だけ抑える ---
+  document.addEventListener('contextmenu', function(e){
+    if (e.target === door || (door.contains && door.contains(e.target))) e.preventDefault();
+  });
+})();
+</script>
 </body>
 </html>

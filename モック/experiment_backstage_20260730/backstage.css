@@ -17,6 +17,14 @@ button{font-family:inherit}
 .reset{background:none;border:0;cursor:pointer;font-family:var(--serif);font-size:10px;
   letter-spacing:.2em;color:var(--night-dim);padding:8px 0;white-space:nowrap}
 
+/* ---- 客側へ戻る（Living Ticketから来たときだけ） ---- */
+.backguest{display:block;text-decoration:none;white-space:nowrap;margin:0 0 10px;
+  font-family:var(--serif);font-size:11px;letter-spacing:.16em;color:var(--ita-sub);
+  border-bottom:1px solid var(--ita-line);padding:0 2px 9px}
+.backguest[hidden]{display:none}
+.backguest:hover{color:var(--ita-text)}
+.backguest:focus-visible{outline:2px solid var(--enji);outline-offset:2px}
+
 /* ---- 表裏の切替 ---- */
 .faceswitch{display:flex;border:1px solid var(--ita-line);margin-bottom:12px}
 .faceswitch button{flex:1;background:transparent;border:0;cursor:pointer;color:var(--night-dim);

@@ -22,6 +22,11 @@
 /* ---- 上部 ---- */
 .reset{position:absolute;top:14px;right:16px;z-index:5;background:none;border:0;cursor:pointer;
   font-family:var(--serif);font-size:10px;letter-spacing:.22em;color:#7d7565;padding:8px 0}
+/* 統合モックへ戻る（出口は隠さない）。resetと対になる位置・同じ格 */
+.backhome{position:absolute;top:14px;left:16px;z-index:5;text-decoration:none;white-space:nowrap;
+  font-family:var(--serif);font-size:10px;letter-spacing:.22em;color:#7d7565;padding:8px 0}
+.backhome[hidden]{display:none}
+.backhome:hover{color:#b6ad9c}
 .head{position:relative;z-index:2;padding:52px 24px 0}
 .brand{display:flex;align-items:center;gap:9px;margin-bottom:26px;color:#EDE8DC}
 .brand svg{width:20px;height:20px;flex:0 0 auto}
@@ -110,6 +115,13 @@
 .e-line b{font-weight:700}
 .e-price b{font-size:14px}
 .e-fix{font-family:var(--caps);font-size:8px;letter-spacing:.3em;color:rgba(58,36,21,.75);margin-top:10px}
+/* 札の裏側へ。主CTAにせず、木札に彫った小さな刻印として置く */
+.e-back{display:inline-block;margin-top:12px;text-decoration:none;white-space:nowrap;
+  font-family:var(--serif);font-size:11px;letter-spacing:.18em;color:var(--wood-ink,#3A2415);
+  border:1px solid rgba(58,36,21,.42);padding:6px 14px;background:rgba(58,36,21,.05)}
+.e-back[hidden]{display:none}
+.e-back:hover{background:rgba(58,36,21,.12)}
+.e-back:focus-visible{outline:2px solid var(--enji);outline-offset:2px}
 .e-qr{display:none;margin-top:14px;border-top:1px solid rgba(58,36,21,.3);padding-top:14px}
 .e-qr.on{display:block;animation:fin .6s ease both}
 .qrbox{width:132px;height:132px;background:#fff;border:1px solid rgba(58,36,21,.4);padding:9px;margin:0 auto}

@@ -27,6 +27,8 @@
       <div class="swell"></div>
     </div>
 
+    <!-- 入口は隠すが、出口は隠さない。公開トップの家紋から来たときだけ出る -->
+    <a class="backhome" id="backhome" href="../../index.html" hidden>← 入口へ戻る</a>
     <button class="reset" id="reset" type="button">はじめから</button>
 
     <header class="head">
@@ -94,6 +96,8 @@
           <div class="erow e-line"><span>人数</span><b>一名</b></div>
           <div class="erow e-line e-price"><span>値</span><b id="e-price">─</b></div>
           <div class="erow e-fix" id="e-fix">この値で固定 ・ もう動きません</div>
+          <!-- 札の裏側（BACKSTAGE）へ。隠し扉から来て、予約が確定したときだけ現れる -->
+          <a class="e-back" id="e-back" href="../experiment_backstage_20260730/index.html" hidden>札の裏を見る</a>
           <div class="e-qr" id="e-qr">
             <div class="qrbox" id="qrbox"></div>
             <div class="qcap mono">DUMMY QR ・ 読み取り不可</div>

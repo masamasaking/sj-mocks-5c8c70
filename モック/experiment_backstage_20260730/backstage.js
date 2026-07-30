@@ -73,7 +73,18 @@ const WHERE = [
   'あなたの寿司は、いま 板場 にいます',
   '席の支度が、整っています'
 ];
-const SLOT_KAN = { 19: '一九時 ・ 二巡目', 20: '二〇時 ・ 三巡目' };
+const SLOT_KAN = { 18: '一八時 ・ 一巡目', 19: '一九時 ・ 二巡目', 20: '二〇時 ・ 三巡目' };
+// 客側（Living Ticket）から受け取る席札の内容。単独で開いたときは既定のダミーのまま
+const LT_SLOT_H = [18, 19, 20];                                    // Living側の枠index → 時刻
+const LT_DATES = [
+  { code: '0731', kan: '七月三一日（金）' },
+  { code: '0801', kan: '八月一日（土）' },
+  { code: '0802', kan: '八月二日（日）' }
+];
+const LT_TIERS = { take: { nm: '竹', yen: '¥5,640' }, matsu: { nm: '松', yen: '¥8,900' } };
+const GUEST_TAG = { tier: 'take', d: 0 };                          // 既定＝従来の表示（竹・7/31）
+// 客側へ戻るリンクのURLを、いまの札の状態から作り直す（客側から来たときだけ実体が入る）
+let syncBackHref = () => {};
 
 // ---- 便りの決定的テンプレート（選ばれた事実だけから組む。捏造しない） ----
 function composeLetter(ev, facts, photoK, memo){
@@ -132,7 +143,7 @@ function composeLetter(ev, facts, photoK, memo){
 // ---- 状態 ----
 const state = {
   ev: null, facts: [], photo: 'none', memo: '',
-  face: 'ura', slot: 19,
+  face: 'ura', slot: 19, henkouDone: false,
   letters: [],
   sessionStart: null, ops: 0,
   log: [], undoTimer: null, undoLeft: 0, snapshot: null, flipping: false
@@ -274,7 +285,13 @@ function renderGuest(freshLast){
   if (eng.shuyaku) $('o-shuyaku').querySelector('b').textContent = eng.shuyaku;
   $('o-shitaku').hidden = !eng.shitaku;
   if (eng.shitaku) $('o-shitaku').querySelector('b').textContent = eng.shitaku;
+  // 表の席札は、客側から渡された内容そのまま（単独起動時は既定のダミー）
+  const gt = LT_TIERS[GUEST_TAG.tier], gd = LT_DATES[GUEST_TAG.d];
+  $('o-code').textContent = 'NO. ' + gd.code + '-' + state.slot;
+  $('o-date').textContent = gd.kan;
   $('o-slot').textContent = SLOT_KAN[state.slot];
+  $('o-price').textContent = gt.yen + ' ・ ' + gt.nm + ' ・ 固定';
+  syncBackHref();                     // 札が変わったら、客側へ戻るURLも合わせる
   renderLetters(freshLast);
 }
 function renderLetters(freshLast){
@@ -357,7 +374,7 @@ $('undopill').addEventListener('click', () => {
   const popped = state.letters.pop();
   const le = state.log[state.log.length - 1];
   if (le) le.cancelled = true;
-  if (popped && popped.henkou){ state.slot = 19; syncHenkouBtn(); } // 予約変更の取り消し
+  if (popped && popped.henkou){ state.slot = popped.prevSlot; state.henkouDone = false; syncHenkouBtn(); } // 予約変更の取り消し
   if (state.snapshot){ // 入力を復元して直せるように
     state.ev = state.snapshot.ev; state.facts = state.snapshot.facts.slice();
     state.photo = state.snapshot.photo; state.memo = state.snapshot.memo;
@@ -378,17 +395,24 @@ function faceToUra(){
 $('publish').addEventListener('click', publish);
 
 // ---- 予約変更の反映（検証用。計測外＝帳場の更新とは別の流れ。反映済みなら押せない） ----
+const KAN_H = { 18: '一八時', 19: '一九時', 20: '二〇時' };
 function syncHenkouBtn(){
-  const done = state.slot !== 19;
+  const done = state.henkouDone || state.slot >= 20;   // これ以上うしろへずらせない
   $('henkou').disabled = done;
-  $('henkou').textContent = done ? '予約変更は反映済み（検証用）' : '予約変更を反映（刻限 19時→20時・検証用）';
+  $('henkou').textContent = state.henkouDone
+    ? '予約変更は反映済み（検証用）'
+    : (state.slot >= 20 ? '予約変更（この刻限では検証できません）'
+       : '予約変更を反映（刻限 ' + state.slot + '時→' + (state.slot + 1) + '時・検証用）');
 }
 $('henkou').addEventListener('click', () => {
-  if (state.flipping || state.slot !== 19) return;
-  state.slot = 20;
+  if (state.flipping || state.henkouDone || state.slot >= 20) return;
+  const from = state.slot;
+  state.slot = from + 1;
+  state.henkouDone = true;
   syncHenkouBtn();
-  const L = { ev: 'junbi', stage: stageMax() >= 0 ? stageMax() : 0, from: '帳場', henkou: true,
-    title: '刻限が、変わりました', body: '一九時 → 二〇時。値は動きません。¥5,640のままです。',
+  const L = { ev: 'junbi', stage: stageMax() >= 0 ? stageMax() : 0, from: '帳場', henkou: true, prevSlot: from,
+    title: '刻限が、変わりました',
+    body: KAN_H[from] + ' → ' + KAN_H[state.slot] + '。値は動きません。' + LT_TIERS[GUEST_TAG.tier].yen + 'のままです。',
     photo: null, engrave: {}, at: Date.now() };
   L.stage = -1; // 旅の進みには影響しない
   state.letters.push(L);
@@ -412,7 +436,13 @@ $('memo').addEventListener('input', () => {
 });
 $('memo').addEventListener('keydown', e => { if (e.key === 'Escape') $('memo').blur(); });
 
-$('reset').addEventListener('click', () => { location.href = location.pathname; });
+// 「はじめから」は帳場の入力だけを初期化する。どこから来たか（from/back/席札の内容）は保つ
+$('reset').addEventListener('click', () => {
+  const keep = new URLSearchParams();
+  ['from', 'door', 'back', 'tier', 'd', 'sl', 't', 'rm'].forEach(k => { if (Q.get(k)) keep.set(k, Q.get(k)); });
+  const q = keep.toString();
+  location.href = location.pathname + (q ? '?' + q : '');
+});
 
 // ---- 初期化 ----
 $('o-mon').innerHTML = monSVG('#3A2415', '');
@@ -443,6 +473,51 @@ function applyCap(kind){
   $('fs-omote').setAttribute('aria-pressed', 'true');
   $('undopill').hidden = false; // 静止表示（カウントは動かさない）
 }
+// ---- 客側（Living Ticket）へ戻る ----
+// 席札から来たときだけ出す。予約確定後の席札へ、同じ札・同じ現在位置で帰す。
+// 履歴は積まずに置き換えるので、戻る操作で裏側へ引き返す輪ができない。
+if (Q.get('from') === 'living'){
+  // 客側の席札の内容を受け取って、表の札に同じものを出す
+  const idx = (k, max) => {
+    const v = Q.get(k);
+    if (v === null || v === '') return null;
+    const n = Math.round(Number(v));
+    return Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : null;
+  };
+  const tier = Q.get('tier');
+  if (tier === 'take' || tier === 'matsu') GUEST_TAG.tier = tier;
+  const qd = idx('d', LT_DATES.length - 1);
+  if (qd !== null) GUEST_TAG.d = qd;
+  const qsl = idx('sl', LT_SLOT_H.length - 1);
+  if (qsl !== null) state.slot = LT_SLOT_H[qsl];
+  syncHenkouBtn();
+  renderGuest(false);
+
+  const el = $('backguest');
+  // 戻りURLは「押した時点の状態」から作る。裏で刻限を変えたら、それが客側へ帰る
+  const buildHref = () => {
+    const keep = new URLSearchParams({ booked: '1', tier: GUEST_TAG.tier, d: String(GUEST_TAG.d) });
+    const sl = LT_SLOT_H.indexOf(state.slot);
+    keep.set('sl', String(sl < 0 ? 1 : sl));
+    const qt = idx('t', 6);
+    if (qt !== null) keep.set('t', String(qt));
+    if (Q.get('back') === 'root'){                        // 席札から入口へも帰れるように保つ
+      keep.set('from', 'root');
+      keep.set('door', '1');
+    }
+    if (RM) keep.set('rm', '1');
+    return '../experiment_living_ticket_20260730/index.html?' + keep.toString();
+  };
+  syncBackHref = () => { el.href = buildHref(); };
+  syncBackHref();
+  el.hidden = false;
+  el.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;   // 別タブで開く操作は邪魔しない
+    e.preventDefault();
+    location.replace(buildHref());
+  });
+}
+
 if (Q.get('cap')) applyCap(Q.get('cap'));
 // 実測ログの再表示（実測値をそのまま渡す。キャプチャ用）
 if (Q.get('log')){

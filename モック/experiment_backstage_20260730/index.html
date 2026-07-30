@@ -20,6 +20,9 @@
     <button class="reset" id="reset" type="button">はじめから</button>
   </header>
 
+  <!-- 客側（Living Ticket）から来たときだけ出る戻り口。表裏の切替の真上に置く -->
+  <a class="backguest" id="backguest" href="../experiment_living_ticket_20260730/index.html" hidden>← 客側の席札へ戻る</a>
+
   <!-- 表裏の切替（札を裏返す）。公開時は自動で表へ返る -->
   <div class="faceswitch">
     <button type="button" id="fs-ura" aria-pressed="true" aria-controls="face-ura">裏 ・ 板場</button>
@@ -84,10 +87,10 @@
         <div class="o-tag">
           <div class="o-mon" id="o-mon"></div>
           <div class="o-ttl">席 札</div>
-          <div class="o-code mono">NO. 0731-19</div>
-          <div class="o-row"><span>日付</span><b>七月三一日（金）</b></div>
+          <div class="o-code mono" id="o-code">NO. 0731-19</div>
+          <div class="o-row"><span>日付</span><b id="o-date">七月三一日（金）</b></div>
           <div class="o-row"><span>刻限</span><b id="o-slot">一九時 ・ 二巡目</b></div>
-          <div class="o-row"><span>値</span><b>¥5,640 ・ 竹 ・ 固定</b></div>
+          <div class="o-row"><span>値</span><b id="o-price">¥5,640 ・ 竹 ・ 固定</b></div>
           <div class="o-row o-dyn" id="o-shuyaku" hidden><span>主役</span><b></b></div>
           <div class="o-row o-dyn" id="o-shitaku" hidden><span>支度</span><b></b></div>
         </div>

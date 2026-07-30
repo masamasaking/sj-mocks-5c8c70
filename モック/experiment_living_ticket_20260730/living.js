@@ -2,6 +2,9 @@
 // 先に ../abc_20260704/jc.js を読み込むこと（esc / yen / monSVG / IMG を再利用）。
 // 数値・残席・海況・便りはすべて検証用ダミー。実データ・実価格ロジックとは連動しない。
 // URLパラメータ（検証用）: ?t=0..6 開始位置 / ?booked=1 予約済み状態から / ?rm=1 動きを止める / ?noplay=1 冒頭の自動再生なし
+// 統合時の受け渡し: ?from=root 公開トップの家紋から来た / ?door=1 隠し扉を通った
+//   ?tier=take|matsu ?d=0..2 ?sl=0..2 は booked=1 と併用して、札の内容を復元するためだけに使う。
+//   個人情報・決済情報・入力内容は一切保存も送信もしない。
 
 const Q = new URLSearchParams(location.search);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.get('rm') === '1';
@@ -117,6 +120,8 @@ function setStop(n){
   $('bandhint').textContent = state.booked
     ? (n >= 6 ? '当日は、この画面のままお越しください' : '帯を先へ ── あなたの寿司が近づいてきます')
     : '帯を右へ送ると、時が進みます';
+
+  syncBackstageLink(); // 停留所が動いたら、裏へ渡す現在位置も合わせる
 
   // 新しく現れたもの（便り・来店証）が帯に隠れないよう、静かに寄せる
   const target = state.booked && n === 6 ? $('e-qr') : (state.booked && n >= 3 ? $('lt-' + (n - 3)) : null);
@@ -292,7 +297,50 @@ function userActed(){
   $('mline').classList.remove('on');
 }
 $('scrub').addEventListener('input', e => { userActed(); setStop(+e.target.value); });
-$('reset').addEventListener('click', () => { location.href = location.pathname; });
+// 「はじめから」は体験だけを初期化する。どこから来たか（from/door）と動きの設定だけ残す
+$('reset').addEventListener('click', () => {
+  const keep = new URLSearchParams();
+  ['from', 'door', 'rm'].forEach(k => { if (Q.get(k)) keep.set(k, Q.get(k)); });
+  const q = keep.toString();
+  location.href = location.pathname + (q ? '?' + q : '');
+});
+
+// ---- 三層のつなぎ（本編 → 隠し扉 → 札の裏） ----
+// 体験そのものは変えない。出口の導線と、戻ったときに同じ札が見えるための引き継ぎだけを足す。
+const FROM_ROOT = Q.get('from') === 'root';
+const VIA_DOOR = Q.get('door') === '1';
+function clampIdx(v, max){
+  if (v === null || v === '') return null;   // 未指定は既定値のまま（Number(null)が0になる罠を避ける）
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : null;
+}
+// 「入口へ戻る」: 公開トップへ帰す。
+// 履歴を積まずに置き換えるので、ブラウザの戻るで席札へ引き返す輪ができない。
+if (FROM_ROOT){
+  const href = '../../index.html';
+  const el = $('backhome');
+  el.href = href;
+  el.hidden = false;
+  el.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // 別タブで開く操作は邪魔しない
+    e.preventDefault();
+    location.replace(href);
+  });
+}
+// 「札の裏を見る」: 隠し扉から来て、予約が確定したときだけ現れる
+function syncBackstageLink(){
+  const el = $('e-back');
+  if (!el) return;
+  if (!(VIA_DOOR && state.booked)){ el.hidden = true; return; }
+  const p = new URLSearchParams({
+    from: 'living', door: '1',
+    tier: state.tier, d: String(state.d), sl: String(state.sl), t: String(state.t)
+  });
+  if (FROM_ROOT) p.set('back', 'root');         // BACKSTAGEから戻ったあとも入口へ戻れるように
+  if (RM) p.set('rm', '1');
+  el.href = '../experiment_backstage_20260730/index.html?' + p.toString();
+  el.hidden = false;
+}
 
 selTier('take');
 tick();
@@ -301,6 +349,12 @@ tick();
 const tNum = Q.get('t') === null ? NaN : Math.round(Number(Q.get('t')));
 const startT = Number.isFinite(tNum) ? Math.max(0, Math.min(6, tNum)) : null;
 if (Q.get('booked') === '1'){
+  // 札の内容を復元（裏から戻ってきたときに、同じ札が見えるように）
+  if (Q.get('tier') === 'matsu' || Q.get('tier') === 'take') selTier(Q.get('tier'));
+  const qd = clampIdx(Q.get('d'), DATES.length - 1);
+  const qs = clampIdx(Q.get('sl'), SLOTS_LT.length - 1);
+  if (qd !== null) state.d = qd;
+  if (qs !== null) state.sl = qs;
   fillTag();
   $('hero').classList.add('as-tag');
   document.querySelectorAll('#hv-tag .erow').forEach(r => r.classList.add('on'));
