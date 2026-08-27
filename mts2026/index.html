@@ -10,17 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
   :root{
-    --ground:#F5F1E6;        /* 生成り */
-    --panel:#FBF8F0;
-    --ink:#26221C;           /* 墨 */
-    --ink-strong:#171410;
-    --muted:#77705F;
-    --line:#D9D2BF;
-    --sea:#1E5468;           /* 海の藍（軸色） */
-    --sea-soft:#E4EBE9;
-    --shu:#AE4632;           /* 朱（注意のみ） */
-    --shu-soft:#F3E4DD;
-    --chip:#EFE9D8;
+    --ground:#F5F1E6; --panel:#FBF8F0; --ink:#26221C; --ink-strong:#171410;
+    --muted:#77705F; --line:#D9D2BF; --sea:#1E5468; --sea-soft:#E4EBE9;
+    --shu:#AE4632; --shu-soft:#F3E4DD; --chip:#EFE9D8;
     --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
     --gothic:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans CJK JP",sans-serif;
   }
@@ -37,16 +29,11 @@
     --shu:#D77C64; --shu-soft:#3A2A24; --chip:#2C2820;
   }
   *{box-sizing:border-box}
-  body{
-    background:var(--ground); color:var(--ink);
-    font-family:var(--gothic); font-size:15px; line-height:1.85;
-    margin:0; padding:0;
-    font-feature-settings:"palt";
-  }
+  body{background:var(--ground); color:var(--ink); font-family:var(--gothic); font-size:15px;
+    line-height:1.85; margin:0; padding:0; font-feature-settings:"palt"}
   .wrap{max-width:920px; margin:0 auto; padding:48px 28px 96px}
   a{color:var(--sea); text-decoration-thickness:1px; text-underline-offset:3px}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--sea); outline-offset:2px}
-
+  a:focus-visible{outline:2px solid var(--sea); outline-offset:2px}
   header.doc{border-bottom:2px solid var(--ink-strong); padding-bottom:28px; margin-bottom:40px;
     display:flex; gap:24px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap}
   .titleblock{max-width:640px}
@@ -58,7 +45,6 @@
     font-family:var(--mincho); font-weight:700; font-size:15px; line-height:1.15;
     writing-mode:vertical-rl; display:flex; align-items:center; justify-content:center;
     border-radius:4px; letter-spacing:.08em; padding:6px 0}
-
   section{margin:52px 0}
   .secno{font-family:var(--mincho); color:var(--sea); font-weight:700; font-size:13px; letter-spacing:.14em}
   h2{font-family:var(--mincho); font-weight:700; font-size:23px; color:var(--ink-strong);
@@ -70,7 +56,6 @@
   strong{color:var(--ink-strong)}
   code{background:var(--chip); border:1px solid var(--line); border-radius:3px;
     padding:1px 6px; font-size:12.5px; font-family:var(--gothic)}
-
   .tablewrap{overflow-x:auto; margin:14px 0 22px; border:1px solid var(--line); border-radius:6px; background:var(--panel)}
   table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:640px}
   th{font-size:12px; letter-spacing:.06em; text-align:left; color:var(--muted); font-weight:700;
@@ -78,7 +63,6 @@
   td{border-bottom:1px solid var(--line); padding:10px 14px; vertical-align:top; line-height:1.7}
   tr:last-child td{border-bottom:none}
   td.num,th.num{font-variant-numeric:tabular-nums; white-space:nowrap}
-
   .pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.08em;
     padding:2px 10px; border-radius:999px; white-space:nowrap; line-height:1.7}
   .pill.fact{background:var(--sea); color:var(--ground)}
@@ -86,9 +70,9 @@
   .pill.concept{background:var(--sea-soft); color:var(--sea); border:1px solid var(--sea)}
   .pill.hypo{background:var(--shu-soft); color:var(--shu); border:1px solid var(--shu)}
   .pill.none{background:transparent; color:var(--muted); border:1px dashed var(--line)}
-
   .slide-spec{background:var(--panel); border:1px solid var(--line); border-radius:8px;
     margin:22px 0; overflow:hidden}
+  .slide-spec.new{border-color:var(--sea)}
   .spec-head{display:flex; gap:14px; align-items:baseline; flex-wrap:wrap;
     padding:16px 20px 12px; border-bottom:1px solid var(--line)}
   .sno{font-family:var(--mincho); font-weight:800; color:var(--sea); font-size:15px;
@@ -104,19 +88,16 @@
   @media (max-width:560px){ .row{grid-template-columns:1fr; gap:2px} }
   .flag{display:inline-block; background:var(--sea); color:#FBF6EA; font-size:11px;
     font-weight:700; letter-spacing:.1em; padding:2px 10px; border-radius:3px}
-
   .note{background:var(--panel); border-left:3px solid var(--sea); padding:12px 18px;
     margin:16px 0; font-size:13.5px; border-radius:0 6px 6px 0}
   .kv{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:16px 0}
   .kv .cell{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px 16px}
   .kv .k{font-size:11px; letter-spacing:.1em; color:var(--muted); font-weight:700; margin-bottom:4px}
   .kv .v{font-size:14px; line-height:1.7}
-
   blockquote{margin:14px 0; padding:18px 22px; background:var(--panel);
     border:1px solid var(--line); border-radius:8px; max-width:none}
   blockquote p{max-width:none}
   .quote-title{font-family:var(--mincho); font-weight:700; font-size:15px; color:var(--ink-strong); margin-bottom:8px}
-
   footer.doc{margin-top:72px; padding-top:20px; border-top:1px solid var(--line);
     font-size:12px; color:var(--muted)}
 </style>
@@ -129,18 +110,18 @@
   <div class="titleblock">
     <div class="eyebrow">MARINE TECH SUMMIT 2026 ｜ PITCH CONTEST</div>
     <h1>参司伍 / SUSHI TECH<br>スライド情報設計</h1>
-    <p class="lede">作成 2026-08-26 ／ 更新 2026-08-27（v1.1）｜ 応募スライドの内容設計をまとめた、制作メンバー共有用の文書。着手前に目を通してもらえると、判断の背景が共有できて迷いが減るはず。</p>
+    <p class="lede">作成 2026-08-26 ／ 更新 2026-08-27（v1.2・15枚構成）｜ 応募スライドの内容設計をまとめた、制作メンバー共有用の文書。着手前に目を通してもらえると、判断の背景が共有できて迷いが減るはず。</p>
   </div>
   <div class="seal" aria-hidden="true">参司伍</div>
 </header>
 
 <div class="note">
-  セットになるファイル：<strong>①本文書</strong>（何を・どの順で・どの確度で言うか）＋<strong>②応募スライド pptx／PDF（13枚・CC制作）</strong>。
-  ファイル: <code>08_マリンテック2026/参司伍_SUSHI_TECH_MTS2026_応募スライド_20260827.pptx</code><br>
+  セットになるファイル：<strong>①本文書</strong>（何を・どの順で・どの確度で言うか）＋<strong>②応募スライド pptx／PDF（15枚・CC制作）</strong>
+  <code>08_マリンテック2026/参司伍_SUSHI_TECH_MTS2026_応募スライド_20260827.pptx</code><br>
   デザイン・図解・見せ方は自由に再設計してほしい。文言・確度・出典まわりは審査対策として組んであるので、変えたくなったら気軽に声をかけてもらえれば背景ごと説明する。より良い案は歓迎。
 </div>
 
-<!-- ============ 0 ============ -->
+<!-- 0 -->
 <section id="s0">
   <div class="secno">§0</div>
   <h2>前提とスケジュール</h2>
@@ -153,314 +134,279 @@
   </div>
   <h3>スライドの締切は2本</h3>
   <ul>
-    <li><strong>応募（〜8/31）</strong>: スライドは<strong>応募の添付資料として必要</strong>。CC制作の13枚版で添付できる状態にしてある</li>
-    <li><strong>本番（11/28）</strong>: 採択後、本編から背骨7枚の3分版へ削る（§1）。ブランドキット完成後のデザイン差し替えもここまでに。10月末は開店直前で伍側が動けないため、<strong>10月中の仕上がり</strong>を推奨</li>
+    <li><strong>応募（〜8/31）</strong>: スライドは<strong>応募の添付資料として必要</strong>。CC制作の15枚版で添付できる状態</li>
+    <li><strong>本番（11/28）</strong>: 採択後、背骨7枚の3分版へ削る（§1）。ブランドキット完成後のデザイン差し替えもここまでに。10月末は開店直前で伍側が動けないため、<strong>10月中の仕上がり</strong>を推奨</li>
   </ul>
   <h3>表記ルール（8/26確定・8/27追記）</h3>
   <ul>
-    <li>ブランドの日本語表記は<strong>「参司伍」</strong>。旧表記「345」は今後使わない（DEC-020）</li>
-    <li>併記は「参司伍 / SUSHI TECH」。読み仮名・英字ロゴ表記は未確定（§9）</li>
+    <li>ブランドの日本語表記は<strong>「参司伍」</strong>。旧表記「345」は使わない（DEC-020）</li>
+    <li>併記は「参司伍 / SUSHI TECH」。読み仮名・英字ロゴは未確定（§9）</li>
     <li>「伍り寿し」（既存店・原型）と「参司伍」（柳橋1号店からの新ブランド）を混同しない</li>
-    <li><strong>開業時期の対外表記は「2026年冬」</strong>。実際の開店予定日は非公開情報のため、月日まで書かない（8/27決定）</li>
+    <li><strong>開業時期の対外表記は「2026年冬」</strong>。月日まで書かない（非公開情報・8/27決定）</li>
     <li>店舗ファクトは<strong>10席・想定客単価7,500円前後</strong>で統一（8/27決定）</li>
   </ul>
 </section>
 
-<!-- ============ 1 ============ -->
+<!-- 1 -->
 <section id="s1">
   <div class="secno">§1</div>
   <h2>審査ロジックと枚数の導出</h2>
   <p>募集要項の審査項目は4つ（原文ママ）。①国内外における海にまつわる課題解決につながっているか ②アイディアに新規性・独自性を有しているか ③事業における経済的ポテンシャルを有しているか ④プレゼンテーション能力。</p>
-  <p>これを資料側の「答えるべき問い」に変換し、1論点1枚で割ると<strong>本編11枚＋Appendix 2枚＝13枚</strong>。</p>
+  <p>これを資料側の「答えるべき問い」に変換し、1論点1枚で割ると<strong>本編13枚＋Appendix 2枚＝15枚</strong>。</p>
   <div class="tablewrap"><table>
     <tr><th>審査項目</th><th>資料が答える問い</th><th>担当スライド</th></tr>
-    <tr><td>① 海の課題解決</td><td>海の変動の代償はどこに残っているか。参司伍はそれをどう受け止め、海側へ何を返すか</td><td>S03・S09・S11・A2</td></tr>
-    <tr><td>② 新規性・独自性</td><td>既存産業の高度な最適化と何が違うか。新規性3点＝「変動を残したまま運営」「人とシステムが共に学習」「味覚体験のデザイン」</td><td>S02・S04・S06・S07・S08・A1</td></tr>
-    <tr><td>③ 経済的ポテンシャル</td><td>1号店のユニットと拡張の絵。スケールするのは何か</td><td>S05・S10</td></tr>
-    <tr><td>④ プレゼン能力</td><td>3分の背骨が構成に埋まっているか</td><td>全体構成＋背骨指定</td></tr>
+    <tr><td>① 海の課題解決</td><td>海の変動の代償はどこに残っているか。参司伍はそれをどう受け止め、海側へ何を返すか</td><td>S03・S10・<strong>S12（海への還元）</strong>・S13</td></tr>
+    <tr><td>② 新規性・独自性</td><td>既存産業の高度な最適化と何が違うか。新規性3点＝「変動を残したまま運営」「人とシステムが共に学習」「味覚体験のデザイン」</td><td>S02・S04・S06・<strong>S07（シーン）</strong>・S08・S09・A1</td></tr>
+    <tr><td>③ 経済的ポテンシャル</td><td>1号店のユニットと拡張の絵。スケールするのは何か</td><td>S05・S11</td></tr>
+    <tr><td>④ プレゼン能力</td><td>3分の背骨が構成に埋まっているか。概念だけでなく場面で記憶に残るか</td><td>全体構成＋S07＋背骨指定</td></tr>
   </table></div>
   <ul>
-    <li>書類審査は口頭補足なしで読まれる。<strong>1枚1メッセージの読み切り型</strong>。導入4枚＋資産1枚＋仕組み3枚＋実証・事業2枚＋締め1枚＝11枚</li>
-    <li>想定反論（「既存チェーンもやっている」）と将来構想（価格・還元）は本編に混ぜると主張がぼやけるためAppendixへ隔離＝2枚</li>
-    <li>S03「海側の課題」は<strong>採用決定（8/27）</strong>。審査項目①への直答枚</li>
+    <li>導入4枚（表紙・前提・海側課題・問い）＋資産1枚＋仕組み4枚（5つの判断・<strong>ある朝のシーン</strong>・学習・顧客価値）＋実証・事業2枚＋<strong>還元1枚</strong>＋締め1枚＝本編13枚</li>
+    <li>想定反論と価格設計の詳細はAppendixへ隔離＝2枚</li>
+    <li>v1.1からの追加2枚は8/27採用分: <strong>S07「ある朝の参司伍」</strong>（概念を場面に変える）と<strong>S12「海への還元」</strong>（一番夢のある話を、将来構想ラベルを維持したまま締めの直前へ格上げ）</li>
   </ul>
-  <div class="note"><strong>3分本番の背骨（採択後に別カット）</strong>：S01表紙 → S04問い → S06五つの判断 → S07学習 → S08味覚体験 → S10事業計画 → S11締め の7枚。1枚約25秒。S02/S03/S05/S09は口頭とQ&amp;Aへ回す。</div>
+  <div class="note"><strong>3分本番の背骨（採択後に別カット）</strong>：S01表紙 → S04問い → <strong>S07ある朝</strong> → S09味覚体験 → S11事業計画 → S12海への還元 → S13締め の7枚。シーン枚が「5つの判断」と「学習ループ」を1枚で代弁するため、S06・S08は口頭とQ&amp;Aへ。</div>
+  <h3>否定形の使用方針（8/27改訂）</h3>
+  <p>v1.1は「〜ではない」による自己定義が多く、守りの読後感だった。v1.2では半減させ、残すのは6箇所だけ：S02「否定せず、積極的に使う」（産業リスペクト）／S04帯・S09見出し・S11帯（テーゼの対比）／A1結語（想定反論への回答）／「実装ではない」（誠実性の担保）。それ以外は断言に書き換えた（例:「完成した職人AIではなく〜」→「営業するほど、若手もシステムも賢くなる」）。</p>
 </section>
 
-<!-- ============ 2 ============ -->
+<!-- 2 -->
 <section id="s2">
   <div class="secno">§2</div>
   <h2>確度ラベルの凡例</h2>
-  <p>全スライド右下に確度ラベルを置いている。審査員に「どこまでが事実か」を自己申告する仕掛けで、この応募の信頼の担保になっている。最終デザインでも<strong>残る形</strong>にしてほしい——見せ方（形・位置・色）は自由に再設計してOK。</p>
+  <p>全スライド右下の確度ラベルは、審査員に「どこまでが事実か」を自己申告する仕掛けで、この応募の信頼の担保。最終デザインでも<strong>残る形</strong>にしてほしい——見せ方（形・位置・色）は自由に再設計してOK。</p>
   <div class="tablewrap"><table>
     <tr><th>ラベル</th><th>意味</th><th>例</th></tr>
     <tr><td><span class="pill fact">事実</span></td><td>出典のある既成事実・公的統計</td><td>くら寿司1998年、伍藤さんの経歴</td></tr>
-    <tr><td><span class="pill fact">事実</span>＋<span class="pill plan">内部計画</span></td><td>事実と計画値が同居</td><td>S05（原体験＋開業予定）</td></tr>
-    <tr><td><span class="pill concept">確定構想</span></td><td>参司伍として確定した設計思想（実績はまだない）</td><td>S04・S06・S07・S08</td></tr>
-    <tr><td><span class="pill plan">内部計画</span></td><td>開業前の計画値。実績ではないと明記</td><td>S10の売上モデル</td></tr>
-    <tr><td><span class="pill hypo">仮説／将来構想</span></td><td>検証前の仮説・将来の拡張</td><td>S09・A2</td></tr>
+    <tr><td><span class="pill concept">確定構想</span></td><td>参司伍として確定した設計思想（実績はまだない）</td><td>S04・S06・S08・S09</td></tr>
+    <tr><td><span class="pill plan">想定シーン</span></td><td>開業後の運営の想定例（魚種・時刻は一例）</td><td>S07</td></tr>
+    <tr><td><span class="pill plan">内部計画</span></td><td>開業前の計画値。実績ではないと明記</td><td>S11の売上モデル</td></tr>
+    <tr><td><span class="pill hypo">仮説／将来構想</span></td><td>検証前の仮説・将来の拡張</td><td>S03・S10・S12・A2</td></tr>
   </table></div>
 </section>
 
-<!-- ============ 3 ============ -->
+<!-- 3 -->
 <section id="s3">
   <div class="secno">§3</div>
-  <h2>全体構成（13枚一覧）</h2>
+  <h2>全体構成（15枚一覧）</h2>
   <div class="tablewrap"><table>
     <tr><th class="num">#</th><th>章</th><th>ワンメッセージ</th><th>確度</th></tr>
-    <tr><td class="num">S01</td><td>表紙</td><td>海の変動を消さずに、寿司にする。</td><td><span class="pill none">—</span></td></tr>
+    <tr><td class="num">S01</td><td>表紙</td><td>海の変動を消さずに、寿司にする。（福岡・柳橋／2026年冬／株式会社伍）</td><td><span class="pill none">—</span></td></tr>
     <tr><td class="num">S02</td><td>01 前提</td><td>寿司産業は、海の変動を吸収する技術を進化させてきた</td><td><span class="pill fact">事実</span></td></tr>
-    <tr><td class="num">S03</td><td>02 海側の課題</td><td>安定化の仕組みの外側で、海の価値がこぼれている　<span class="flag">8/27採用</span></td><td><span class="pill fact">事実</span>＋<span class="pill hypo">仮説</span></td></tr>
+    <tr><td class="num">S03</td><td>02 海側の課題</td><td>安定化の仕組みの外側で、海の価値がこぼれている</td><td><span class="pill fact">事実</span>＋<span class="pill hypo">仮説</span></td></tr>
     <tr><td class="num">S04</td><td>03 本質的な問い</td><td>参司伍は、変動を残したまま店を運営できないかを問う</td><td><span class="pill concept">確定構想</span></td></tr>
     <tr><td class="num">S05</td><td>04 原型と実証</td><td>原型は伍り寿しにあり、実証場所は柳橋にある</td><td><span class="pill fact">事実</span>＋<span class="pill plan">内部計画</span></td></tr>
     <tr><td class="num">S06</td><td>05 SUSHI TECH</td><td>今日の魚から、今日の商品を組み立てる</td><td><span class="pill concept">確定構想</span></td></tr>
-    <tr><td class="num">S07</td><td>06 学習モデル</td><td>完成した職人AIではなく、人とシステムが共に学ぶ</td><td><span class="pill concept">確定構想</span></td></tr>
-    <tr><td class="num">S08</td><td>07 顧客価値</td><td>情報提供ではなく、味覚体験をデザインする</td><td><span class="pill concept">確定構想</span></td></tr>
-    <tr><td class="num">S09</td><td>08 実証ロードマップ</td><td>1号店を、判断と結果が蓄積する学習装置にする</td><td><span class="pill hypo">仮説＋内部計画</span></td></tr>
-    <tr><td class="num">S10</td><td>09 事業計画</td><td>10席の実証を、20店舗へ広げる</td><td><span class="pill plan">内部計画</span></td></tr>
-    <tr><td class="num">S11</td><td>締め</td><td>標準化するのは商品ではなく、変化に対応する仕組み</td><td><span class="pill none">—</span></td></tr>
+    <tr><td class="num">S07</td><td>06 ある朝の参司伍</td><td>海の変動が、今日の献立になるまで　<span class="flag">8/27追加</span></td><td><span class="pill plan">想定シーン</span></td></tr>
+    <tr><td class="num">S08</td><td>07 学習モデル</td><td>営業するほど、若手もシステムも賢くなる</td><td><span class="pill concept">確定構想</span></td></tr>
+    <tr><td class="num">S09</td><td>08 顧客価値</td><td>情報提供ではなく、味覚体験をデザインする</td><td><span class="pill concept">確定構想</span></td></tr>
+    <tr><td class="num">S10</td><td>09 実証ロードマップ</td><td>1号店を、判断と結果が蓄積する学習装置にする</td><td><span class="pill hypo">仮説＋内部計画</span></td></tr>
+    <tr><td class="num">S11</td><td>10 事業計画</td><td>10席の実証を、20店舗へ広げる</td><td><span class="pill plan">内部計画</span></td></tr>
+    <tr><td class="num">S12</td><td>11 海への還元</td><td>店で生まれる需要の情報を、海へ返す　<span class="flag">8/27格上げ</span></td><td><span class="pill hypo">将来構想</span></td></tr>
+    <tr><td class="num">S13</td><td>締め</td><td>標準化するのは商品ではなく、変化に対応する仕組み</td><td><span class="pill none">—</span></td></tr>
     <tr><td class="num">A1</td><td>Appendix 01</td><td>既存技術の成果を使い、その先の判断をつなぐ</td><td><span class="pill plan">整理</span></td></tr>
     <tr><td class="num">A2</td><td>Appendix 02</td><td>価格設計は、現在の検証と将来拡張を分けて進める</td><td><span class="pill hypo">将来構想</span></td></tr>
   </table></div>
 </section>
 
-<!-- ============ 4 ============ -->
+<!-- 4 -->
 <section id="s4">
   <div class="secno">§4</div>
-  <h2>スライド別詳細設計</h2>
+  <h2>スライド別詳細設計（変更・追加分を詳述）</h2>
 
   <article class="slide-spec">
     <div class="spec-head"><span class="sno">S01</span><h4>海の変動を消さずに、寿司にする。</h4><span class="pill none">表紙</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>ピッチタイトル（応募文言と同一・§10）。ブランド名「参司伍 / SUSHI TECH」。サブコピー「標準化するのは商品ではなく、変化に対応する仕組み。」。応募主体クレジット「株式会社伍（代表取締役 藤沢和徳）」。</dd></div>
-      <div class="row"><dt>図解案</dt><dd>CC版はタイポグラフィのみ。ブランドキット完成後にキービジュアルを検討。</dd></div>
-      <div class="row"><dt>必要データ</dt><dd>なし</dd></div>
-      <div class="row"><dt>出典</dt><dd>応募文言確定版（8/26・表記は8/27更新）</dd></div>
+      <div class="row"><dt>8/27変更</dt><dd>「福岡・柳橋 1号店｜2026年冬 開業予定」を追加。誰が・どこで・いつを表紙で言い切る。クレジットは「株式会社伍（代表取締役 藤沢和徳）」。</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
     <div class="spec-head"><span class="sno">S02</span><h4>寿司産業は、海の変動を吸収する技術を進化させてきた</h4><span class="pill fact">事実</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>多くの人へ安全に安定した品質で寿司を届けるため、産業は市場・養殖・保存/物流・需要予測を進化させてきた。実例: くら寿司は1998年に製造管理システムを導入し、来店状況から必要な寿司の種類と量を予測している。つまり「AIで寿司の需要を予測する」こと自体は新しい挑戦ではない。<strong>参司伍はこれらの成果を否定せず、必要な既存技術は積極的に使う。</strong></dd></div>
-      <div class="row"><dt>図解案</dt><dd>「変動する海」→〔市場／養殖／保存・物流／需要予測〕4箱→「安定した商品提供」の変換図。確度凡例はこの枚の下部に1回だけ。</dd></div>
-      <div class="row"><dt>必要データ</dt><dd>くら寿司1998年・製造管理システム</dd></div>
-      <div class="row"><dt>出典</dt><dd>くら寿司公式プレスリリース、ITmedia 2018-12（§6）</dd></div>
-      <div class="row"><dt>狙い</dt><dd>審査員に飲食チェーン出身者・研究者がいても「勉強不足」と映らない防波堤。新規性の主張はこの1枚を置いてから始める。</dd></div>
+      <div class="row"><dt>要点</dt><dd>変換図（変動する海→市場／養殖／保存・物流／需要予測→安定した商品提供）＋くら寿司1998年の実例＋結語「参司伍は、これらの成果を否定せず、積極的に使う。」確度凡例はこの枚に1回だけ。審査員に産業側の人がいても「勉強不足」と映らない防波堤。</dd></div>
+      <div class="row"><dt>出典</dt><dd><a href="https://www.kurasushi.co.jp/author/002296.html">くら寿司公式</a>・<a href="https://www.itmedia.co.jp/business/articles/1812/05/news025_3.html">ITmedia 2018-12</a></dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
     <div class="spec-head"><span class="sno">S03</span><h4>安定化の仕組みの外側で、海の価値がこぼれている</h4><span class="pill fact">事実</span>＋<span class="pill hypo">仮説</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>位置づけ</dt><dd><span class="flag">8/27 採用決定</span>　審査項目①「海にまつわる課題解決」への直答枚。位置はS02の直後。</dd></div>
-      <div class="row"><dt>本文要旨</dt><dd>標準化・安定供給の仕組みは、規格やロットに合う魚を前提に磨かれてきた。その設計対象の外側に、価値になり切れない魚が残る。世界では漁獲の約1割が海上投棄との推計（FAO）。日本の投棄量は年約30万トン前後との推計（三菱総研2023）。規格に合いにくい「未利用魚」は価格がつきにくい。一方、漁業就業者は5年で20.0%減の121,389人。<strong>変動をそのまま受け止めて価値にする店舗運営は、海側の収益機会を広げる一手になり得る</strong>（この接続は仮説）。</dd></div>
-      <div class="row"><dt>図解案</dt><dd>数値スタッツ3点（約1割／約30万トン／−20.0%）＋「規格に合いにくい魚には価格がつきにくい」の主張＋仮説行（点線下線）。</dd></div>
-      <div class="row"><dt>必要データ</dt><dd>FAO投棄推計・三菱総研推計・漁業センサス</dd></div>
-      <div class="row"><dt>出典</dt><dd>全て出典検証表（2026-07-31）で原典確認済み。表記は同表の推奨表記に従う（§6）。</dd></div>
-      <div class="row"><dt>書き方の注意</dt><dd>既存産業を主語にした否定文にしない（「〜が捨てている」ではなく「仕組みの設計対象の外側に残る」）。廃棄削減の数値目標を予告しない（1号店は測る側。§7）。</dd></div>
+      <div class="row"><dt>要点</dt><dd>統計3点（約1割＝FAO海上投棄推計／約30万トン＝三菱総研2023／−20.0%＝漁業就業者5年変化・121,389人）＋仮説行（点線下線）「変動を受け止めて価値にする店舗運営は、海側の収益機会を広げる一手になり得る」＋「削減量を予告しない。まず測る」。</dd></div>
+      <div class="row"><dt>8/27強化</dt><dd>主張行を水産白書の原文に沿った具体へ:<strong>「サイズが不揃い。ロットがまとまらない。——味とは別の理由で、低い価格でしか評価されない魚がいる（水産庁・水産白書「未利用魚」の説明）。」</strong>原文一致を確認済み。</dd></div>
+      <div class="row"><dt>本番宿題</dt><dd>統計より効く「顔のある魚」の実例（ゴリさんが実際に扱う、味は良いのに値がつきにくい魚）をヒアリングで取り、本番版で足す。</dd></div>
+      <div class="row"><dt>注意</dt><dd>既存産業を主語にした否定文にしない。廃棄削減の数値目標を予告しない。</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
     <div class="spec-head"><span class="sno">S04</span><h4>参司伍は、変動を残したまま店を運営できないかを問う</h4><span class="pill concept">確定構想</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>通常の需要予測は「決められた商品を何皿つくるか」を最適化する。参司伍はその一つ前から始める。今日、市場に何があるか。今日食べるべきか、寝かせるべきか。握るか、別の仕事を施すか。そして「今日はこの魚を食べてほしい」とどう伝えるか。<strong>既存商品への需要予測ではなく、変動する供給から商品をつくり、その商品への需要まで形成する。</strong>熟練職人が毎日やっているこの営みを、標準メニューに固定せず、若手中心・高回転・複数店舗で成立させる。</dd></div>
-      <div class="row"><dt>図解案</dt><dd>左右比較。左（グレー）「代表的な最適化: 決められた商品→何皿つくるか」／右（軸色）「参司伍が加える判断: 今日の魚→何にするか→どう勧めるか」。下部帯に「標準化して変動を吸収するのではなく、変動を残したまま運営する。」</dd></div>
-      <div class="row"><dt>注意</dt><dd>「加える判断」という言い方が肝。既存最適化との対立構図にしない。</dd></div>
-      <div class="row"><dt>出典</dt><dd>確定ストーリーライン（8/26定例）</dd></div>
+      <div class="row"><dt>要点</dt><dd>左右比較（代表的な最適化「決められた商品→何皿つくるか」／参司伍が加える判断「今日の魚→何にするか→どう勧めるか」）＋帯「標準化して変動を吸収するのではなく、変動を残したまま運営する。」対立構図にせず「加える判断」として示す。</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
     <div class="spec-head"><span class="sno">S05</span><h4>原型は伍り寿しにあり、実証場所は柳橋にある</h4><span class="pill fact">事実</span>＋<span class="pill plan">内部計画</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>伍藤新平は玄界灘に浮かぶ小呂島で育った。原体験は「船の上で食べたイワシが、一番美味しかった。」。茨城・水戸で修行し福岡へ戻り伍り寿しを開業。創業当初は豊洲から仕入れていたが「九州の魚が一度豊洲へ行き、また九州へ戻ってくる」流通に違和感を持ち、「九州の魚を、九州で最もおいしい状態で食べてもらう」を店の芯にした。魚・季節・客・その日の状態を見て、店主自身がメニューを組み替える。この営みが参司伍の原型。実証フィールドは福岡・柳橋1号店（<strong>10席</strong>・高回転・若手中心・<strong>2026年冬 開業予定</strong>）。</dd></div>
-      <div class="row"><dt>図解案</dt><dd>左＝原型（引用文＋人物紹介）／右＝実証フィールド（柳橋・10席・2026年冬のファクトカード）。</dd></div>
-      <div class="row"><dt>出典</dt><dd>伍り寿し資料 260625（原体験・経歴・豊洲の違和感）。店舗ファクトは8/27確定値。</dd></div>
-      <div class="row"><dt>注意</dt><dd>「一人の名人の営みを、仕組みとして育てる」の橋の一文を残す。開業の月日は書かない（非公開）。</dd></div>
+      <div class="row"><dt>要点</dt><dd>引用「船の上で食べたイワシが、一番美味しかった。」＋小呂島・水戸・豊洲への違和感＋「九州の魚を、九州で最もおいしい状態で」。実証カード: 福岡・柳橋1号店／<strong>10席</strong>・高回転・若手中心／<strong>2026年冬 開業予定</strong>。帯「一人の名人の営みを、仕組みとして育てる。」</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
     <div class="spec-head"><span class="sno">S06</span><h4>今日の魚から、今日の商品を組み立てる</h4><span class="pill concept">確定構想</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>すべてをAIに任せるのではなく、職人の仕事を5つに分解する。①<strong>見る</strong>（目利き・鮮度・脂・個体差。最後まで職人に残る判断がある）②<strong>訳す</strong>（一尾を何貫・握りか一品か・今日か寝かせるかへ変換）③<strong>編む</strong>（今日のメニュー・おすすめ・仕込み量・提供順）④<strong>値づける</strong>（仕入れ・海況・需要・予約状況と価値の接続。将来構想はA2へ）⑤<strong>語る</strong>（なぜ今日この魚がおいしいのかを顧客へ伝える）。データは判断を置き換えるのではなく、判断をつなぎ、再利用できる形にする。</dd></div>
-      <div class="row"><dt>図解案</dt><dd>見る→訳す→編む→値づける→語る の5ステップ横流れ。「見る」に「職人に残る」注記。</dd></div>
-      <div class="row"><dt>出典</dt><dd>確定ストーリーライン（8/26定例）／④の背景にダイナミックプライシングブリーフ p.2-6</dd></div>
+      <div class="row"><dt>要点</dt><dd>5ステップ（見る→訳す→編む→値づける→語る。「見る」に職人に残る判断の注記）。帯は断言形へ:<strong>「データは、職人の判断をつなぎ、次の一日に効く形にする。」</strong></dd></div>
+    </div>
+  </article>
+
+  <article class="slide-spec new">
+    <div class="spec-head"><span class="sno">S07</span><h4>海の変動が、今日の献立になるまで</h4><span class="pill plan">想定シーン</span></div>
+    <div class="spec-rows">
+      <div class="row"><dt>位置づけ</dt><dd><span class="flag">8/27追加</span>　S06（5つの判断）とS08（学習ループ）が1日の中で動いて見えるシーン枚。審査員が3分後に思い出すのは概念図ではなく場面。3分本番の背骨にも入る。</dd></div>
+      <div class="row"><dt>本文要旨</dt><dd>5拍のタイムライン——02:00 市場「今日はサワラがいい。脂が乗って、値も落ち着いている。」若手と一緒に選ぶ／08:00 仕込み: 若手の案は「炙り」、熟練の判断は「この個体は昆布締め。2日目が旨い」。直した理由ごと記録に残る／15:00 予約した客へ「今日はサワラの香りの日。」／19:00 店: 勧められた一貫から。「なるほど、今日はここを味わうのか」／23:00 閉店後: 売り切れも売れ残りも記録になり、明日の判断に返る。帯「この一日を、若手中心の店でも、次の店でも。」</dd></div>
+      <div class="row"><dt>注記</dt><dd>「※開業後の運営の想定例。魚種・時刻は一例。」をスライド上に明記済み。この注記は残す。</dd></div>
+      <div class="row"><dt>要確認</dt><dd>場面の現実性（未明の市場判断・昆布締め・客へのひとこと）をゴリさん・かっちゃんに一目確認。提出は現状注記つきで可、本番前には必須。実写が最も効く枚でもある。</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
-    <div class="spec-head"><span class="sno">S07</span><h4>完成した職人AIではなく、人とシステムが共に学ぶ</h4><span class="pill concept">確定構想</span></div>
+    <div class="spec-head"><span class="sno">S08</span><h4>営業するほど、若手もシステムも賢くなる</h4><span class="pill concept">確定構想</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>ゴリさんの頭の中を全部データ化して完成したAIが若手へ正解を教える、のではない。魚も客も季節も売れ方も毎日変わるため、システムに固定された完成形はない。若手が今日の魚からメニューを考える→ゴリさんが直す→「なぜ直したか」を記録する→営業する→何が選ばれ何が残ったかを見る→翌日また判断する。若手も学び、システムも学ぶ。<strong>毎日の店舗運営そのものから判断の仕組みを育てる。これが参司伍のLearning Restaurant。</strong></dd></div>
-      <div class="row"><dt>図解案</dt><dd>循環図。〔若手が提案→熟練が修正→顧客が選ぶ→結果を記録〕→次の判断へ戻る矢印。</dd></div>
-      <div class="row"><dt>注意</dt><dd>「職人をコピーするAI」「職人の代替」という語を使わない。</dd></div>
-      <div class="row"><dt>出典</dt><dd>確定ストーリーライン（8/26定例「人とシステムが共に学習し続ける」）</dd></div>
+      <div class="row"><dt>8/27変更</dt><dd>見出しを断言形へ（旧「完成した職人AIではなく、人とシステムが共に学ぶ」）。ループ図（若手が提案→熟練が修正→顧客が選ぶ→結果を記録→次の一日へ）と帯「店舗運営そのものが、学習装置 — Learning Restaurant。」は維持。「職人の代替」「コピー」という語は使わない。</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
-    <div class="spec-head"><span class="sno">S08</span><h4>情報提供ではなく、味覚体験をデザインする</h4><span class="pill concept">確定構想</span></div>
+    <div class="spec-head"><span class="sno">S09</span><h4>情報提供ではなく、味覚体験をデザインする</h4><span class="pill concept">確定構想</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>産地・魚種・漁師・締め方の表示だけでは寿司はおいしくならない。届けたいのは「何を感じながら食べると、この寿司のおいしさが分かるのか」。例: 「長崎県産・天然本マグロ」ではなく「冬のマグロは脂を、夏のマグロは赤身の香りを楽しむ」。「昨日水揚げ」ではなく「あえて寝かせて旨味を引き出しているから、昨日より今日のほうがおいしい」。知識を増やすのではなく味わい方を変える。食事中は画面を主役にしない。職人の一言・来店前の情報・ピクトグラム・短い言葉——手段はこれから実験する。そして「今日はこれを食べたい」という<strong>需要そのものを生み出す</strong>（Demand Shaping）。海外客には言語だけに頼らない伝達で、寿司文化を「説明」ではなく「体験」にする。</dd></div>
-      <div class="row"><dt>図解案</dt><dd>4要素〔旬／時間／仕事／推奨〕＋冬マグロ/夏マグロの具体例ボックス。</dd></div>
-      <div class="row"><dt>注意</dt><dd>インバウンド文脈は入れすぎない（1枚1メッセージ）。本番Q&amp;A用の弾としてノートに。</dd></div>
-      <div class="row"><dt>出典</dt><dd>確定ストーリーライン（8/26定例「味覚体験のデザイン」）</dd></div>
+      <div class="row"><dt>要点</dt><dd>4要素（旬・時間・仕事・推奨）＋伝え方の例（冬は脂、夏は赤身の香り／あえて寝かせて昨日より今日）。帯は断言形へ:<strong>「味わい方が変わると、『今日はこれを食べたい』が生まれる——需要をつくる。」</strong>インバウンド文脈はQ&amp;A弾としてノートに。</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
-    <div class="spec-head"><span class="sno">S09</span><h4>1号店を、判断と結果が蓄積する学習装置にする</h4><span class="pill hypo">仮説＋内部計画</span></div>
+    <div class="spec-head"><span class="sno">S10</span><h4>1号店を、判断と結果が蓄積する学習装置にする</h4><span class="pill hypo">仮説＋内部計画</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>最初から巨大なAIシステムは作らない。2026年冬に開業予定の柳橋1号店を実証フィールドにし、4領域を同じ単位で記録する。<strong>Supply</strong>（何が・どこから・いくらで・どんな状態で届いたか）／<strong>Craft</strong>（若手はどう判断し、熟練は何をなぜ直したか）／<strong>Demand</strong>（何を勧め、何が選ばれ、何が売れ、何が残ったか）／<strong>Experience</strong>（「なぜ今日おいしいか」をどう伝え、顧客の選択・満足はどう変わったか）。段階はPHASE 0記録→PHASE 1判断支援→PHASE 2限定自動化。検証する成果は判断継承・売り切り・顧客体験・収益性の4つ。</dd></div>
-      <div class="row"><dt>図解案</dt><dd>上段にPHASE 0→1→2の横タイムライン、下段に記録4領域の4カード。</dd></div>
-      <div class="row"><dt>注意</dt><dd>数値目標は書かない（予告値ゼロ・§7）。「導入順は現場・データ・安全性に応じて更新する」の注記を維持。</dd></div>
-      <div class="row"><dt>出典</dt><dd>確定ストーリーライン（8/26定例）＋既存事業計画</dd></div>
+      <div class="row"><dt>要点</dt><dd>PHASE 0記録→1判断支援→2限定自動化＋記録4領域（SUPPLY／CRAFT／DEMAND／EXPERIENCE）＋検証4成果（判断継承・売り切り・顧客体験・収益性）。注記は「小さく始めて、現場の記録から育てる。」の断言に。数値目標は書かない。</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
-    <div class="spec-head"><span class="sno">S10</span><h4>10席の実証を、20店舗へ広げる</h4><span class="pill plan">内部計画</span></div>
+    <div class="spec-head"><span class="sno">S11</span><h4>10席の実証を、20店舗へ広げる</h4><span class="pill plan">内部計画</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>柳橋1号店は<strong>10席・想定客単価7,500円前後</strong>。計画モデルは 10席×8枠×稼働60%×7,500円×25日≒<strong>月商約900万円（年約1.1億円）</strong>。5年間で20店舗の展開を構想。<strong>スケールさせるのは固定メニューではなく、変化へ対応する運営モデル。</strong>高級寿司の量産化ではなく、「今日の魚と向き合う」思想を標準メニューに閉じ込めずに広げる。</dd></div>
-      <div class="row"><dt>図解案</dt><dd>スタッツ4点（10席／7,500円前後／約900万円／20店舗）＋計画式1行＋「※すべて開業前の内部計画値。実績ではない。」の注記（審査対策として必ず残す）。</dd></div>
-      <div class="row"><dt>必要データ</dt><dd>8/27確定値で反映済み（10席・7,500円前後・稼働60%）。</dd></div>
-      <div class="row"><dt>出典</dt><dd>既存事業計画（8/18-27確定値）／20店舗構想は伍り寿し資料 260625</dd></div>
+      <div class="row"><dt>8/27更新</dt><dd>スタッツ: <strong>10席／7,500円前後／月商約900万円／20店舗</strong>。計画式「10席×8枠×稼働60%×7,500円×25日≒月商約900万円（年約1.1億円）」。「※すべて開業前の内部計画値。実績ではない。」は削らない。帯「スケールさせるのは固定メニューではなく、変化へ対応する運営モデル。」</dd></div>
+    </div>
+  </article>
+
+  <article class="slide-spec new">
+    <div class="spec-head"><span class="sno">S12</span><h4>店で生まれる需要の情報を、海へ返す</h4><span class="pill hypo">将来構想</span></div>
+    <div class="spec-rows">
+      <div class="row"><dt>位置づけ</dt><dd><span class="flag">8/27格上げ</span>　マリンテック審査で最も夢のある部分（旧Appendix 02の還元構想）を、将来構想ラベルを維持したまま締めの直前へ。海の審査員・会場（漁師・研究者・行政）が一番聞きたい未来を目立つ場所に置く。</dd></div>
+      <div class="row"><dt>本文要旨</dt><dd>現在の流れ（海→市場→店→客）に、参司伍が加える逆向きの流れ（客の選択・反応→店の学習・需要情報→漁師・市場・流通へ）。「何が、なぜ選ばれたか」が1号店に毎日たまる。複数店舗になれば海側へ還元できる。「獲れたものを売る」に「求められているものが分かる」を重ねる。帯「海から消費までの意思決定を、より豊かにつなぐ。」</dd></div>
+      <div class="row"><dt>注記</dt><dd>「※実装ではない。複数店舗での検証後に段階的に進める。」を明記済み。この注記は残す。</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
-    <div class="spec-head"><span class="sno">S11</span><h4>標準化するのは商品ではなく、変化に対応する仕組み</h4><span class="pill none">締め</span></div>
+    <div class="spec-head"><span class="sno">S13</span><h4>標準化するのは商品ではなく、変化に対応する仕組み</h4><span class="pill none">締め</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>市場・養殖・天然魚・産地直送、それぞれに価値がある。参司伍はそこから学び、既存技術も使う。その上で一つだけ違う問いを持つ——海の変動を消さずに、寿司店はスケールできないか。海を読む→商品へ訳す→理由まで届ける→学びを戻す。海から届く魚の価値を、最後まで取りこぼさない。</dd></div>
-      <div class="row"><dt>図解案</dt><dd>4ステップ＋大コピー「海の変動を消さずに、寿司にする。」＋クレジット（参司伍 / SUSHI TECH｜株式会社伍）。数字を置かない。</dd></div>
+      <div class="row"><dt>要点</dt><dd>大コピー「海の変動を消さずに、寿司にする。」＋4ステップ（海を読む→商品へ訳す→理由まで届ける→学びを戻す）＋クレジット。数字を置かない。</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
     <div class="spec-head"><span class="sno">A1</span><h4>既存技術の成果を使い、その先の判断をつなぐ</h4><span class="pill plan">整理</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>位置づけ</dt><dd>想定反論「既存チェーンもやっている」への回答。</dd></div>
-      <div class="row"><dt>本文要旨</dt><dd>領域別の対応表（需要予測／鮮度・時間／市場・養殖／商品設計／顧客体験 × 既存の成果／参司伍での位置づけ）。結語:「需要予測が新しい」とは言わない。新規性は供給→商品→判断→需要→体験→学習の一連の運用モデル。</dd></div>
-      <div class="row"><dt>出典</dt><dd>水産庁・くら寿司公式・確定ストーリーライン</dd></div>
+      <div class="row"><dt>要点</dt><dd>想定反論「既存チェーンもやっている」への回答。3列対応表（需要予測／鮮度・時間／市場・養殖／商品設計／顧客体験）＋結語「『需要予測が新しい』とは言わない。新規性は、供給→商品→判断→需要→体験→学習の一連の運用モデル。」</dd></div>
     </div>
   </article>
 
   <article class="slide-spec">
     <div class="spec-head"><span class="sno">A2</span><h4>価格設計は、現在の検証と将来拡張を分けて進める</h4><span class="pill hypo">将来構想</span></div>
     <div class="spec-rows">
-      <div class="row"><dt>本文要旨</dt><dd>現在〜1号店: ①判断と結果を記録②予約・販売データを接続③受容性を小さく検証（自動変更の前に説明・公平感・法務を確認）。検証後の拡張: 個別の推奨・価格提案、複数店舗での学習、<strong>需要情報を流通・生産へ還元し、海から消費までの意思決定をつなぐ</strong>。開発ブリーフでは玄界灘・対馬海峡周辺の天候・波高、為替、原油価格などを入力候補とする予約価格システムまで設計済み——設計であり、実装ではない。</dd></div>
-      <div class="row"><dt>図解案</dt><dd>左右2ブロック（現在の検証／検証後の拡張）＋「※実装済みではない。法務・顧客受容性・データ品質を確認し、段階的に進める。」の注記（審査対策として必ず残す）。</dd></div>
-      <div class="row"><dt>出典</dt><dd>ダイナミックプライシングブリーフ p.2-6</dd></div>
+      <div class="row"><dt>8/27変更</dt><dd>還元構想の本文はS12へ移し、右ブロック3点目を「需要情報の海側への還元（本編11）」の参照に。帯は「価格の自動化より先に、説明と納得。」DP入力候補（玄界灘・対馬海峡周辺の天候・波高、為替、原油価格）と「※実装済みではない」注記は維持。</dd></div>
     </div>
   </article>
 </section>
 
-<!-- ============ 5 ============ -->
-<section id="s5">
-  <div class="secno">§5</div>
-  <h2>ストーリーライン原文との対応</h2>
-  <p>8/26確定ストーリーライン（18節）の収まり先。原文の言葉を拾うときの索引。</p>
-  <div class="tablewrap"><table>
-    <tr><th>ストーリーライン節</th><th>収まり先</th></tr>
-    <tr><td>海の変動を消さずに、寿司にする。</td><td>S01・S11</td></tr>
-    <tr><td>寿司産業は「変動を吸収する技術」を進化させてきた</td><td>S02</td></tr>
-    <tr><td>標準化して変動を吸収するのではなく〜運営できないか</td><td>S04</td></tr>
-    <tr><td>本質的な問い（熟練の営みを若手・高回転・多店舗で）</td><td>S04</td></tr>
-    <tr><td>原型は、伍り寿しにある</td><td>S05</td></tr>
-    <tr><td>ただし、一人の名人の頭だけではスケールしない</td><td>S05→S06の橋</td></tr>
-    <tr><td>SUSHI TECHは、職人をコピーするAIではない</td><td>S07</td></tr>
-    <tr><td>店舗そのものを、学習装置にする</td><td>S07・S09</td></tr>
-    <tr><td>職人の仕事を、5つに分ける</td><td>S06</td></tr>
-    <tr><td>「味覚体験のデザイン」／情報量ではなく味覚の解像度</td><td>S08</td></tr>
-    <tr><td>「寿司を食べる」から「寿司を体験する」へ</td><td>S08</td></tr>
-    <tr><td>日本文化を「説明」ではなく「体験」する</td><td>S08本文要旨（副論点）＋本番Q&amp;A弾</td></tr>
-    <tr><td>需要を予測するだけでなく、需要をつくる</td><td>S08（Demand Shaping）・S04</td></tr>
-    <tr><td>一号店で確かめる（Supply/Craft/Demand/Experience）</td><td>S09</td></tr>
-    <tr><td>目指すのは、正解を固定することではない</td><td>S11</td></tr>
-    <tr><td>伍り寿しから、参司伍へ</td><td>S10・S11</td></tr>
-    <tr><td>海の変動を、価値に変える</td><td>S03・S11</td></tr>
-  </table></div>
-  <p>未収載で残るのは「日本文化の体験」の詳細（香水・写真・醤油・タイミング等の具体手段）のみ。実験前の構想のため本編から外し、Q&amp;A用にノートへ残す。</p>
-</section>
-
-<!-- ============ 6 ============ -->
+<!-- 6 -->
 <section id="s6">
-  <div class="secno">§6</div>
+  <div class="secno">§5</div>
   <h2>データ・出典一覧</h2>
   <div class="tablewrap"><table>
     <tr><th>データ</th><th>スライド</th><th>使用する表記</th><th>出典</th><th>検証状態</th></tr>
-    <tr><td>くら寿司 1998年 製造管理システム</td><td class="num">S02・A1</td><td>「くら寿司は1998年から来店状況などをもとに、必要な寿司の種類と量を予測する製造管理システムを導入」</td><td><a href="https://www.kurasushi.co.jp/author/002296.html">くら寿司公式</a>・<a href="https://www.itmedia.co.jp/business/articles/1812/05/news025_3.html">ITmedia 2018-12</a></td><td>◎ 確認済み</td></tr>
-    <tr><td>FAO 海上投棄 約910万t/年</td><td class="num">S03</td><td>「世界の漁獲の約1割が海上投棄との推計（FAO, 2019）」※「約1割」と丸める</td><td>FAO Technical Paper 633</td><td>◎ 出典検証表#1で原文一致</td></tr>
+    <tr><td>くら寿司 1998年 製造管理システム</td><td class="num">S02・A1</td><td>「1998年から来店状況などをもとに、必要な寿司の種類と量を予測する製造管理システムを導入」</td><td><a href="https://www.kurasushi.co.jp/author/002296.html">くら寿司公式</a>・<a href="https://www.itmedia.co.jp/business/articles/1812/05/news025_3.html">ITmedia</a></td><td>◎ 確認済み</td></tr>
+    <tr><td>FAO 海上投棄</td><td class="num">S03</td><td>「世界の漁獲の約1割が海上投棄との推計（FAO, 2019）」※約1割と丸める</td><td>FAO Technical Paper 633</td><td>◎ 出典検証表#1で原文一致</td></tr>
     <tr><td>日本の投棄推計</td><td class="num">S03</td><td>「年約30万トン前後（三菱総研2023推計）」※レンジ表記は使わない</td><td>三菱総合研究所コラム 2023-01-24</td><td>◎ 出典検証表#2（帰属修正済み）</td></tr>
-    <tr><td>漁業就業者 121,389人・5年で20.0%減</td><td class="num">S03</td><td>そのまま</td><td>2023年漁業センサス確報</td><td>◎ 出典検証表#5で完全一致</td></tr>
-    <tr><td>伍藤新平の原体験・経歴・豊洲の違和感</td><td class="num">S05</td><td>引用は原文ママ</td><td>伍り寿し資料 260625</td><td>◎ PDF本文で行確認済み</td></tr>
-    <tr><td>10席・7,500円前後・稼働60%・月商約900万円</td><td class="num">S10</td><td>「開業前の内部計画値」注記必須</td><td>既存事業計画（8/18-27確定値）</td><td>◎ 8/27本人確定</td></tr>
-    <tr><td>5年20店舗</td><td class="num">S10</td><td>「構想」と表記</td><td>伍り寿し資料 260625 p.13</td><td>◎ PDF本文で確認済み</td></tr>
-    <tr><td>DP入力候補（天候・波高・為替・原油）</td><td class="num">A2</td><td>「入力候補とする予約価格システムまで設計」＝設計であり実装ではない</td><td>sushi-dynamic-pricing-brief.pdf p.2-6</td><td>◎ テキスト版で確認済み</td></tr>
+    <tr><td>漁業就業者 121,389人・20.0%減</td><td class="num">S03</td><td>そのまま</td><td>2023年漁業センサス確報</td><td>◎ 出典検証表#5で完全一致</td></tr>
+    <tr><td>未利用魚の理由づけ</td><td class="num">S03</td><td>「サイズが不揃い」「ロットがまとまらない」「低い価格でしか評価されない」</td><td>水産庁 平成21年度水産白書 トピックス</td><td>◎ 原文PDFで一致確認（8/27）</td></tr>
+    <tr><td>伍藤新平の原体験・経歴</td><td class="num">S05</td><td>引用は原文ママ</td><td>伍り寿し資料 260625</td><td>◎ PDF本文で行確認済み</td></tr>
+    <tr><td>10席・7,500円前後・稼働60%・月商約900万円</td><td class="num">S11</td><td>「開業前の内部計画値」注記必須</td><td>既存事業計画（8/18-27確定値）</td><td>◎ 8/27本人確定</td></tr>
+    <tr><td>5年20店舗</td><td class="num">S11</td><td>「構想」と表記</td><td>伍り寿し資料 260625 p.13</td><td>◎ PDF本文で確認済み</td></tr>
+    <tr><td>DP入力候補（天候・波高・為替・原油）</td><td class="num">A2</td><td>「設計であり実装ではない」</td><td>sushi-dynamic-pricing-brief.pdf p.2-6</td><td>◎ テキスト版で確認済み</td></tr>
+    <tr><td>S07のシーン描写</td><td class="num">S07</td><td>「想定シーン」ラベル＋「魚種・時刻は一例」注記つき</td><td>想定例（事実ではない）</td><td>現場感の一目確認をゴリさん・かっちゃんへ</td></tr>
   </table></div>
-  <div class="note">出典の詳細な判定は <code>08_マリンテック2026/伍り寿し_マリンテック出典検証_20260731.md</code> が正本。S03は同表のP1修正4件（表記の丸め方）に従って書いてある。</div>
+  <div class="note">出典の詳細な判定は <code>08_マリンテック2026/伍り寿し_マリンテック出典検証_20260731.md</code> が正本。</div>
 </section>
 
-<!-- ============ 7 ============ -->
+<!-- 7 -->
 <section id="s7">
-  <div class="secno">§7</div>
+  <div class="secno">§6</div>
   <h2>言葉と表記のルール（チーム共通）</h2>
   <p>対外資料として審査・関係者リスクに直結する部分。理由ごと共有しておきたい。</p>
   <ol>
     <li><strong>「参司伍」で統一</strong>。345は使わない（過去資料の遡及修正は不要）</li>
-    <li><strong>既存寿司産業を主語にした否定文を書かない</strong>。「〜は捨てている」「〜では味わえない」は避け、「仕組みの設計対象の外側に残る」「参司伍が加える判断」の形で。審査員・来場者に産業側の人がいる前提</li>
-    <li><strong>「世界初」「日本初」と言わない</strong>。類似要素には既存事例がある（8/25検証レポートの結論）。新規性は「一連の運用モデル」の組み合わせとして語る</li>
+    <li><strong>既存寿司産業を主語にした否定文を書かない</strong>。「仕組みの設計対象の外側に残る」「参司伍が加える判断」の形で。審査員・来場者に産業側の人がいる前提</li>
+    <li><strong>「世界初」「日本初」と言わない</strong>。新規性は「一連の運用モデル」の組み合わせとして語る</li>
     <li><strong>「需要予測が新しい」と言わない</strong>（A1の結語が正式な言い方）</li>
-    <li><strong>予告値ゼロ</strong>。廃棄削減率・海側インパクトの数値目標を約束しない。1号店は「測る」と宣言する側</li>
-    <li><strong>計画値には「開業前の内部計画値。実績ではない」を併記</strong>（S10）</li>
-    <li><strong>確度ラベルと出典表記は最終版にも残す</strong>（§2。見せ方は自由）</li>
-    <li><strong>職人の「代替」「コピー」という語を使わない</strong>。「共に学ぶ」「判断をつなぐ」</li>
-    <li><strong>開業時期は「2026年冬」</strong>。月日・具体日程は書かない（非公開情報）</li>
+    <li><strong>自己定義の否定形は§1の6箇所だけ</strong>。それ以外は断言で書く（8/27改訂）</li>
+    <li><strong>予告値ゼロ</strong>。廃棄削減率・海側インパクトの数値目標を約束しない。1号店は「測る」側</li>
+    <li><strong>計画値には「開業前の内部計画値。実績ではない」を併記</strong></li>
+    <li><strong>確度ラベルと出典表記は最終版にも残す</strong>（見せ方は自由）</li>
+    <li><strong>職人の「代替」「コピー」という語を使わない</strong></li>
+    <li><strong>開業時期は「2026年冬」</strong>。月日は書かない（非公開情報）</li>
+    <li><strong>想定シーン（S07）の「想定例」注記を必ず残す</strong></li>
     <li>固有名詞: 伍藤新平（ゴリさん）／株式会社伍 代表取締役 藤沢和徳／URAKATA／柳橋</li>
   </ol>
 </section>
 
-<!-- ============ 8 ============ -->
+<!-- 8 -->
 <section id="s8">
-  <div class="secno">§8</div>
+  <div class="secno">§7</div>
   <h2>制作メモ（クリエイティブチーム向け）</h2>
   <ul>
     <li><strong>トンマナ</strong>: 参司伍のトンマナ・ブランドキットは<strong>作成中・未確定</strong>。CC版は白地×墨×海の藍の暫定デザインで、8/31の応募添付はこのまま出せる状態。ブランドキット確定後に差し替える前提。<code>01_事業構想/伍り寿し資料_2606252200_min.pdf</code>は既存店の世界観の参考として</li>
-    <li><strong>写真・素材</strong>: <code>08_マリンテック2026/ビジュアル素材_20260819/</code> に既存生成素材。本番版で実写（ゴリさん・魚・店）を使うなら撮影手配を早めに相談</li>
-    <li><strong>図解の再利用</strong>: <code>08_マリンテック2026/_スライド部品ライブラリ/</code> に過去デック101枚の部品index</li>
-    <li><strong>画面サイズ</strong>: 16:9。本番はプロジェクター投影（大和ミュージアム）。最後列から読める文字サイズを優先し、詰め込むより枚数を割る</li>
-    <li><strong>2バージョン運用</strong>: 書類審査向け（読み切り・13枚）と本番3分向け（背骨7枚・文字最小）は別物。採択後に3分版を削り出す</li>
-    <li><strong>多言語</strong>: 本番は日本語。英語版は今回不要</li>
-    <li><strong>納品形態</strong>: pptxまたはKeynote＋PDF。完成品と作業ファイルは <code>08_マリンテック2026/</code> へも格納してもらえると助かる</li>
+    <li><strong>写真・素材</strong>: <code>08_マリンテック2026/ビジュアル素材_20260819/</code>に既存生成素材。実写（ゴリさん・魚・店）を使うなら撮影手配を早めに相談。S07（ある朝）は実写が最も効く枚</li>
+    <li><strong>図解の再利用</strong>: <code>08_マリンテック2026/_スライド部品ライブラリ/</code>に過去デック101枚の部品index</li>
+    <li><strong>画面サイズ</strong>: 16:9。本番はプロジェクター投影（大和ミュージアム）。最後列から読める文字サイズを優先</li>
+    <li><strong>2バージョン運用</strong>: 書類審査向け（15枚）と本番3分向け（背骨7枚）は別物。採択後に3分版を削り出す</li>
+    <li><strong>納品形態</strong>: pptxまたはKeynote＋PDF。完成品は<code>08_マリンテック2026/</code>へも格納してもらえると助かる</li>
   </ul>
 </section>
 
-<!-- ============ 9 ============ -->
+<!-- 9 -->
 <section id="s9">
-  <div class="secno">§9</div>
+  <div class="secno">§8</div>
   <h2>残っている確認事項</h2>
   <div class="tablewrap"><table>
     <tr><th class="num">#</th><th>論点</th><th>現状</th><th>決めること</th></tr>
-    <tr><td class="num">1</td><td>「参司伍」の読み・英字表記</td><td>日本語表記のみ確定。ロゴ・読み仮名・SUSHI TECHとの並びは未定</td><td>ブランドキットと合わせて確定</td></tr>
+    <tr><td class="num">1</td><td>「参司伍」の読み・英字表記</td><td>日本語表記のみ確定</td><td>ブランドキットと合わせて確定</td></tr>
     <tr><td class="num">2</td><td>応募フォームでの資料添付方法</td><td>添付欄・URL欄の有無は原本フォームで未確認</td><td>フォームを開いて項目確認（提出操作は人間）</td></tr>
-    <tr><td class="num">3</td><td>体制スライドの要否</td><td>今回は表紙と締めのクレジット（株式会社伍・代表取締役 藤沢和徳）で対応</td><td>入れるならAppendix 03として追加</td></tr>
+    <tr><td class="num">3</td><td>S07（ある朝）の現場感</td><td>未明の市場判断・昆布締め・客へのひとことは想定例</td><td>ゴリさん・かっちゃんに一目確認（本番前まで）</td></tr>
+    <tr><td class="num">4</td><td>S03の「顔のある魚」実例</td><td>白書ベースの一般表現で提出可</td><td>本番版に向けてゴリさんヒアリングで実例1つ</td></tr>
+    <tr><td class="num">5</td><td>体制スライドの要否</td><td>表紙と締めのクレジットで対応中</td><td>入れるならAppendix 03として追加</td></tr>
   </table></div>
-  <h3>8/27に確定した事項（反映済み）</h3>
+  <h3>8/27に確定した事項（反映済み・DEC-021）</h3>
   <ul>
-    <li>S03「海側の課題」採用 → 13枚構成</li>
-    <li>席数・客単価 = 10席・7,500円前後</li>
-    <li>開業時期の対外表記 = 「2026年冬」（実開業予定は非公開のためぼかす）</li>
-    <li>応募主体・登壇者 = 株式会社伍・代表取締役 藤沢和徳</li>
-    <li>※これに伴い、応募文言（§10）の「2027年開業予定」を「2026年冬に開業予定」へ修正</li>
+    <li>S03採用／10席・7,500円前後／開業表記「2026年冬」／株式会社伍・代表取締役 藤沢和徳</li>
+    <li>応募文言の「2027年開業予定」→「2026年冬に開業予定」へ修正（本人確認済み）</li>
+    <li>ピッチ強化4点を採用: ①シーン枚追加（S07）②海への還元の格上げ（S12）③否定形の半減④S03の具体化</li>
   </ul>
 </section>
 
-<!-- ============ 10 ============ -->
+<!-- 10 -->
 <section id="s10">
-  <div class="secno">§10</div>
+  <div class="secno">§9</div>
   <h2>付録: 応募フォーム文言（確定版）</h2>
   <p>8/26確定の文言に、8/27決定2点（参司伍表記・開業時期「2026年冬」）を反映。他の変更はない。</p>
 
@@ -489,7 +435,7 @@
 </section>
 
 <footer class="doc">
-  正本: <code>WORKSPACE/ALIFE/05_寿司テック/08_マリンテック2026/参司伍_SUSHI_TECH_MTS2026_スライド情報設計_20260826.md</code>（本ページは同内容のHTML版）｜ 2026-08-26 初版 ／ 2026-08-27 v1.1（S03採用・10席・7,500円前後・「2026年冬」表記・体制確定・CC版スライドへ差し替え）｜ DEC-020・DEC-021
+  正本: <code>WORKSPACE/ALIFE/05_寿司テック/08_マリンテック2026/参司伍_SUSHI_TECH_MTS2026_スライド情報設計_20260826.md</code>（本ページは同内容のHTML版）｜ 2026-08-26 初版 ／ 2026-08-27 v1.2（15枚構成・シーン枚と海への還元を追加・否定形半減・確定値反映）｜ DEC-020・DEC-021
 </footer>
 </div>
 
